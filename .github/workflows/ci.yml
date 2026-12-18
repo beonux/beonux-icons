@@ -71,7 +71,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.13"
-      - run: make coverage-check inert reproducible
+      - run: make themes-check coverage-check inert reproducible
       - name: Install GTK 3 and PyGObject
         run: sudo apt-get update -q && sudo apt-get install -y -q python3-gi gir1.2-gtk-3.0 xvfb
       - name: Lookups and symbolic recolouring through GTK 3

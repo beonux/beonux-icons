@@ -21,17 +21,21 @@ these are the repository's own, and win where they are stricter.
    files unchanged; replace them from the kit, never edit them.
 4. **SVG only.** Every icon the build writes is an SVG. PNG renders are for
    private review and are never committed or shipped.
-5. **Change the generator, never the output.** `themes/` and `docs/sheets/`
-   are generated and not committed; `docs/COVERAGE.md` is generated and
-   checked.
-6. **One drawing per meaning.** A second name for an icon is an alias in the
+5. **Change the generator, never the output.** `themes/` is generated and
+   committed, because the OS pulls icon updates from this repository: run
+   `make build` and commit it with the generator change (`make
+   themes-check` fails otherwise). `docs/COVERAGE.md` is generated and
+   checked; `docs/sheets/` is generated and not committed.
+6. **Only the logo goes to cloudcdn.pro.** The README logo is served from
+   there; the icons are served from this repository.
+7. **One drawing per meaning.** A second name for an icon is an alias in the
    catalogue, never a second drawing.
-7. **Design System first.** A rule here that differs from the Design
+8. **Design System first.** A rule here that differs from the Design
    System's Iconography is a change to both, made together.
-8. **Complexity ceilings** per function: cyclomatic 10, cognitive 15,
+9. **Complexity ceilings** per function: cyclomatic 10, cognitive 15,
    Halstead difficulty 30, 60 lines (500 per file), checked by
    `scripts/check_complexity.py` against an empty baseline.
-9. **No new dependency** without the owner's approval by name, recorded in
+10. **No new dependency** without the owner's approval by name, recorded in
    [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md); `dependency-baseline.json`
    only goes down.
 

@@ -17,10 +17,6 @@
   <a href="https://github.com/sebastienrousseau/beonux-icons/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Python-3.12%2B-93450a.svg?style=for-the-badge&logo=python" alt="Python 3.12 or later" height="28" /></a>
 </p>
 
-<p align="center">
-  <img src="https://cloudcdn.pro/beonux-icons/v1/images/demo-0.0.1.gif" alt="The beonux icons in a mock desktop on the Fold wallpaper, in Porcelain and then Dusk: the bar with the beonux logo and status Symbols, the dock, a Settings sidebar of badges at 28 px and a file list at 16 px" width="100%" />
-</p>
-
 ---
 
 ## Contents
@@ -69,6 +65,7 @@ mkdir -p ~/.local/share/icons
 tar -xzf beonux-icons-0.0.1.tar.gz -C ~/.local/share/icons
 ```
 
+The themes are also in [`themes/`](themes/) on `main`: a clone, or a pull, gets the latest icons.
 The archive is attached to each [release](https://github.com/sebastienrousseau/beonux-icons/releases), with
 `SHA256SUMS` and build provenance ([docs/VERIFYING.md](docs/VERIFYING.md)). From a checkout:
 
@@ -99,7 +96,7 @@ gsettings set org.gnome.desktop.interface icon-theme 'Beonux'       # Porcelain
 gsettings set org.gnome.desktop.interface icon-theme 'Beonux-Dark'  # Dusk
 ```
 
-`make install` builds all 20 themes into `themes/` and copies them into `~/.local/share/icons`. Pick
+`make install` copies all 20 committed themes from `themes/` into `~/.local/share/icons`. Pick
 `Beonux` for a light desktop and `Beonux-Dark` for a dark one; an accent preset such as
 `Beonux-Rose` or `Beonux-Rose-Dark` recolours folders and accent art to match the accent you chose.
 
@@ -199,7 +196,7 @@ The build itself (`python -m beonux_icons.build`) takes `--out DIR` and `--only 
 | :--- | :--- |
 | `make sheets` | SVG contact sheets of every drawing, Porcelain and Dusk, in `docs/sheets/` |
 | `make context` | the icons in a mock bar, dock, Settings sidebar and 16 px file list, in `docs/sheets/` |
-| `make demo` | `.github/demo.gif`, the demo above |
+| `make demo` | `build/demo.gif`, the icons in context, Porcelain then Dusk, for review |
 | `make gtk` | nothing: loads the theme through GTK 3 and checks lookups and recolouring |
 
 ---
@@ -220,7 +217,8 @@ The build itself (`python -m beonux_icons.build`) takes `--out DIR` and `--only 
 ## Development
 
 ```bash
-make check      # the single gate: lint, tests, coverage, inert SVGs, reproducible archive, audit
+make build      # regenerate themes/; commit it with the generator change
+make check      # the single gate: lint, tests, committed themes fresh, coverage, inert SVGs, reproducible archive, audit
 make gtk        # real GTK 3: lookups and symbolic recolouring
 make linkcheck  # every link in the Markdown (network)
 make help       # every target

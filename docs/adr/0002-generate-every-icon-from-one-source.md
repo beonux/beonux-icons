@@ -24,6 +24,8 @@ Design System's numbers against the renderers.
 
 - A rule changes in one place and every icon follows; the tests fail when
   a change breaks the Design System.
-- The built themes are output, not source: they are not committed, and
-  releases attach them.
+- The built themes are output, not source, but they are committed in
+  `themes/`, because the OS pulls icon updates from this repository.
+  `make themes-check` fails when they differ from a fresh build, so they
+  never drift from the generator; releases also attach them as an archive.
 - Drawing a new icon means writing path data, not using a drawing app.

@@ -20,13 +20,13 @@ WALLPAPER_LIGHT ?= $(HOME)/Downloads/beonux-fold-light.webp
 WALLPAPER_DARK  ?= $(HOME)/Downloads/beonux-fold-dark.webp
 EPOCH   := $(shell git log -1 --format=%ct 2>/dev/null || echo 0)
 
-.PHONY: help check all lint fmt test build coverage coverage-check inert reproducible dist sbom audit gtk linkcheck \
+.PHONY: help check all lint fmt test build themes-check coverage coverage-check inert reproducible dist sbom audit gtk linkcheck \
         sheets context demo cache install clean
 
 help: ## List the tasks
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
 
-check: lint test coverage-check inert reproducible audit ## Run every gate CI runs (the single gate)
+check: lint test themes-check coverage-check inert reproducible audit ## Run every gate CI runs (the single gate)
 	@echo "make check: all gates passed"
 
 all: check ## Same as check
@@ -49,13 +49,19 @@ test: ## Design System conformance tests
 build: ## Write every theme into $(OUT)/
 	$(PY) -m beonux_icons.build --out $(OUT)
 
+themes-check: ## Fail if the committed themes/ differs from a fresh build (run make build, then commit)
+	rm -rf $(BUILD)/themes-check
+	$(PY) -m beonux_icons.build --out $(BUILD)/themes-check > /dev/null
+	diff -rq --no-dereference themes $(BUILD)/themes-check || { echo "themes/ is stale: run make build and commit it"; exit 1; }
+	@echo "themes-check: committed themes match the generator"
+
 coverage: build ## Regenerate docs/COVERAGE.md against the reference name inventory
 	$(PY) -m tools.coverage $(OUT)/Beonux > docs/COVERAGE.md
 
-coverage-check: build ## Fail if docs/COVERAGE.md is not what the build answers
+coverage-check: ## Fail if docs/COVERAGE.md is not what the build answers
 	$(PY) -m tools.coverage $(OUT)/Beonux | diff -u docs/COVERAGE.md - || { echo "docs/COVERAGE.md is stale: run make coverage"; exit 1; }
 
-inert: build ## Every built SVG is inert: no script, handler, external reference or bitmap (SECURITY.md)
+inert: ## Every built SVG is inert: no script, handler, external reference or bitmap (SECURITY.md)
 	$(PY) scripts/check_svgs.py $(OUT)
 
 reproducible: ## Build twice and require byte-identical themes and release archive
@@ -97,17 +103,17 @@ sheets: ## SVG contact sheets, Porcelain and Dusk, in docs/sheets/
 context: build ## The icons in a mock bar, dock, Settings sidebar and file list on the Fold wallpapers
 	$(PY) -m tools.context $(OUT) docs/sheets --wallpaper-light $(WALLPAPER_LIGHT) --wallpaper-dark $(WALLPAPER_DARK)
 
-demo: context ## Re-render .github/demo.gif from the context mock-ups (rsvg-convert, magick)
+demo: context ## Render $(BUILD)/demo.gif from the context mock-ups, for review (rsvg-convert, magick)
 	@mkdir -p $(BUILD)/demo
 	for t in light dark; do rsvg-convert -w 768 docs/sheets/context-$$t.svg -o $(BUILD)/demo/$$t.png || exit 1; done
-	magick -delay 300 -loop 0 $(BUILD)/demo/light.png $(BUILD)/demo/dark.png .github/demo.gif  # a palette per frame
+	magick -delay 300 -loop 0 $(BUILD)/demo/light.png $(BUILD)/demo/dark.png $(BUILD)/demo.gif  # a palette per frame
 
 cache: ## Build GTK icon caches inside $(OUT)/
 	for t in $(OUT)/*/; do gtk-update-icon-cache -f -q "$$t"; done
 
-install: build ## Copy the themes into $(PREFIX)
+install: ## Copy the committed themes into $(PREFIX)
 	mkdir -p $(PREFIX)
 	cp -a $(OUT)/. $(PREFIX)/
 
-clean: ## Remove generated output
-	rm -rf $(OUT) $(BUILD) docs/sheets
+clean: ## Remove build output and review sheets (themes/ is committed)
+	rm -rf $(BUILD) docs/sheets
