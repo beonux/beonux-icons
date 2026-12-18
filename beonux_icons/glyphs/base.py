@@ -1,0 +1,87 @@
+"""The glyph model: one source drawing feeds every tier.
+
+A glyph is drawn once on the 24-unit grid and rendered as a Ceramic app
+icon (glazed), a folder emboss, a document mark, a Mono tile and a
+`-symbolic` icon. Parts:
+
+* ``fill``: closed shapes. Stroked everywhere; glazed at 18% on Ceramic.
+* ``line``: open strokes. Never glazed.
+* ``dot``: small solid marks and solid halves (the only fills a Symbol
+  may carry).
+* ``small``: optional simplified drawing for the 16 and 24 px variants.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+
+@dataclass(frozen=True)
+class Glyph:
+    fill: tuple[str, ...] = ()
+    line: tuple[str, ...] = ()
+    dot: tuple[str, ...] = ()
+    small: Glyph | None = field(default=None, compare=False)
+
+    def strokes(self) -> int:
+        """Count of stroked sub-paths (the 12-stroke rule)."""
+        return sum(d.count("M") + d.count("m") for d in self.fill + self.line)
+
+
+def g(fill=(), line=(), dot=(), small=None) -> Glyph:
+    """Build a glyph; single strings are accepted for each part."""
+
+    def tup(value):
+        return (value,) if isinstance(value, str) else tuple(value)
+
+    return Glyph(tup(fill), tup(line), tup(dot), small)
+
+
+def _n(v: float) -> str:
+    text = f"{v:.2f}".rstrip("0").rstrip(".")
+    return "0" if text == "-0" else text
+
+
+def circ(cx: float, cy: float, r: float) -> str:
+    """A circle as a closed path (two arcs)."""
+    return (
+        f"M{_n(cx - r)} {_n(cy)}A{_n(r)} {_n(r)} 0 1 0 {_n(cx + r)} {_n(cy)}"
+        f"A{_n(r)} {_n(r)} 0 1 0 {_n(cx - r)} {_n(cy)}Z"
+    )
+
+
+def rect(x: float, y: float, w: float, h: float, r: float = 0) -> str:
+    """A rounded rectangle as a closed path."""
+    if r <= 0:
+        return f"M{_n(x)} {_n(y)}H{_n(x + w)}V{_n(y + h)}H{_n(x)}Z"
+    r = min(r, w / 2, h / 2)
+    return (
+        f"M{_n(x + r)} {_n(y)}H{_n(x + w - r)}A{_n(r)} {_n(r)} 0 0 1 {_n(x + w)} {_n(y + r)}"
+        f"V{_n(y + h - r)}A{_n(r)} {_n(r)} 0 0 1 {_n(x + w - r)} {_n(y + h)}"
+        f"H{_n(x + r)}A{_n(r)} {_n(r)} 0 0 1 {_n(x)} {_n(y + h - r)}"
+        f"V{_n(y + r)}A{_n(r)} {_n(r)} 0 0 1 {_n(x + r)} {_n(y)}Z"
+    )
+
+
+def poly(*pts: float, closed: bool = False) -> str:
+    """A polyline from flat coordinates."""
+    pairs = [f"{_n(pts[i])} {_n(pts[i + 1])}" for i in range(0, len(pts), 2)]
+    return "M" + "L".join(pairs) + ("Z" if closed else "")
+
+
+def arc(cx: float, cy: float, r: float, a0: float, a1: float) -> str:
+    """An open arc from angle a0 to a1 in degrees (0 = east, clockwise)."""
+    x0, y0 = cx + r * math.cos(math.radians(a0)), cy + r * math.sin(math.radians(a0))
+    x1, y1 = cx + r * math.cos(math.radians(a1)), cy + r * math.sin(math.radians(a1))
+    large = 1 if (a1 - a0) % 360 > 180 else 0
+    return f"M{_n(x0)} {_n(y0)}A{_n(r)} {_n(r)} 0 {large} 1 {_n(x1)} {_n(y1)}"
+
+
+def merge(*glyphs: Glyph) -> Glyph:
+    """Overlay glyphs (used for badges and state variants)."""
+    return Glyph(
+        tuple(p for x in glyphs for p in x.fill),
+        tuple(p for x in glyphs for p in x.line),
+        tuple(p for x in glyphs for p in x.dot),
+    )
