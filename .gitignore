@@ -1,0 +1,10 @@
+# Generated: `make build` writes themes/, `make sheets` and `make context`
+# write docs/sheets/. Releases attach the built themes.
+/themes/
+/docs/sheets/
+/build/
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+.complexipy_cache/
