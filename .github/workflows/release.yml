@@ -1,0 +1,162 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved
+#
+# Publishes a release when the owner pushes a signed annotated tag
+# v<version> whose message is "beonux-icons v<version>". Run it by hand
+# with dry-run to see the assets and notes without publishing. The assets:
+# the themes archive (built twice and compared), a CycloneDX SBOM, the
+# build provenance bundle and SHA256SUMS over all of them.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, for example v0.0.1
+        required: true
+      dry-run:
+        description: Build and compose the notes, but do not publish
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the annotated tag
+        run: git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+      - name: Preflight (signed annotated tag, message, on main, versions)
+        run: uv run --frozen python scripts/release.py preflight "$TAG"
+
+  build:
+    needs: preflight
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+      - name: Build twice and compare
+        run: make reproducible
+      - name: Build the assets
+        run: |
+          version="${TAG#v}"
+          make build dist sbom
+          mkdir release
+          cp "build/beonux-icons-$version.tar.gz" release/
+          cp build/beonux-icons.cdx.json "release/beonux-icons-$version.cdx.json"
+      - name: Attest build provenance (SLSA)
+        id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: release/*
+      - name: Attach the provenance bundle and sum every asset
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          cp "$BUNDLE" "release/beonux-icons-${TAG#v}.intoto.jsonl"
+          (cd release && sha256sum -- * > ../SHA256SUMS) && mv SHA256SUMS release/
+          cat release/SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: release/
+          if-no-files-found: error
+
+  notes:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: Compose the release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          uv run --frozen python scripts/release.py notes "$TAG" --assets release > notes.md
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: notes
+          path: notes.md
+          if-no-files-found: error
+
+  publish:
+    needs: notes
+    if: github.event_name == 'push' || inputs.dry-run == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: .
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh release create "$TAG" release/* --repo "$REPO" --verify-tag \
+            --title "beonux-icons ${TAG#v}" --notes-file notes/notes.md
+      - name: Audit the published release (title, sections, checksums)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh release view "$TAG" --repo "$REPO" --json name,body,assets > live.json
+          python3 - "$TAG" <<'PY'
+          import json, re, sys
+          tag = sys.argv[1]
+          live = json.load(open("live.json"))
+          want = f"beonux-icons {tag[1:]}"
+          sections = ["## Highlights ⭐️", "## What's Changed", "## Checksums", "**Full Changelog**"]
+          body = live["body"]
+          problems = [f"title {live['name']!r} is not {want!r}"] if live["name"] != want else []
+          problems += [f"missing {s}" for s in sections if s not in body]
+          order = [body.find(s) for s in sections]
+          problems += ["sections out of order"] if order != sorted(order) else []
+          problems += ["em dash in body"] if "\u2014" in body else []
+          summed = {line.split("  ", 1)[1] for line in body.splitlines() if re.match(r"[0-9a-f]{64}  ", line)}
+          problems += [f"no checksum for {a['name']}" for a in live["assets"] if a["name"] not in summed]
+          print("\n".join(problems) or "release audit: title and notes match")
+          sys.exit(1 if problems else 0)
+          PY
+      - name: Repair the release if the audit failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh release edit "$TAG" --repo "$REPO" --title "beonux-icons ${TAG#v}" --notes-file notes/notes.md
