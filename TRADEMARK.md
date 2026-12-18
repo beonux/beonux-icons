@@ -59,7 +59,7 @@ community free to share, promote and talk about beonux.
 ## 5. Questions and permission
 
 To run a community mirror, sell merchandise or use the Marks in a way not
-covered here, write to **sebastienrousseau@users.noreply.github.com**.
+covered here, write to **<sebastienrousseau@users.noreply.github.com>**.
 
 This policy may be updated as the project grows. Permission can be withdrawn if
 the Marks are used in a misleading or harmful way.

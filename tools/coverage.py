@@ -80,7 +80,7 @@ def report(theme: Path) -> str:
 def main() -> None:
     """Print the report."""
     theme = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "themes" / "Beonux"
-    sys.stdout.write(report(theme) + "\n")
+    sys.stdout.write(report(theme).rstrip("\n") + "\n")  # one final newline, no blank line
 
 
 if __name__ == "__main__":

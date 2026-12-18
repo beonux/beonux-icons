@@ -32,4 +32,3 @@ The theme answers **4358** icon names in all.
 | places | 7 | none |
 | devices | 10 | none |
 | brand (brand/logo, never redrawn) | 4 | none |
-
