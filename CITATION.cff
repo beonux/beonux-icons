@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved
+cff-version: 1.2.0
+title: beonux-icons
+message: >-
+  If you refer to the beonux icon themes in research or writing, please
+  cite them using these metadata.
+type: software
+authors:
+  - given-names: Sebastien
+    family-names: Rousseau
+    email: sebastienrousseau@users.noreply.github.com
+repository-code: https://github.com/sebastienrousseau/beonux-icons
+url: https://github.com/sebastienrousseau/beonux-icons
+abstract: >-
+  The beonux icon themes: original SVG icons generated from one glyph
+  source and held to the beonux Design System.
+keywords:
+  - icon-theme
+  - freedesktop
+  - svg
+  - beonux
+license: LicenseRef-beonux-All-Rights-Reserved
+version: 0.0.1
+date-released: "2026-12-18"

@@ -1,86 +1,276 @@
-# beonux-icons
+<!-- SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved -->
 
-The beonux icon themes. Every icon is an SVG, generated from one glyph source and held to
-the beonux Design System (Iconography). The rule that shapes the set: **the squircle means
-"this opens an app"**.
+<p align="center">
+  <img src="https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg" alt="beonux-icons logo" width="128" />
+</p>
 
-| Tier | Drawn as | Where |
-| --- | --- | --- |
-| App icons | Ceramic tile, n = 5 superellipse | `apps`, `categories` |
-| Settings badges | flat hue squircle, white Symbol | Settings panes in `apps` |
-| Objects | Ceramic folders, plate-less glazed devices, porcelain file sheets with a hue fold and foot band | `places`, `devices`, `mimetypes` |
-| Emblems | filled disc, white rim, white glyph | `emblems` |
-| Symbols | `currentColor`, shipped as outlines with GTK `success` / `warning` / `error` classes | `-symbolic` everywhere, `actions` |
+<h1 align="center">beonux-icons</h1>
 
-The tile renderer matches the Design System's masters pixel for pixel (the tests pin the
-tile geometry and the glyph transform).
+<p align="center">
+  The beonux icon themes: original SVG icons, generated from one glyph source and held to the beonux Design System.
+</p>
 
-## What is in a build
+<p align="center">
+  <a href="https://github.com/sebastienrousseau/beonux-icons/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/beonux-icons/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/beonux-icons"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/beonux-icons?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-All%20rights%20reserved-blue.svg?style=for-the-badge" alt="License: LicenseRef-beonux-All-Rights-Reserved" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/beonux-icons/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Python-3.12%2B-93450a.svg?style=for-the-badge&logo=python" alt="Python 3.12 or later" height="28" /></a>
+</p>
 
-| | |
-| --- | --- |
-| Original drawings | 723: symbols 291, status art 112, app tiles 106, file types 83, devices 47, Settings badges 36, folders 27, emblems 21 |
-| Aliases | 1368 symlinks (freedesktop, GNOME, KDE, Xfce and stock names); one drawing per meaning, never two copies |
-| Names answered | 4358 in `Beonux`, including the beonux logo (`start-here`, `distributor-logo`) |
-| Sizes | `scalable` masters, hand-tuned `32`, `24` and `16`, `16@2x` / `24@2x` / `32@2x`, `symbolic` |
-| Themes | `Beonux`; `Beonux-Dark` (overrides only what changes in Dusk: status art, emblems, file paper, folders, the silver tile); seven accent-preset themes (folders plus accent-coloured art), each with a `-Dark` twin; `Beonux-Mono`, `-Mono-Light`, `-Tinted`, `-Tinted-Light` |
-| Files | 10,578 SVG files and 22,706 symlinks, 18 MB, no bitmaps |
+<p align="center">
+  <img src="https://cloudcdn.pro/beonux-icons/v1/images/demo-0.0.1.gif" alt="The beonux icons in a mock desktop on the Fold wallpaper, in Porcelain and then Dusk: the bar with the beonux logo and status Symbols, the dock, a Settings sidebar of badges at 28 px and a file list at 16 px" width="100%" />
+</p>
 
-Scope is beonux-first. Every non-brand name in the reference inventory is answered, except
-the Cinnamon/Mint desktop names and GNOME games left out on purpose (`data/out-of-scope.json`).
-So are all of beonux's own needs in `data/required-beonux.json`: privacy indicators, niri
-actions, modern file types and devices. Brands are never redrawn: see
-`docs/THIRD-PARTY-ICONS.md`, `docs/PLATED-APPS.md` and `BRANDS.md`. Details are in
-`docs/COVERAGE.md`.
+---
 
-## Use
+## Contents
+
+<!-- The fragments below hold placeholders until a README fills them in. -->
+<!-- markdownlint-disable MD051 -->
+
+**Getting started**
+
+- [Install](#install): the release archive, or `make install` from source
+- [Requirements](#requirements): toolchain floor, platforms
+- [Quick Start](#quick-start): install the themes and switch GNOME to them
+
+**The beonux-icons ecosystem**
+
+- [The beonux-icons ecosystem](#the-beonux-icons-ecosystem): the base theme, Dusk, accent presets, Mono and Tinted
+
+**Library reference**
+
+- [Capabilities at a glance](#capabilities-at-a-glance): the current surface by theme
+- [Ecosystem comparison](#ecosystem-comparison): short matrix; full table at [`docs/COMPARISON.md`](docs/COMPARISON.md)
+- [Benchmarks](#benchmarks): headline numbers; full table at [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)
+- [Features](#features): module-level capability list
+- [Configuration](#configuration): core options
+- [Examples](#examples): runnable example index
+
+**Operational**
+
+- [When not to use beonux-icons](#when-not-to-use-beonux-icons): limitations
+- [Development](#development): make targets, fuzzing, CI
+- [Security](#security): guarantees and compliance
+- [Documentation](#documentation): all reference docs
+- [Stability guarantees](#stability-guarantees): SemVer axis, output stability, minimum toolchain discipline
+- [License](#license)
+
+<!-- markdownlint-enable MD051 -->
+
+---
+
+## Install
+
+### As a freedesktop icon theme
 
 ```sh
-make venv       # .venv with picosvg (outlines the symbolic icons)
-make            # lint, test, build every theme, refresh docs/COVERAGE.md
-make gtk        # real GTK 3: lookups, plain and status symbolic recolouring
-make sheets     # SVG contact sheets on Porcelain and Dusk, in docs/sheets/
-make context    # icons in a mock bar, dock, Settings sidebar and 16 px file list (WALLPAPER_LIGHT/_DARK)
-make install    # copy themes/ to ~/.local/share/icons
-make cache      # gtk-update-icon-cache for each theme
+mkdir -p ~/.local/share/icons
+tar -xzf beonux-icons-0.0.1.tar.gz -C ~/.local/share/icons
 ```
 
-Python 3.12+ with picosvg (pinned in `requirements.txt`). `make gtk` uses the system Python
-with PyGObject. `rsvg-convert` and `magick` are only needed for the PNG review sheets
-(`tools/sheet.py`).
+The archive is attached to each [release](https://github.com/sebastienrousseau/beonux-icons/releases), with
+`SHA256SUMS` and build provenance ([docs/VERIFYING.md](docs/VERIFYING.md)). From a checkout:
 
-## Checks
+```sh
+make install                      # builds, then copies every theme into ~/.local/share/icons
+make install PREFIX=/usr/share/icons
+```
 
-`make test` holds every build to the Design System:
+---
 
-- tile and rim geometry and the 48-sample outline;
-- hue spacing;
-- glyph rules (≤ 12 strokes, on the grid);
-- valid SVG from every renderer;
-- symbolics free of hard-coded colour, and outlined with their status class;
-- status colours at 3:1 on both themes' cards;
-- white at 3:1 on every emblem and badge;
-- no drawing shipped twice;
-- tiles only in `apps` and `categories`;
-- every name in `data/required-beonux.json`, and every non-brand reference name, resolves;
-- every accent preset's accent holds 4.5:1 on both themes' cards;
-- the logo icons carry the brand kit's outline exactly, in beonux Black and White only.
+## Requirements
 
-## Layout
+- **To use the themes:** a desktop that reads freedesktop icon themes with SVG support (GTK 3 and 4,
+  Qt). Nothing else.
+- **To build them:** Python 3.12 or later and [uv](https://docs.astral.sh/uv/); `uv` installs the
+  locked dependencies. CI builds and tests on Linux and macOS with Python 3.12 and 3.15.
+- **Optional:** GTK 3 with PyGObject for `make gtk`; `rsvg-convert` and `magick` for `make demo`.
 
-- `beonux_icons/geometry.py`: the superellipse, 48 Catmull-Rom samples.
-- `beonux_icons/palette.py`: Design System tokens and derived colours (accent-preset folders, deepened badge fills, Dusk overrides).
-- `beonux_icons/render.py`: the ceramic, badge, device, emblem, mono, folder, document, symbolic and status renderers.
-- `beonux_icons/outline.py`: stroke-to-outline for `-symbolic` icons, adding the GTK status classes.
-- `beonux_icons/brand.py` and `brand/logo/`: `start-here` and `distributor-logo` from the brand kit's files, framed, never redrawn (see `brand/README.md` and `TRADEMARK.md`).
-- `beonux_icons/glyphs/`: the drawings. `core.py` holds the Design System's own masters.
-- `beonux_icons/catalog/`: which names exist and how each is drawn. Areas: core, actions, status, apps, files.
-- `beonux_icons/build.py`: writes `themes/`.
-- `docs/GLYPH-BRIEF.md`: the drawing rules. `docs/DESIGN-DELTA.md`: what is still only here, and open decisions.
+The policy for raising the Python floor is in [docs/POLICIES.md](docs/POLICIES.md).
 
-## Licence
+---
 
-Copyright © 2026 Sebastien Rousseau. All rights reserved (`LICENSE`): the themes may be
-installed, used and redistributed unmodified with beonux; nothing may be modified or
-redrawn without written permission. The beonux name, logo and icons are trademarks
-(`TRADEMARK.md`). Every drawing is original to beonux. Reference icon sets supplied names only.
+## Quick Start
+
+```sh
+make install
+gsettings set org.gnome.desktop.interface icon-theme 'Beonux'       # Porcelain
+gsettings set org.gnome.desktop.interface icon-theme 'Beonux-Dark'  # Dusk
+```
+
+`make install` builds all 20 themes into `themes/` and copies them into `~/.local/share/icons`. Pick
+`Beonux` for a light desktop and `Beonux-Dark` for a dark one; an accent preset such as
+`Beonux-Rose` or `Beonux-Rose-Dark` recolours folders and accent art to match the accent you chose.
+
+---
+
+## The beonux-icons ecosystem
+
+beonux-icons is the icon layer of beonux. It draws from the beonux Design System (Iconography,
+tokens) and takes the logo unchanged from the beonux brand kit. Every theme after the first
+inherits from `Beonux` and draws only what differs.
+
+| Component | Purpose | Use case |
+| :--- | :--- | :--- |
+| `Beonux` | Every icon, Porcelain status art and folder blues | light desktops |
+| `Beonux-Dark` | Dusk status art, emblems, paper, folders and the silver tile | dark desktops |
+| `Beonux-<Preset>` and `-Dark` | Folders and accent art in Indigo, Slate, Rose, Coral, Gilt, Green or Graphite | folders that match the accent you chose (the base theme's folders are blue) |
+| `Beonux-Mono`, `-Mono-Light` | App tiles as neutral tiles with the glyph in the text colour | the Mono appearance |
+| `Beonux-Tinted`, `-Tinted-Light` | App tiles with the glyph in the accent | the Tinted appearance |
+
+---
+
+## Capabilities at a glance
+
+| Area | Capability | Status |
+| :--- | :--- | :--- |
+| Apps and categories | Ceramic tiles: n = 5 superellipse, glazed glyph, matched to the Design System's masters | Done |
+| Settings | Flat hue badges with a white Symbol, deepened until white reaches 3:1 | Done |
+| Places, devices, files | Folders, plate-less devices, porcelain file sheets with a hue fold and foot band | Done |
+| Emblems | Filled discs with a white rim and glyph | Done |
+| Symbols | `-symbolic` in every context, outlined so GTK recolours them, with status classes | Done |
+| Small sizes | Hand-tuned 16 and 24 px layouts; `@2x` directories | Done |
+| Right to left | Mirrored `-rtl` twins for directional icons | Done |
+| Brands | Never redrawn: own icon on a plate ([docs/THIRD-PARTY-ICONS.md](docs/THIRD-PARTY-ICONS.md)) | Policy; plates not built yet |
+
+---
+
+## Ecosystem comparison
+
+Measured against the icon names of the reference theme (names only, no artwork):
+beonux-icons answers every non-brand name outside `apps`, and 671 of 2,257 app names; the
+rest are brands, which beonux never redraws.
+
+| Project | Non-brand reference names answered | beonux's own names answered | Third-party marks redrawn |
+| :--- | :---: | :---: | :---: |
+| **beonux-icons** | 894 of 894 | 130 of 130 | none |
+
+See [`docs/COMPARISON.md`](docs/COMPARISON.md) for the evidence and complete matrix.
+
+---
+
+## Benchmarks
+
+A full build of all 20 themes takes 19.5 s (median of three runs) and writes 10,598 files and
+22,706 symlinks, 18 MB; the release archive is 2.0 MB.
+
+| Scenario | Result | Environment |
+| :--- | ---: | :--- |
+| Full build, every theme | 19.5 s | AMD Ryzen AI 9 HX 370, Python 3.13.16 |
+| Release archive | 2.0 MB | `make dist` |
+
+See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
+
+---
+
+## Features
+
+- **One source:** 723 drawings, 1,368 aliases, 4,358 names in `Beonux`; one drawing per meaning,
+  never two copies.
+- **Every size:** `scalable` masters, hand-tuned `32`, `24` and `16`, `16@2x`, `24@2x`, `32@2x`
+  and `symbolic`.
+- **Dark mode:** `Beonux-Dark` redraws only what changes in Dusk.
+- **Accent presets:** folders and accent art follow the user's accent, held to 4.5:1.
+- **GTK status colours:** status parts of Symbols carry the `success`, `warning` and `error`
+  classes.
+- **The beonux logo:** `start-here` and `distributor-logo` from the brand kit, unchanged.
+- **Inert SVG:** no script, event handler, external reference or bitmap in any icon.
+
+---
+
+## Configuration
+
+`make` takes these variables:
+
+| Variable | Default | Meaning |
+| :--- | :--- | :--- |
+| `OUT` | `themes` | where `make build` writes the themes |
+| `PREFIX` | `~/.local/share/icons` | where `make install` copies them |
+| `WALLPAPER_LIGHT`, `WALLPAPER_DARK` | `~/Downloads/beonux-fold-*.webp` | the wallpapers `make context` and `make demo` use |
+
+The build itself (`python -m beonux_icons.build`) takes `--out DIR` and `--only THEME,...`.
+
+---
+
+## Examples
+
+| Command | Writes |
+| :--- | :--- |
+| `make sheets` | SVG contact sheets of every drawing, Porcelain and Dusk, in `docs/sheets/` |
+| `make context` | the icons in a mock bar, dock, Settings sidebar and 16 px file list, in `docs/sheets/` |
+| `make demo` | `.github/demo.gif`, the demo above |
+| `make gtk` | nothing: loads the theme through GTK 3 and checks lookups and recolouring |
+
+---
+
+## When not to use beonux-icons
+
+- **Outside beonux, modified:** the icons are copyright, all rights reserved. You may use and
+  redistribute them unmodified with beonux; changing them, or shipping them in another
+  product, needs written permission ([LICENSE](LICENSE), [TRADEMARK.md](TRADEMARK.md)).
+- **For brand icons:** browsers, chat and other branded apps keep their own icons; beonux-icons
+  does not draw them.
+- **On desktops without SVG icon support:** there are no PNG fallbacks.
+- **For the Cinnamon or Mint desktop's own names and GNOME games:** left out on purpose
+  (`data/out-of-scope.json`).
+
+---
+
+## Development
+
+```bash
+make check      # the single gate: lint, tests, coverage, inert SVGs, reproducible archive, audit
+make gtk        # real GTK 3: lookups and symbolic recolouring
+make linkcheck  # every link in the Markdown (network)
+make help       # every target
+```
+
+There is no fuzzing: the generator reads only this repository's own sources, never input it
+does not control. CI runs the gate on Linux and macOS with Python 3.12 and 3.15, plus the GTK
+check, the link check and a dependency review. Details in [DEVELOPMENT.md](DEVELOPMENT.md).
+
+---
+
+## Security
+
+- Every built SVG is inert: `make check` scans each one for script, event handlers, external
+  references and bitmaps.
+- Commits and release tags are SSH-signed ([KEYS.asc](KEYS.asc)); release archives are built twice
+  and compared, and carry SHA-256 sums, an SBOM and build provenance.
+- Dependencies are locked, held to a baseline that only goes down, and audited on every push;
+  every Action is pinned by SHA.
+
+Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
+
+---
+
+## Documentation
+
+- [DEVELOPMENT.md](DEVELOPMENT.md): toolchain, every gate, tests, release model
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): data model and pipeline
+- [docs/adr/](docs/adr/index.md): decisions
+- [docs/GLYPH-BRIEF.md](docs/GLYPH-BRIEF.md): the drawing rules
+- [docs/COVERAGE.md](docs/COVERAGE.md) and [docs/COMPARISON.md](docs/COMPARISON.md): which names are answered
+- [docs/THIRD-PARTY-ICONS.md](docs/THIRD-PARTY-ICONS.md), [docs/PLATED-APPS.md](docs/PLATED-APPS.md) and [BRANDS.md](BRANDS.md): brands
+- [docs/DESIGN-DELTA.md](docs/DESIGN-DELTA.md): what is only here so far, and open decisions
+- [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md), [docs/POLICIES.md](docs/POLICIES.md), [docs/VERIFYING.md](docs/VERIFYING.md)
+
+---
+
+## Stability guarantees
+
+Versions rise by 0.0.1 per release. The icon names a theme answers, and the theme names, are the
+contract: removing or renaming one breaks apps that ask for it, so it is recorded in the
+CHANGELOG. Drawings change whenever the Design System does; that is not a break. The minimum
+toolchain is Python 3.12, for building only ([docs/POLICIES.md](docs/POLICIES.md)).
+
+---
+
+## License
+
+Copyright © 2026 Sebastien Rousseau. All rights reserved ([LICENSE](LICENSE)). The built themes may
+be installed, used and redistributed unmodified with beonux; nothing may be modified or redrawn
+without written permission. The beonux name, logo and icons are trademarks governed by
+[TRADEMARK.md](TRADEMARK.md). Every drawing is original to beonux; the reference icon set
+supplied names only. The logo files in `brand/logo/` come from the beonux brand kit.

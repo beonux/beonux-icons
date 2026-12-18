@@ -1,0 +1,65 @@
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved -->
+
+# Architecture
+
+beonux-icons is a generator. Python data describes every drawing and every
+name; renderers turn a drawing into SVG text for a size and a theme; the
+build writes freedesktop icon themes from them. Nothing is drawn by hand
+in an editor, so a rule changed once changes every icon it covers.
+
+## Data model
+
+- **Glyph** (`beonux_icons/glyphs/base.py`): a drawing on the 24-unit grid,
+  as three tuples of SVG path data: `fill` (closed shapes, glazed),
+  `line` (open strokes) and `dot` (small solid marks), plus an optional
+  `small` glyph hand-tuned for 16 and 24 px. Glyphs are immutable values.
+- **Icon** (`beonux_icons/catalog/spec.py`): one drawn name: its kind
+  (`ceramic`, `badge`, `device`, `emblem`, `folder`, `document`, `symbol`,
+  `status`), its glyph, its hue or colour token, and flags (`symbolic`,
+  `rtl`, `open_`).
+- **Registry** (`beonux_icons/catalog/__init__.py`): every Icon by context
+  (`apps`, `places`, ...) and name, plus alias tables that map further
+  names to a drawn one, possibly in another context (`places/...` to
+  `apps/...`). Loading checks the contract: known kinds and contexts, no
+  name twice, every alias resolves, no alias loop.
+- **Variant** (`beonux_icons/build.py`): one theme: its name, which kinds
+  it draws, its colour theme (Porcelain or Dusk), accent preset and
+  appearance (Mono, Tinted). A variant draws only what differs from the
+  theme it inherits.
+
+The registry, about 723 drawings and 1,368 aliases, lives in memory for one
+build; nothing persists between builds except the files written.
+
+## Pipeline
+
+1. `catalog.load()` merges the area catalogues (actions, status, apps,
+   files, then core, the Design System's own names) into the Registry.
+2. For each Variant, `_full_renderer` picks the renderer for an Icon's kind
+   (`beonux_icons/render.py`) with the colours from `beonux_icons/palette.py`
+   (Design System tokens, and colours derived in OKLCH: deepened badge
+   fills, preset accents and folders, Dusk overrides).
+3. Each Icon is written at `scalable` (128), 32, 24 and 16; symbolic Icons
+   also as `-symbolic`, stroked and then outlined by picosvg
+   (`beonux_icons/outline.py`) with the GTK status class on status parts.
+4. Aliases become relative symlinks; `@2x` directories link to the next
+   size up; `brand.install` adds the logo from `brand/logo/`.
+5. `index.theme` lists every directory with its size and type.
+
+The tools (`tools/`) read the built themes: `coverage.py` writes
+`docs/COVERAGE.md`, `svgsheet.py` and `context.py` write review sheets,
+`gtk_check.py` loads the theme through real GTK 3.
+
+## Trust boundaries
+
+The generator reads only this repository: its Python sources, `data/`
+and `brand/logo/`. `tools/context.py` also embeds two wallpaper files
+named on its command line, as base64, without parsing them. No code path
+reads input from the network or from another user, so the build has no
+parser to fuzz. Its output is checked instead: every built SVG is scanned
+for script, event handlers, external references and bitmaps
+(`scripts/check_svgs.py`).
+
+## Decisions
+
+The decisions behind this shape are recorded in [docs/adr/](adr/index.md).
