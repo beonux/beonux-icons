@@ -19,6 +19,8 @@ DIST    := $(BUILD)/beonux-icons-$(VERSION).tar.gz
 WALLPAPER_LIGHT ?= $(HOME)/Downloads/beonux-fold-light.webp
 WALLPAPER_DARK  ?= $(HOME)/Downloads/beonux-fold-dark.webp
 EPOCH   := $(shell git log -1 --format=%ct 2>/dev/null || echo 0)
+# GNU tar (gtar on macOS): BSD tar has no --sort, and the archive must be deterministic.
+TAR     ?= $(shell command -v gtar 2>/dev/null || echo tar)
 
 .PHONY: help check all lint fmt test build themes-check coverage coverage-check inert reproducible dist sbom audit gtk linkcheck \
         sheets context demo cache install clean
@@ -75,7 +77,7 @@ reproducible: ## Build twice and require byte-identical themes and release archi
 
 dist: ## Pack $(OUT)/ into the release archive (deterministic)
 	@mkdir -p $(dir $(DIST))
-	tar --sort=name --mtime="@$(EPOCH)" --owner=0 --group=0 --numeric-owner --format=gnu \
+	set -o pipefail; $(TAR) --sort=name --mtime="@$(EPOCH)" --owner=0 --group=0 --numeric-owner --format=gnu \
 	  -cf - -C $(OUT) . | gzip -n -9 > $(DIST)
 
 sbom: ## CycloneDX SBOM of the locked dependency tree
