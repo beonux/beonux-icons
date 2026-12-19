@@ -3,7 +3,7 @@
 [Icon Theme]
 Name=Beonux-Mono-Light
 Comment=beonux, Mono appearance
-Inherits=Beonux,Beonux,Adwaita,hicolor
+Inherits=Beonux,Adwaita,hicolor
 Example=folder
 DesktopDefault=48
 ToolbarDefault=24

@@ -106,7 +106,7 @@ def variants() -> list[Variant]:
             Variant(
                 name,
                 f"beonux, {mode.capitalize()} appearance",
-                f"{base},Beonux,Adwaita,hicolor",
+                ",".join(dict.fromkeys((base, "Beonux", "Adwaita", "hicolor"))),
                 theme=theme,
                 mono=mode,
                 kinds=("ceramic",),

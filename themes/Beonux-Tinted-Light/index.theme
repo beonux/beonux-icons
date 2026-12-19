@@ -3,7 +3,7 @@
 [Icon Theme]
 Name=Beonux-Tinted-Light
 Comment=beonux, Tinted appearance
-Inherits=Beonux,Beonux,Adwaita,hicolor
+Inherits=Beonux,Adwaita,hicolor
 Example=folder
 DesktopDefault=48
 ToolbarDefault=24
