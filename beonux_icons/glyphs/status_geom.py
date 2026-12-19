@@ -15,6 +15,7 @@ and every core master emits those.
 
 from __future__ import annotations
 
+import bisect
 import itertools
 import math
 import re
@@ -327,8 +328,20 @@ def knock(base: Glyph, over: Iterable[str], pad: float = 2.5) -> Glyph:
     return Glyph(tuple(fill), tuple(line), tuple(dot))
 
 
+def _at(pts: list[Pt], lens: list[float], s: float) -> Pt:
+    """The point at arc length ``s`` along a flattened path."""
+    i = min(max(bisect.bisect_left(lens, s), 1), len(lens) - 1)
+    span = lens[i] - lens[i - 1]
+    return _lerp(pts[i - 1], pts[i], (s - lens[i - 1]) / span if span else 0.0)
+
+
 def dashed(d: str, n: int, gap: float = 3.0) -> tuple[str, ...]:
-    """Any path as about n dashes of equal length (flattened)."""
+    """Any path as about n dashes of equal length (flattened).
+
+    Each dash starts and ends exactly at its arc length, so every dash is
+    the same length and the result does not depend on the last digit of
+    the platform's trigonometry.
+    """
     out: list[str] = []
     for pts, _ in flatten(d):
         lens = [0.0]
@@ -337,7 +350,7 @@ def dashed(d: str, n: int, gap: float = 3.0) -> tuple[str, ...]:
         unit = lens[-1] / n
         for i in range(n):
             lo, hi = i * unit + gap / 2, (i + 1) * unit - gap / 2
-            seg = [p for p, s in zip(pts, lens, strict=True) if lo <= s <= hi]
-            if len(seg) > 1:
-                out.append(_poly(seg))
+            if hi > lo:
+                inner = [p for p, s in zip(pts, lens, strict=True) if lo < s < hi]
+                out.append(_poly([_at(pts, lens, lo), *inner, _at(pts, lens, hi)]))
     return tuple(out)
