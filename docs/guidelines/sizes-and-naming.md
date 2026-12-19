@@ -23,12 +23,12 @@ Every file is an SVG. There are no bitmaps in any theme.
 
 | Theme | Inherits |
 | --- | --- |
-| `Beonux` | `Adwaita`, `hicolor` |
-| `Beonux-Dark` | `Beonux` |
-| `Beonux-<Accent>` | `Beonux` |
-| `Beonux-<Accent>-Dark` | `Beonux-Dark`, `Beonux` |
-| `Beonux-Mono`, `Beonux-Tinted` | `Beonux-Dark`, `Beonux` |
-| `Beonux-Mono-Light`, `Beonux-Tinted-Light` | `Beonux` |
+| `beonux` | `Papirus`, `Adwaita`, `hicolor` |
+| `beonux-dark` | `beonux` |
+| `beonux-<preset>` | `beonux` |
+| `beonux-<preset>-dark` | `beonux-dark`, `beonux` |
+| `beonux-mono-dark`, `beonux-tinted-dark` | `beonux-dark`, `beonux` |
+| `beonux-mono`, `beonux-tinted` | `beonux` |
 
 Every chain then ends in `Adwaita` and `hicolor`, so a name beonux doesn't draw still finds an icon. The accents are Indigo, Slate, Rose, Coral, Gilt, Green and Graphite.
 

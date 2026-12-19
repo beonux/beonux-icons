@@ -9,6 +9,15 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ## [Unreleased]
 
+### Changed
+
+- The themes take the Design Guidelines' names: `beonux`, `beonux-dark`,
+  `beonux-mono`, `beonux-tinted`, `beonux-<preset>` and each one's
+  `-dark` twin, in lower case. `Beonux-Mono` and `Beonux-Tinted` (Dusk)
+  are now `beonux-mono-dark` and `beonux-tinted-dark`. Choose the theme
+  again after updating.
+- Every theme falls back through Papirus, Adwaita and hicolor.
+
 ## [0.0.1] - 2026-12-19
 
 ### Added

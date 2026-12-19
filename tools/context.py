@@ -74,11 +74,11 @@ DOCK = ["yazi", "kitty", "helix", "beonux-apps", "beonux-ctl", "beonux-updates",
 
 
 class Icons:
-    """Built icon files, looked up the way a theme does: own theme, then Beonux."""
+    """Built icon files, looked up the way a theme does: own theme, then beonux."""
 
     def __init__(self, root: Path, theme: str) -> None:
-        """Look in the theme's own directory first, then Beonux; ink symbolics like the shell."""
-        self.dirs = [root / ("Beonux-Dark" if theme == "dark" else "Beonux"), root / "Beonux"]
+        """Look in the theme's own directory first, then beonux; ink symbolics like the shell."""
+        self.dirs = [root / ("beonux-dark" if theme == "dark" else "beonux"), root / "beonux"]
         self.ink = SURFACE[theme]["ink"]
         t = palette.THEMES[theme]
         self.status = {"error": t["status-critical"], "warning": t["status-warn"], "success": t["status-ok"]}

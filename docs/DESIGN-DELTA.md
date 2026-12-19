@@ -11,7 +11,7 @@ where its own masters break its rules.
 
 - **Accent preset folders.** `palette.folder_colours()` derives folder colours for each
   `accent-preset-*` in OKLCH (hue rotated, chroma scaled, lightness offsets kept). The Design
-  System states the rule; the derived values are not tokens. `Beonux-<Preset>` themes change only
+  System states the rule; the derived values are not tokens. `beonux-<preset>` themes change only
   the folders, each with a `-Dark` twin.
 - **Symbols also answer their plain name.** `edit-copy` is the `edit-copy` Symbol in
   `text-primary`, for GTK 3 toolbars that ask for non-symbolic names.

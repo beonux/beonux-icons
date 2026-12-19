@@ -47,7 +47,7 @@ def overview() -> str:
     first = [(i, "") for i, _ in _apps(*CORE[:4])]
     second = [(i, "") for i, _ in _apps("accessories-calculator", "calendar", "accessories-camera", "archive-manager")]
     body = panel((40, 40, 740, 820), LIGHT[1]) + panel((820, 40, 740, 820), DARK[1])
-    for x0, v, c in ((40, "Beonux", LIGHT), (820, "Beonux-Dark", DARK)):
+    for x0, v, c in ((40, "beonux", LIGHT), (820, "beonux-dark", DARK)):
         body += _row(first, (x0, 250, 740), 140, v, c) + _row(second, (x0, 510, 740), 140, v, c)
     return document(body, LIGHT[0])
 
@@ -77,7 +77,7 @@ def app_icon_sizes() -> str:
     """One tile at every size the theme ships, drawn at its true size."""
     icon = find("apps", "kitty")
     body = panel(TOP, LIGHT[1]) + panel(BOTTOM, DARK[1])
-    for y0, v, c in ((40, "Beonux", LIGHT), (470, "Beonux-Dark", DARK)):
+    for y0, v, c in ((40, "beonux", LIGHT), (470, "beonux-dark", DARK)):
         x = 170
         for s in (128, 64, 48, 32, 24, 16):
             body += nest(icon_svg(icon, _master(s), v), f"s{v}{s}-", (x, y0 + 250 - s), s)

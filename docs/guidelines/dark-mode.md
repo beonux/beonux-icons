@@ -3,7 +3,7 @@
 
 # Dark Mode
 
-In Dark Mode the surface turns to Dusk, a deep blue-black. Most icons look right on both surfaces, but some need a different treatment to keep their edges, their contrast and their sense of material. The `Beonux-Dark` theme carries those changes and inherits everything else from `Beonux`.
+In Dark Mode the surface turns to Dusk, a deep blue-black. Most icons look right on both surfaces, but some need a different treatment to keep their edges, their contrast and their sense of material. The `beonux-dark` theme carries those changes and inherits everything else from `beonux`.
 
 ![The same five icons, a terminal, Settings, a folder, a document and a Settings badge, on Porcelain and on Dusk](https://cloudcdn.pro/beonux-icons/v1/images/guide-dark-mode-0.0.1.png)
 

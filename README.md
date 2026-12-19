@@ -92,13 +92,13 @@ The policy for raising the Python floor is in [docs/POLICIES.md](docs/POLICIES.m
 
 ```sh
 make install
-gsettings set org.gnome.desktop.interface icon-theme 'Beonux'       # Porcelain
-gsettings set org.gnome.desktop.interface icon-theme 'Beonux-Dark'  # Dusk
+gsettings set org.gnome.desktop.interface icon-theme 'beonux'       # Porcelain
+gsettings set org.gnome.desktop.interface icon-theme 'beonux-dark'  # Dusk
 ```
 
 `make install` copies all 20 committed themes from `themes/` into `~/.local/share/icons`. Pick
-`Beonux` for a light desktop and `Beonux-Dark` for a dark one; an accent preset such as
-`Beonux-Rose` or `Beonux-Rose-Dark` recolours folders and accent art to match the accent you chose.
+`beonux` for a light desktop and `beonux-dark` for a dark one; an accent preset such as
+`beonux-rose` or `beonux-rose-dark` recolours folders and accent art to match the accent you chose.
 
 ---
 
@@ -106,15 +106,15 @@ gsettings set org.gnome.desktop.interface icon-theme 'Beonux-Dark'  # Dusk
 
 beonux-icons is the icon layer of beonux. It draws from the beonux Design System (Iconography,
 tokens) and takes the logo unchanged from the beonux brand kit. Every theme after the first
-inherits from `Beonux` and draws only what differs.
+inherits from `beonux` and draws only what differs.
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
-| `Beonux` | Every icon, Porcelain status art and folder blues | light desktops |
-| `Beonux-Dark` | Dusk status art, emblems, paper, folders and the silver tile | dark desktops |
-| `Beonux-<Preset>` and `-Dark` | Folders and accent art in Indigo, Slate, Rose, Coral, Gilt, Green or Graphite | folders that match the accent you chose (the base theme's folders are blue) |
-| `Beonux-Mono`, `-Mono-Light` | App tiles as neutral tiles with the glyph in the text colour | the Mono appearance |
-| `Beonux-Tinted`, `-Tinted-Light` | App tiles with the glyph in the accent | the Tinted appearance |
+| `beonux` | Every icon, Porcelain status art and folder blues | light desktops |
+| `beonux-dark` | Dusk status art, emblems, paper, folders and the silver tile | dark desktops |
+| `beonux-<preset>` and `beonux-<preset>-dark` | Folders and accent art in Indigo, Slate, Rose, Coral, Gilt, Green or Graphite | folders that match the accent you chose (the base theme's folders are blue) |
+| `beonux-mono`, `beonux-mono-dark` | App tiles as neutral tiles with the glyph in the text colour | the Mono appearance |
+| `beonux-tinted`, `beonux-tinted-dark` | App tiles with the glyph in the accent | the Tinted appearance |
 
 ---
 
@@ -163,11 +163,11 @@ See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
 
 ## Features
 
-- **One source:** 723 drawings, 1,365 aliases, 4,352 names in `Beonux`; one drawing per meaning,
+- **One source:** 723 drawings, 1,365 aliases, 4,352 names in `beonux`; one drawing per meaning,
   never two copies.
 - **Every size:** `scalable` masters, hand-tuned `32`, `24` and `16`, `16@2x`, `24@2x`, `32@2x`
   and `symbolic`.
-- **Dark mode:** `Beonux-Dark` redraws only what changes in Dusk.
+- **Dark mode:** `beonux-dark` redraws only what changes in Dusk.
 - **Accent presets:** folders and accent art follow the user's accent, held to 4.5:1.
 - **GTK status colours:** status parts of Symbols carry the `success`, `warning` and `error`
   classes.

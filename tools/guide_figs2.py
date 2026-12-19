@@ -10,12 +10,12 @@ from .guide_figs import BOTTOM, CORE, FULL, TOP, _apps, _row
 LEFT, RIGHT = (40, 40, 750, 820), (810, 40, 750, 820)
 
 APPEARANCES = (  # label, theme, panel colours
-    ("Default", "Beonux", LIGHT),
-    ("Dark", "Beonux-Dark", DARK),
-    ("Mono Light", "Beonux-Mono-Light", LIGHT),
-    ("Mono", "Beonux-Mono", DARK),
-    ("Tinted Light", "Beonux-Tinted-Light", LIGHT),
-    ("Tinted", "Beonux-Tinted", DARK),
+    ("Default", "beonux", LIGHT),
+    ("Dark", "beonux-dark", DARK),
+    ("Mono Light", "beonux-mono", LIGHT),
+    ("Mono", "beonux-mono-dark", DARK),
+    ("Tinted Light", "beonux-tinted", LIGHT),
+    ("Tinted", "beonux-tinted-dark", DARK),
 )
 
 
@@ -28,8 +28,8 @@ def dark_mode() -> str:
         (find("apps", "preferences-desktop-theme"), "Badge"),
     ]
     body = panel(TOP, LIGHT[1]) + panel(BOTTOM, DARK[1])
-    body += _row(items, (40, 120, 1520), 170, "Beonux", LIGHT)
-    body += _row(items, (40, 550, 1520), 170, "Beonux-Dark", DARK)
+    body += _row(items, (40, 120, 1520), 170, "beonux", LIGHT)
+    body += _row(items, (40, 550, 1520), 170, "beonux-dark", DARK)
     return document(body, LIGHT[0])
 
 
@@ -46,7 +46,7 @@ def appearances() -> str:
     return document(body, LIGHT[0])
 
 
-FOLDER_THEMES = ("Beonux", "Beonux-Coral", "Beonux-Green", "Beonux-Gilt", "Beonux-Rose", "Beonux-Graphite")
+FOLDER_THEMES = ("beonux", "beonux-coral", "beonux-green", "beonux-gilt", "beonux-rose", "beonux-graphite")
 DOCUMENTS = ("text-x-generic", "x-office-spreadsheet", "x-office-presentation", "image-x-generic", "audio-x-generic")
 
 
@@ -58,9 +58,9 @@ def folders_and_documents() -> str:
     for i, theme in enumerate(FOLDER_THEMES):
         x = 40 + gap + i * (160 + gap)
         body += nest(icon_svg(folder, FULL, theme), f"f{i}-", (x, 110), 160)
-        body += text(theme.removeprefix("Beonux-") if i else "Default", (x + 80, 320), Style(LIGHT[3], 19))
+        body += text(theme.removeprefix("beonux-") if i else "Default", (x + 80, 320), Style(LIGHT[3], 19))
     docs = [(find("mimetypes", n), find("mimetypes", n).title) for n in DOCUMENTS]
-    body += _row(docs, (40, 545, 1520), 170, "Beonux", LIGHT)
+    body += _row(docs, (40, 545, 1520), 170, "beonux", LIGHT)
     return document(body, LIGHT[0])
 
 
@@ -71,8 +71,8 @@ def devices() -> str:
     """Devices as glazed objects without a plate, in both appearances."""
     items = [(find("devices", n), "") for n in DEVICES]
     body = panel(TOP, LIGHT[1]) + panel(BOTTOM, DARK[1])
-    body += _row(items, (40, 140, 1520), 150, "Beonux", LIGHT)
-    body += _row(items, (40, 570, 1520), 150, "Beonux-Dark", DARK)
+    body += _row(items, (40, 140, 1520), 150, "beonux", LIGHT)
+    body += _row(items, (40, 570, 1520), 150, "beonux-dark", DARK)
     return document(body, LIGHT[0])
 
 
@@ -85,7 +85,7 @@ def status_and_emblems() -> str:
     status = [(find("status", n), "") for n in STATUS]
     emblems = [(find("emblems", n), "") for n in EMBLEMS]
     body = panel(LEFT, LIGHT[1]) + panel(RIGHT, DARK[1])
-    for x0, v, c in ((40, "Beonux", LIGHT), (810, "Beonux-Dark", DARK)):
+    for x0, v, c in ((40, "beonux", LIGHT), (810, "beonux-dark", DARK)):
         body += _row(status, (x0, 230, 750), 96, v, c)
         body += _row(emblems, (x0, 560, 750), 96, v, c)
     return document(body, LIGHT[0])
@@ -106,7 +106,7 @@ BADGES = (
 def settings_badges() -> str:
     """Settings badges as a sidebar list, in both appearances."""
     body = panel(LEFT, LIGHT[1]) + panel(RIGHT, DARK[1])
-    for x0, v, c in ((40, "Beonux", LIGHT), (810, "Beonux-Dark", DARK)):
+    for x0, v, c in ((40, "beonux", LIGHT), (810, "beonux-dark", DARK)):
         for i, name in enumerate(BADGES):
             icon, y = find("apps", name), 95 + i * 92
             body += nest(icon_svg(icon, FULL, v), f"b{x0}{i}-", (x0 + 110, y), 64)
@@ -145,7 +145,7 @@ def accessibility() -> str:
     """Presence states keep their meaning without colour."""
     colour = [(find("status", n), find("status", n).title) for n in PRESENCE]
     body = panel(TOP, LIGHT[1]) + panel(BOTTOM, LIGHT[1])
-    body += _row(colour, (40, 110, 1520), 140, "Beonux", LIGHT)
+    body += _row(colour, (40, 110, 1520), 140, "beonux", LIGHT)
     for i, (icon, label) in enumerate(colour):
         x = 40 + (1520 - 6 * 140 - 5 * 84) / 2 + i * 224
         art = render.symbolic(icon.symbolic_glyph, 48, label).replace("currentColor", LIGHT[2])

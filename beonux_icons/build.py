@@ -3,11 +3,14 @@
 Usage: python3 -m beonux_icons.build [--out themes]
 
 Themes:
-  Beonux                    Porcelain status art, folder blues (the base)
-  Beonux-Dark               Dusk status art
-  Beonux-<Preset>[-Dark]    folders in an accent preset's colours
-  Beonux-Mono[-Light]       Mono appearance (Dusk / Porcelain)
-  Beonux-Tinted[-Light]     Tinted appearance (accent glyphs)
+  beonux                    Porcelain status art, folder blues (the base)
+  beonux-dark               Dusk status art
+  beonux-<preset>[-dark]    folders in an accent preset's colours
+  beonux-mono[-dark]        Mono appearance (Porcelain / Dusk)
+  beonux-tinted[-dark]      Tinted appearance (accent glyphs)
+
+The names and the fallback (Papirus, Adwaita, hicolor) are the Design
+Guidelines' (Icon theme); a theme's -dark twin is its Dusk version.
 
 Layout per theme: scalable/<ctx> (masters), 32, 24, 16 (tuned variants),
 symbolic/<ctx> (-symbolic, scalable), 16/<ctx> also holds -symbolic tuned
@@ -62,14 +65,19 @@ class Variant:
     kinds: tuple[str, ...] = ("ceramic", "badge", "device", "emblem", "folder", "document", "symbol", "status")
 
 
+BASE = "beonux"
+DARK = "beonux-dark"
+FALLBACK = "Papirus,Adwaita,hicolor"
+
+
 def variants() -> list[Variant]:
     """Every theme this build writes."""
     out = [
-        Variant("Beonux", "beonux Ceramic icons and Symbols", "Adwaita,hicolor"),
+        Variant(BASE, "beonux Ceramic icons and Symbols", FALLBACK),
         Variant(
-            "Beonux-Dark",
+            DARK,
             "beonux, Dusk: status art, emblems, paper, folders, the silver tile and dark-tile rims tuned for dark",
-            "Beonux,Adwaita,hicolor",
+            f"{BASE},{FALLBACK}",
             theme="dark",
             kinds=("status", "symbol", "emblem", "document", "folder", "ceramic", "badge", "device"),
         ),
@@ -78,35 +86,35 @@ def variants() -> list[Variant]:
         label = p.capitalize()
         out.append(
             Variant(
-                f"Beonux-{label}",
+                f"{BASE}-{p}",
                 f"beonux, {label} accent: folders and accent-coloured art",
-                "Beonux,Adwaita,hicolor",
+                f"{BASE},{FALLBACK}",
                 preset=p,
                 kinds=PRESET_KINDS,
             )
         )
         out.append(
             Variant(
-                f"Beonux-{label}-Dark",
+                f"{BASE}-{p}-dark",
                 f"beonux, {label} accent, Dusk",
-                "Beonux-Dark,Beonux,Adwaita,hicolor",
+                f"{DARK},{BASE},{FALLBACK}",
                 theme="dark",
                 preset=p,
                 kinds=PRESET_KINDS,
             )
         )
     for mode, theme, suffix, base in (
-        ("mono", "dark", "", "Beonux-Dark"),
-        ("mono", "light", "-Light", "Beonux"),
-        ("tinted", "dark", "", "Beonux-Dark"),
-        ("tinted", "light", "-Light", "Beonux"),
+        ("mono", "dark", "-dark", DARK),
+        ("mono", "light", "", BASE),
+        ("tinted", "dark", "-dark", DARK),
+        ("tinted", "light", "", BASE),
     ):
-        name = f"Beonux-{mode.capitalize()}{suffix}"
+        name = f"{BASE}-{mode}{suffix}"
         out.append(
             Variant(
                 name,
                 f"beonux, {mode.capitalize()} appearance",
-                ",".join(dict.fromkeys((base, "Beonux", "Adwaita", "hicolor"))),
+                ",".join(dict.fromkeys((base, BASE, *FALLBACK.split(",")))),
                 theme=theme,
                 mono=mode,
                 kinds=("ceramic",),
@@ -128,7 +136,7 @@ def _full_renderer(icon: Icon, v: Variant) -> Renderer | None:
     if kind == "ceramic" and v.mono:
         return lambda s, m: render.mono(g, t, v.theme, v.mono == "tinted", s, m)
     if _same_in_dusk(icon, v):
-        return None  # identical in both themes: inherit from Beonux
+        return None  # identical in both themes: inherit from beonux
     table: dict[str, Renderer] = {
         "ceramic": lambda s, m: render.ceramic(g, icon.hue, t, s, m, v.theme),
         "badge": lambda s, m: render.badge(g, icon.hue, t, s, m, v.theme),
@@ -145,7 +153,7 @@ def _full_renderer(icon: Icon, v: Variant) -> Renderer | None:
 
 
 def _same_in_dusk(icon: Icon, v: Variant) -> bool:
-    """Whether a Dusk variant would draw a tile exactly as Beonux does.
+    """Whether a Dusk variant would draw a tile exactly as beonux does.
 
     A Ceramic tile differs when its hue has Dusk values or needs the light
     rim; a Settings badge differs only when it needs the light rim.
@@ -185,7 +193,7 @@ def _files(name: str, icon: Icon, v: Variant) -> Iterator[tuple[str, str]]:
     """Yield (relative directory, file stem) and SVG text for one icon."""
     mirrors = (False, True) if icon.rtl else (False,)
     full = _full_renderer(icon, v)
-    symbolic = v.name == "Beonux" and (icon.kind == "symbol" or icon.symbolic)
+    symbolic = v.name == BASE and (icon.kind == "symbol" or icon.symbolic)
     for mirror in mirrors:
         tail = "-rtl" if mirror else ""
         if full is not None:
