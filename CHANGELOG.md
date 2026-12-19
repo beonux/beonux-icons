@@ -25,6 +25,9 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   `send-to` as aliases, and three new Symbols: `document-export`,
   `keyboard-brightness` and `checkbox-checked`. 726 drawings and 1,377
   aliases now answer 4,386 names.
+- Fuzzing: `fuzz/fuzz_check_svgs.py` fuzzes the inert-SVG check under
+  ClusterFuzzLite and Atheris on pull requests that touch it, and
+  `make check` replays its seed corpus (`fuzz/corpus/check_svgs/`).
 
 ### Fixed
 

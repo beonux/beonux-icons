@@ -224,8 +224,9 @@ make linkcheck  # every link in the Markdown (network)
 make help       # every target
 ```
 
-There is no fuzzing: the generator reads only this repository's own sources, never input it
-does not control. CI runs the gate on Linux and macOS with Python 3.12 and 3.15, plus the GTK
+The generator reads only this repository's own sources. The inert-SVG check that reads every
+built icon is fuzzed with ClusterFuzzLite and Atheris on pull requests, and `make check` replays
+its corpus. CI runs the gate on Linux and macOS with Python 3.12 and 3.15, plus the GTK
 check, the link check and a dependency review. Details in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ---

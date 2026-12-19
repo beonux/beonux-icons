@@ -56,10 +56,13 @@ The tools (`tools/`) read the built themes: `coverage.py` writes
 The generator reads only this repository: its Python sources, `data/`
 and `brand/logo/`. `tools/context.py` also embeds two wallpaper files
 named on its command line, as base64, without parsing them. No code path
-reads input from the network or from another user, so the build has no
-parser to fuzz. Its output is checked instead: every built SVG is scanned
-for script, event handlers, external references and bitmaps
-(`scripts/check_svgs.py`).
+reads input from the network or from another user. Its output is checked
+instead: every built SVG is parsed by `scripts/check_svgs.py` and rejected
+if it holds script, an event handler, an embedded document, a bitmap, a
+style sheet, an animation, a processing instruction, a document type
+declaration, a foreign element or an external reference. That checker is
+the one parser of files this code did not write, so it is the fuzz target
+(`fuzz/fuzz_check_svgs.py`, run by ClusterFuzzLite).
 
 ## Decisions
 

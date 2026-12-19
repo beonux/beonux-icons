@@ -55,3 +55,15 @@ CodeQL workflow (static analysis of the Python and the workflows). They
 come from the same repository, publisher (GitHub) and pinned commit as
 `upload-sarif`, so the set of action publishers does not grow. Approved
 by name by the owner on 2026-12-19.
+
+## Fuzzing (never shipped)
+
+`google/clusterfuzzlite/actions/build_fuzzers` and `run_fuzzers`, pinned
+to a full commit SHA, run the fuzz targets in `fuzz/` on pull requests,
+in the OSS-Fuzz Python builder image
+(`gcr.io/oss-fuzz-base/base-builder-python`, pinned by digest in
+`.clusterfuzzlite/Dockerfile`), which brings the **Atheris** engine.
+The portfolio standard (`AGENTS.md` sections 6.1 and 11.2) approves
+these for every repository as fuzz-only tools; nothing is added to
+`uv.lock`, and the targets use the standard library. `make check`
+replays the committed corpus without any of them.

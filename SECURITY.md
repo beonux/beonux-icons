@@ -40,16 +40,18 @@ beonux-icons writes SVG files and an `index.theme` per theme. In scope:
   an SBOM and build provenance.
 - CodeQL analyses the Python and the workflows on every pull request,
   every push to `main` and weekly; findings are code-scanning alerts.
+- Every built SVG is parsed by `scripts/check_svgs.py`, which rejects
+  script, event handlers, embedded documents, bitmaps, style sheets,
+  animations, processing instructions, document type declarations,
+  foreign elements and external references. Its fuzz target
+  (`fuzz/fuzz_check_svgs.py`) runs under ClusterFuzzLite and Atheris on
+  pull requests that touch it, and `make check` replays its corpus.
 
 ## OpenSSF Scorecard
 
 Scorecard runs weekly and on every push to `main`. Its checks that no
 code change can satisfy, and what does:
 
-- **Fuzzing:** not applicable. Fuzzing protects parsers of input an
-  attacker controls; the generator reads only this repository's own
-  sources and data ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)), and
-  its output is scanned instead (`scripts/check_svgs.py`).
 - **Branch-Protection:** a protection rule on `main` (pull requests and
   the `validate` check required), set by the owner.
 - **Code-Review:** approved reviews on merged pull requests, which needs
