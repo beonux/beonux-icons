@@ -23,12 +23,12 @@ Every file is an SVG. There are no bitmaps in any theme.
 
 | Theme | Inherits |
 | --- | --- |
-| `Beonux` | `Adwaita`, `hicolor` |
-| `Beonux-Dark` | `Beonux` |
-| `Beonux-<Accent>` | `Beonux` |
-| `Beonux-<Accent>-Dark` | `Beonux-Dark`, `Beonux` |
-| `Beonux-Mono`, `Beonux-Tinted` | `Beonux-Dark`, `Beonux` |
-| `Beonux-Mono-Light`, `Beonux-Tinted-Light` | `Beonux` |
+| `beonux` | `Papirus`, `Adwaita`, `hicolor` |
+| `beonux-dark` | `beonux` |
+| `beonux-<preset>` | `beonux` |
+| `beonux-<preset>-dark` | `beonux-dark`, `beonux` |
+| `beonux-mono-dark`, `beonux-tinted-dark` | `beonux-dark`, `beonux` |
+| `beonux-mono`, `beonux-tinted` | `beonux` |
 
 Every chain then ends in `Adwaita` and `hicolor`, so a name beonux doesn't draw still finds an icon. The accents are Indigo, Slate, Rose, Coral, Gilt, Green and Graphite.
 
@@ -36,7 +36,9 @@ Every chain then ends in `Adwaita` and `hicolor`, so a name beonux doesn't draw 
 
 **One drawing per meaning.** A second name for the same meaning is an alias that points to the first drawing, never a second drawing.
 
-**Use the established name.** Names come from the freedesktop Icon Naming Specification and the names desktops and apps already ask for. beonux answers 723 names directly and 1,365 more as aliases.
+**Use the established name.** Names come from the freedesktop Icon Naming Specification and the names desktops and apps already ask for. beonux answers 726 names directly and 1,377 more as aliases.
+
+**Answer the guide's names.** Every name in the Design Guidelines' Icon name reference has a drawing or an alias, with its `-symbolic` twin: the beonux apps answer their app IDs (`org.beonux.Files`, `org.beonux.Terminal`, ...). `tests/test_guide_names.py` checks the list in `data/guide-icon-names.json`. A name freedesktop doesn't have is prefixed `beonux-`.
 
 **Never differ only in case.** Two names in one context that differ only in upper and lower case can't both be checked out on macOS or Windows. beonux keeps the one apps ask for.
 

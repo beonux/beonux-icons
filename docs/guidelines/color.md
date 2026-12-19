@@ -38,14 +38,14 @@ Folders and accent-coloured art follow the accent the person picks. Each accent 
 
 | Accent | Value | Theme |
 | --- | --- | --- |
-| Blue | `#3F86E8` | Beonux |
-| Indigo | `#6E73E0` | Beonux-Indigo |
-| Slate | `#6A7896` | Beonux-Slate |
-| Rose | `#C95A86` | Beonux-Rose |
-| Coral | `#E06A4E` | Beonux-Coral |
-| Gilt | `#C9A04E` | Beonux-Gilt |
-| Green | `#3FA87A` | Beonux-Green |
-| Graphite | `#8E8C96` | Beonux-Graphite |
+| Blue | `#3F86E8` | beonux |
+| Indigo | `#6E73E0` | beonux-indigo |
+| Slate | `#6A7896` | beonux-slate |
+| Rose | `#C95A86` | beonux-rose |
+| Coral | `#E06A4E` | beonux-coral |
+| Gilt | `#C9A04E` | beonux-gilt |
+| Green | `#3FA87A` | beonux-green |
+| Graphite | `#8E8C96` | beonux-graphite |
 
 ## Resources
 

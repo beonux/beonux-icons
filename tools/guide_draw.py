@@ -41,7 +41,7 @@ def find(ctx: str, name: str) -> Icon:
     return REGISTRY.entries[ctx][name]
 
 
-def icon_svg(icon: Icon, size: int, variant: str = "Beonux", mirror: bool = False) -> str:
+def icon_svg(icon: Icon, size: int, variant: str = "beonux", mirror: bool = False) -> str:
     """The icon as the named theme draws it, following the theme's inheritance."""
     chain = [variant] + [n for n in VARIANTS[variant].inherits.split(",") if n in VARIANTS]
     for name in chain:

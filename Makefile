@@ -58,10 +58,10 @@ themes-check: ## Fail if the committed themes/ differs from a fresh build (run m
 	@echo "themes-check: committed themes match the generator"
 
 coverage: build ## Regenerate docs/COVERAGE.md against the reference name inventory
-	$(PY) -m tools.coverage $(OUT)/Beonux > docs/COVERAGE.md
+	$(PY) -m tools.coverage $(OUT)/beonux > docs/COVERAGE.md
 
 coverage-check: ## Fail if docs/COVERAGE.md is not what the build answers
-	$(PY) -m tools.coverage $(OUT)/Beonux | diff -u docs/COVERAGE.md - || { echo "docs/COVERAGE.md is stale: run make coverage"; exit 1; }
+	$(PY) -m tools.coverage $(OUT)/beonux | diff -u docs/COVERAGE.md - || { echo "docs/COVERAGE.md is stale: run make coverage"; exit 1; }
 
 inert: ## Every built SVG is inert: no script, handler, external reference or bitmap (SECURITY.md)
 	$(PY) scripts/check_svgs.py $(OUT)
@@ -90,7 +90,7 @@ audit: ## Advisory audit of every locked dependency
 	$(UV) run --frozen pip-audit --strict --disable-pip --require-hashes --vulnerability-service osv -r $(BUILD)/requirements.txt
 
 gtk: build ## Lookups and symbolic recolouring through real GTK 3 (system python with gi)
-	/usr/bin/python3 tools/gtk_check.py $(OUT) Beonux
+	/usr/bin/python3 tools/gtk_check.py $(OUT) beonux
 
 # A pull request checks the files it would publish: links to main resolve to the checkout.
 REMAP := --remap 'https://github.com/sebastienrousseau/beonux-icons/blob/main/(.*) file://$(CURDIR)/$$1'
@@ -108,10 +108,12 @@ guide-images: ## Figures for docs/guidelines/ at 2x in $(BUILD)/guide/, for clou
 context: build ## The icons in a mock bar, dock, Settings sidebar and file list on the Fold wallpapers
 	$(PY) -m tools.context $(OUT) docs/sheets --wallpaper-light $(WALLPAPER_LIGHT) --wallpaper-dark $(WALLPAPER_DARK)
 
-demo: context ## Render $(BUILD)/demo.gif from the context mock-ups, for review (rsvg-convert, magick)
-	@mkdir -p $(BUILD)/demo
-	for t in light dark; do rsvg-convert -w 768 docs/sheets/context-$$t.svg -o $(BUILD)/demo/$$t.png || exit 1; done
-	magick -delay 300 -loop 0 $(BUILD)/demo/light.png $(BUILD)/demo/dark.png $(BUILD)/demo.gif  # a palette per frame
+demo: build ## Render .github/demo.gif, the README demo: someone using beonux, Dusk then Porcelain (rsvg-convert, magick)
+	rm -rf $(BUILD)/demo
+	$(PY) -m tools.demo $(OUT) $(BUILD)/demo --wallpaper-light $(WALLPAPER_LIGHT) --wallpaper-dark $(WALLPAPER_DARK)
+	cd $(BUILD)/demo && cut -d' ' -f1 frames.txt | xargs -P 8 -I{} sh -c 'rsvg-convert -w 1280 "$$1" -o "$${1%.svg}.png"' _ {}
+	cd $(BUILD)/demo && magick $$(awk '{sub(/\.svg$$/, ".png", $$1); printf "-delay %s %s ", $$2, $$1}' frames.txt) \
+		-loop 0 -layers Optimize $(CURDIR)/.github/demo.gif
 
 cache: ## Build GTK icon caches inside $(OUT)/
 	for t in $(OUT)/*/; do gtk-update-icon-cache -f -q "$$t"; done

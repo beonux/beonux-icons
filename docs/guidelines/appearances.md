@@ -11,9 +11,9 @@ Besides the default full-colour look, beonux offers two quieter appearances for 
 
 | Appearance | Light | Dark |
 | --- | --- | --- |
-| Default | `Beonux` | `Beonux-Dark` |
-| Mono | `Beonux-Mono-Light` | `Beonux-Mono` |
-| Tinted | `Beonux-Tinted-Light` | `Beonux-Tinted` |
+| Default | `beonux` | `beonux-dark` |
+| Mono | `beonux-mono` | `beonux-mono-dark` |
+| Tinted | `beonux-tinted` | `beonux-tinted-dark` |
 
 ## Best practices
 

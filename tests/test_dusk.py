@@ -43,7 +43,7 @@ class DuskSilhouette(unittest.TestCase):
                 self.assertEqual(palette.contrast(bottom, CARD) < SILHOUETTE, _rim_ends_light(svg))
 
     def test_beonux_dark_draws_the_dark_tiles(self):
-        dark = next(v for v in build.variants() if v.name == "Beonux-Dark")
+        dark = next(v for v in build.variants() if v.name == "beonux-dark")
         icon = catalog.load().entries["apps"]["kitty"]
         self.assertIsNotNone(build._full_renderer(icon, dark))
         badge = catalog.load().entries["apps"]["preferences-desktop-theme"]

@@ -74,11 +74,11 @@ DOCK = ["yazi", "kitty", "helix", "beonux-apps", "beonux-ctl", "beonux-updates",
 
 
 class Icons:
-    """Built icon files, looked up the way a theme does: own theme, then Beonux."""
+    """Built icon files, looked up the way a theme does: own theme, then beonux."""
 
     def __init__(self, root: Path, theme: str) -> None:
-        """Look in the theme's own directory first, then Beonux; ink symbolics like the shell."""
-        self.dirs = [root / ("Beonux-Dark" if theme == "dark" else "Beonux"), root / "Beonux"]
+        """Look in the theme's own directory first, then beonux; ink symbolics like the shell."""
+        self.dirs = [root / ("beonux-dark" if theme == "dark" else "beonux"), root / "beonux"]
         self.ink = SURFACE[theme]["ink"]
         t = palette.THEMES[theme]
         self.status = {"error": t["status-critical"], "warning": t["status-warn"], "success": t["status-ok"]}
@@ -211,6 +211,7 @@ def main() -> None:
     ap.add_argument("--wallpaper-light", type=Path, required=True)
     ap.add_argument("--wallpaper-dark", type=Path, required=True)
     args = ap.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
     for theme, wallpaper in (("light", args.wallpaper_light), ("dark", args.wallpaper_dark)):
         path = args.out / f"context-{theme}.svg"
         path.write_text(scene(args.themes, theme, wallpaper), encoding="utf-8")

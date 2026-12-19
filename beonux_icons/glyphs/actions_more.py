@@ -106,6 +106,7 @@ MORE = {
     "document-rename": RENAME,
     "edit-duplicate": DUPLICATE,
     "selection-mode": SELECTION,
+    "checkbox-checked": g(fill=rect(4.5, 4.5, 15, 15, 3.5), line=poly(8.5, 12.2, 11, 14.7, 15.5, 9.6)),
     "screenshot-screen": SCREENSHOT_SCREEN,
     "screenshot-window": SCREENSHOT_WINDOW,
     "screenshot-region": SCREENSHOT_REGION,

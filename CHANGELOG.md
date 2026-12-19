@@ -9,6 +9,46 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ## [Unreleased]
 
+## [0.0.2] - 2026-12-19
+
+### Changed
+
+- **Breaking:** the themes take the Design Guidelines' names: `beonux`, `beonux-dark`,
+  `beonux-mono`, `beonux-tinted`, `beonux-<preset>` and each one's
+  `-dark` twin, in lower case. `Beonux-Mono` and `Beonux-Tinted` (Dusk)
+  are now `beonux-mono-dark` and `beonux-tinted-dark`. Choose the theme
+  again after updating.
+- Every theme falls back through Papirus, Adwaita and hicolor.
+- The beonux Design Guidelines 0.0.4 and Build Workbook 0.0.2, served
+  from cloudcdn.pro, are the source for every icon rule (`AGENTS.md`,
+  `README.md`, `docs/DESIGN-DELTA.md`); the Ceramic ink that differs from
+  the guide is recorded there as the owner's decision.
+
+### Added
+
+- Every name in the Design Guidelines' Icon name reference: the beonux
+  apps' IDs (`org.beonux.Files` and nine more), `caps-lock` and
+  `send-to` as aliases, and three new Symbols: `document-export`,
+  `keyboard-brightness` and `checkbox-checked`. 726 drawings and 1,377
+  aliases now answer 4,386 names.
+- Fuzzing: `fuzz/fuzz_check_svgs.py` fuzzes the inert-SVG check under
+  ClusterFuzzLite and Atheris on pull requests that touch it, and
+  `make check` replays its seed corpus (`fuzz/corpus/check_svgs/`).
+- The README shows the icons in use: a 20-second demo of someone using
+  beonux, from the launcher through Files, Terminal and Settings on the
+  niri strip to the control centre and the overview, in Dusk then
+  Porcelain (`make demo` renders it from the built themes with
+  `tools/demo.py`), and twelve guideline figures, each with a headline
+  and the reason behind it.
+
+### Fixed
+
+- The inert-SVG check (`scripts/check_svgs.py`) parses each file instead
+  of searching it, so it now rejects a namespace-prefixed `<s:script>`,
+  an entity that expands to markup, an animation that sets `href`, a
+  style sheet, an `<?xml-stylesheet?>` instruction and HTML elements,
+  which the old patterns let through. No built icon contained any.
+
 ## [0.0.1] - 2026-12-19
 
 ### Added
@@ -62,5 +102,6 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 - `SECURITY.md` records the Scorecard checks no code change can satisfy,
   and why fuzzing does not apply.
 
-[Unreleased]: https://github.com/sebastienrousseau/beonux-icons/compare/v0.0.1...HEAD
+[Unreleased]: https://github.com/sebastienrousseau/beonux-icons/compare/v0.0.2...HEAD
+[0.0.2]: https://github.com/sebastienrousseau/beonux-icons/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/sebastienrousseau/beonux-icons/releases/tag/v0.0.1

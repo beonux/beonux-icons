@@ -182,7 +182,7 @@ def ink_on(colour: str, ground: str, ratio: float) -> str:
     return ink
 
 
-# PROPOSED dark-theme overrides (Beonux-Dark): the light-silver tile gets a
+# PROPOSED dark-theme overrides (beonux-dark): the light-silver tile gets a
 # deeper bottom edge so it does not glow on Dusk; paper is dimmed so file
 # icons do not glare; folders lose a little lightness.
 CERAMIC_DARK = {"settings": ("#DDE1E8", "#9AA2AF", "#2A303C")}

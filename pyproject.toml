@@ -3,7 +3,7 @@
 
 [project]
 name = "beonux-icons"
-version = "0.0.1"
+version = "0.0.2"
 description = "beonux Ceramic and Symbols icon themes, generated from one glyph source"
 requires-python = ">=3.12"
 license = "LicenseRef-beonux-All-Rights-Reserved"

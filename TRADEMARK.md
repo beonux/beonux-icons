@@ -15,7 +15,7 @@ community free to share, promote and talk about beonux.
 
 - The name **"beonux"**, and any confusingly similar name or spelling.
 - The beonux symbol (the b), the wordmark and every file of the beonux brand kit.
-- The beonux icon themes (`Beonux`, `Beonux-Dark` and their variants).
+- The beonux icon themes (`beonux`, `beonux-dark` and their variants).
 - Any official beonux badge or "Powered by beonux" graphic.
 
 ## 2. Uses allowed without permission
