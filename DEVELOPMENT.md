@@ -1,0 +1,83 @@
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved -->
+
+# Development
+
+The single entry point for working on beonux-icons: the toolchain, every
+gate CI runs and how to run it locally, the test layout and the release
+model.
+
+## Toolchain
+
+| Tool | Version | Used for |
+| :--- | :--- | :--- |
+| Python | 3.12 or later ([docs/POLICIES.md](docs/POLICIES.md)) | the generator, tests and tools |
+| [uv](https://docs.astral.sh/uv/) | current | the locked environment (`uv.lock`) |
+| Node.js | 24 | `npx markdownlint-cli2` in `make lint` |
+| GTK 3 with PyGObject (system Python) | distro | `make gtk` only |
+| `rsvg-convert`, `magick` | distro | `make demo` and the private PNG review sheets only |
+| lychee | current | `make linkcheck` only |
+
+`uv` installs everything else from `uv.lock`; each dependency and its
+reason are in [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
+
+## Every gate
+
+`make check` is the single gate. It runs what CI runs, except the GTK
+check and the external link check, which need the system's PyGObject and
+the network:
+
+| Target | What it proves |
+| :--- | :--- |
+| `make lint` | ruff lint and format; complexity ceilings ([AGENTS.md](AGENTS.md)); the dependency baseline; markdownlint; no em dash in Markdown |
+| `make test` | the Design System conformance tests (`tests/test_icons.py`) |
+| `make coverage-check` | `docs/COVERAGE.md` is what the build answers |
+| `make inert` | every built SVG is inert: no script, handler, external reference or bitmap |
+| `make reproducible` | two builds give a byte-identical release archive |
+| `make audit` | pip-audit finds no advisory in the locked tree |
+| `make gtk` | real GTK 3 resolves the names and recolours symbolics (plain and status classes) |
+| `make linkcheck` | every link in the Markdown resolves |
+
+`make help` lists every target.
+
+## Tests
+
+`tests/test_icons.py` holds every build to the Design System:
+
+- tile and rim geometry and the 48-sample outline; the glyph transform;
+- hue spacing and contrast: status colours at 3:1 on both themes' cards,
+  white at 3:1 on every emblem and badge, preset accents at 4.5:1;
+- glyph rules: at most 12 strokes, on the grid;
+- valid SVG from every renderer; symbolics free of hard-coded colour and
+  outlined with their status class;
+- tiers: tiles only in `apps` and `categories`, no drawing shipped twice;
+- coverage: every name in `data/required-beonux.json`, and every non-brand
+  reference name, resolves;
+- the logo icons carry the brand kit's outline exactly, in beonux Black
+  and White only.
+
+There is no fuzz target: the generator reads only this repository's own
+sources and data, never input it does not control (see
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
+
+## Looking at the icons
+
+```sh
+make sheets     # SVG contact sheets, Porcelain and Dusk, in docs/sheets/
+make context    # the icons in a mock bar, dock, Settings sidebar and 16 px file list
+make install    # copy themes/ into ~/.local/share/icons
+make cache      # gtk-update-icon-cache for each theme
+```
+
+`make context` reads the Design System's Fold wallpapers from
+`WALLPAPER_LIGHT` and `WALLPAPER_DARK`; they are not kept here.
+
+## Release model
+
+Versions start at 0.0.1 and rise by 0.0.1 ([AGENTS.md](AGENTS.md)). Work
+for the next version happens on `feat/v<next-version>`, which is the one
+pull request into `main`. The owner merges it, then pushes a signed
+annotated tag `v<version>` whose message is `beonux-icons v<version>`; the
+release workflow checks the tag, builds the archive twice, and publishes
+`beonux-icons <version>` with the archive, `SHA256SUMS`, an SBOM and build
+provenance. Release highlights are written in `.github/releases/v<version>.md`.

@@ -1,0 +1,62 @@
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved -->
+
+# Changelog
+
+All notable changes to beonux-icons are recorded here, in the form of
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions start
+at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
+
+## [Unreleased]
+
+## [0.0.1] - 2026-12-18
+
+### Added
+
+- The beonux icon themes, generated from one glyph source: `Beonux`,
+  `Beonux-Dark`, seven accent-preset themes with dark twins, and the
+  `Mono`, `Mono-Light`, `Tinted` and `Tinted-Light` appearances.
+- 723 drawings in the Design System's tiers: Ceramic app tiles, Settings
+  badges, plate-less devices, folders, file sheets with a hue band,
+  emblems, full-colour status art and Symbols. 1,365 aliases make them
+  answer 4,352 names.
+- Symbols shipped as filled outlines that GTK recolours, with the
+  `success`, `warning` and `error` classes on status parts, and
+  mirrored `-rtl` twins for directional icons.
+- Hand-tuned 16 and 24 px layouts: larger app glyphs, devices as Symbols,
+  a keyline on file sheets.
+- Pixel fitting for Symbols at 16 and 24 px: every straight stroke sits
+  on a pixel centre, so a minus, an arrow or a window control renders
+  as one dark line instead of two grey ones.
+- A light rim in Dusk for tiles too dark to show their edge there: the
+  Terminal tile, the Appearance badge and the Mono and Tinted tiles.
+- Ceramic glyphs that hold 3:1 against the whole tile: amber and lime
+  take the dark `#2A303C` ink, and green and teal are a little deeper.
+- The beonux icon guidelines ([docs/guidelines/](docs/guidelines/README.md)):
+  principles, colour, Dark Mode, accessibility, right to left, each icon
+  type, sizes and naming, with figures drawn from the build
+  (`make guide-images`) and served from cloudcdn.pro.
+- An Apple HIG audit of the set ([docs/HIG-AUDIT.md](docs/HIG-AUDIT.md)),
+  with what it measured, what it fixed and what needs a decision.
+- The beonux logo as `start-here` and `distributor-logo`, from the
+  brand kit 0.0.1, unchanged.
+- Conformance tests for the Design System: geometry, contrast, glyph
+  rules, tiers, coverage, the logo.
+- Review tools: SVG contact sheets, in-context mock-ups, a real GTK 3
+  check, and the coverage report.
+- The build gives the same bytes on x86-64 Linux and macOS: dashes are
+  cut at exact arc lengths (so every dash is the same length), the
+  knock-out simplifier breaks ties the same way everywhere, and each
+  symbolic outline lists its contours in a fixed order.
+- No two names in a context that differ only in case, so every theme
+  checks out on macOS and Windows: `org.gnome.ghex`, `thunar` and
+  `terminal` give way to `org.gnome.GHex`, `Thunar` and `Terminal`.
+- `Inherits=` names each parent once in the Mono Light and Tinted Light
+  themes.
+- The repository standards: one gate (`make check`), complexity and
+  dependency baselines, an inert-SVG check, reproducible release
+  archives (packed with GNU tar, and failing if tar fails), CI, release
+  and Scorecard workflows, and the governance and security documents.
+
+[Unreleased]: https://github.com/sebastienrousseau/beonux-icons/compare/v0.0.1...HEAD
+[0.0.1]: https://github.com/sebastienrousseau/beonux-icons/releases/tag/v0.0.1

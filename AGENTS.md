@@ -1,0 +1,59 @@
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved -->
+
+# AGENTS.md: beonux-icons
+
+beonux-icons generates the beonux icon themes: every icon is an SVG drawn
+from one glyph source and held to the beonux Design System. Its value is
+that the set is original, consistent and checked: one drawing per meaning,
+one rule per shape, and tests that pin the Design System's numbers. The
+portfolio rules in `~/Code/AGENTS.md` (the standards repository) apply;
+these are the repository's own, and win where they are stricter.
+
+## Rules
+
+1. **All rights reserved.** Nothing here is open source ([LICENSE](LICENSE)).
+   Never add an open-source licence header, and never copy outside code or
+   artwork in.
+2. **Never redraw a third-party mark.** Brands get their own icon on a
+   plate ([docs/THIRD-PARTY-ICONS.md](docs/THIRD-PARTY-ICONS.md)).
+3. **Never redraw the beonux logo.** `brand/logo/` holds the brand kit's
+   files unchanged; replace them from the kit, never edit them.
+4. **SVG only.** Every icon the build writes is an SVG. PNG renders are for
+   review and are never committed or shipped in a theme; the guideline
+   figures are published only to cloudcdn.pro (rule 6).
+5. **Change the generator, never the output.** `themes/` is generated and
+   committed, because the OS pulls icon updates from this repository: run
+   `make build` and commit it with the generator change (`make
+   themes-check` fails otherwise). `docs/COVERAGE.md` is generated and
+   checked; `docs/sheets/` is generated and not committed.
+6. **Only the logo and the guideline figures go to cloudcdn.pro.** The
+   README logo and the figures in `docs/guidelines/` (`make
+   guide-images`, named `guide-<topic>-<version>.png` and never replaced)
+   are served from there; the icons are served from this repository.
+7. **One drawing per meaning.** A second name for an icon is an alias in the
+   catalogue, never a second drawing.
+8. **Design System first.** A rule here that differs from the Design
+   System's Iconography is a change to both, made together.
+9. **Complexity ceilings** per function: cyclomatic 10, cognitive 15,
+   Halstead difficulty 30, 60 lines (500 per file), checked by
+   `scripts/check_complexity.py` against an empty baseline.
+10. **No new dependency** without the owner's approval by name, recorded in
+   [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md); `dependency-baseline.json`
+   only goes down.
+
+## The one command
+
+```sh
+make check
+```
+
+Then `make gtk` where PyGObject is installed. Report what ran, what it
+showed, and what could not run.
+
+## Leave alone
+
+- `LICENSE`, `TRADEMARK.md` and `KEYS.asc`, unless the task is about them.
+- `brand/logo/` (see rule 3) and `data/reference-inventory.json` (names
+  only, from the reference theme).
+- Merging, tagging and publishing: the owner's alone.
