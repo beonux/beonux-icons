@@ -10,20 +10,23 @@ from __future__ import annotations
 
 import math
 
-# Ceramic hue map: Iconography section, "Hue map" table.
+# Ceramic hue map: Iconography section, "Hue map" table. Owner decision
+# 2026-12-19 (docs/HIG-AUDIT.md 4.2): the glyph holds 3:1 across every tile,
+# so amber and lime take the dark ink and green and teal are deepened in
+# OKLCH lightness (-0.03, -0.06) until white reaches 3:1 at the top.
 CERAMIC = {
     "terminal": ("#2A303C", "#12151C", "#FFFFFF"),
     "settings": ("#E9ECF1", "#B9C0CB", "#2A303C"),
     "hardware": ("#6B7686", "#434C5A", "#FFFFFF"),
     "apps": ("#F2694B", "#C23A22", "#FFFFFF"),
-    "power": ("#F5B23A", "#C98410", "#FFFFFF"),
-    "security": ("#2DB37A", "#157A4E", "#FFFFFF"),
-    "updates": ("#1FB5C4", "#0E7F8C", "#FFFFFF"),
+    "power": ("#F5B23A", "#C98410", "#2A303C"),
+    "security": ("#1CA971", "#007146", "#FFFFFF"),
+    "updates": ("#00A2B1", "#006D7A", "#FFFFFF"),
     "files": ("#3A8DF5", "#1A5CC2", "#FFFFFF"),
     "editor": ("#7A68F0", "#4C37C0", "#FFFFFF"),
     "dotfiles": ("#D2558C", "#962A5A", "#FFFFFF"),
     # PROPOSED: the two widest free gaps named by the Iconography section.
-    "lime": ("#86C23F", "#4E8A16", "#FFFFFF"),
+    "lime": ("#86C23F", "#4E8A16", "#2A303C"),
     "purple": ("#B266E6", "#7632B0", "#FFFFFF"),
 }
 
@@ -245,10 +248,10 @@ BADGE_MIN_CONTRAST = 3.0  # Design System minimum for glyphs
 def badge(hue: str) -> tuple[str, str, str]:
     """(top, bottom, ink) of a Settings badge.
 
-    Badges are flat and small (about 28 px) with a white glyph, so the white
-    must reach 3:1 on the badge's lightest stop. Light hues (amber, lime,
-    teal, green) are walked down in OKLCH lightness, both stops together,
-    until it does: same hue, deeper glaze. Dark-ink hues are left as they are.
+    Badges are flat and small (about 28 px), so a white glyph must reach
+    3:1 on the badge's lightest stop. White-ink hues are walked down in
+    OKLCH lightness, both stops together, until it does: same hue, deeper
+    glaze. Dark-ink hues (silver, amber, lime) are left as they are.
     """
     top, bottom, ink = ceramic(hue)
     if ink.upper() != "#FFFFFF":
