@@ -94,13 +94,17 @@ SHEEN = (
     '<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>'
 )
 CERAMIC_RIM = [("0", "#FFFFFF", 0.28), ("0.35", "#FFFFFF", 0.04), ("1", "#000000", 0.26)]
+# PROPOSED (Dusk): light all round, for tiles too dark to show their edge
+# on a dark surface (palette.light_rim). Measured on the Terminal tile.
+DUSK_RIM = [("0", "#FFFFFF", 0.34), ("0.35", "#FFFFFF", 0.14), ("1", "#FFFFFF", 0.18)]
 
 
-def _ceramic_defs(top: str, bottom: str, tile: str) -> str:
+def _ceramic_defs(top: str, bottom: str, tile: str, theme: str = "light") -> str:
+    rim = DUSK_RIM if palette.light_rim(bottom, theme) else CERAMIC_RIM
     return (
         _gradient("bg", [("0", top, 1), ("1", bottom, 1)])
         + SHEEN
-        + _gradient("rim", CERAMIC_RIM)
+        + _gradient("rim", rim)
         + DROP
         + GLYPH_SHADOW
         + f'<path id="tile" d="{tile}"/><clipPath id="clip"><use xlink:href="#tile"/></clipPath>'
@@ -156,7 +160,7 @@ def ceramic(  # noqa: PLR0913, PLR0917 - hue, size, mirror and theme are all ind
     transform, stroke = tile_glyph(size)
     style = Style(ink, stroke, shadow=size > TINY)
     body = _tile(sheen=True) + _glyph_group(pick(glyph, size), style, transform, mirror)
-    return _doc(size, title, _ceramic_defs(top, bottom, geometry.squircle()), body)
+    return _doc(size, title, _ceramic_defs(top, bottom, geometry.squircle(), theme), body)
 
 
 def mono(  # noqa: PLR0913, PLR0917 - theme, tint, size and mirror are all independent
@@ -169,7 +173,7 @@ def mono(  # noqa: PLR0913, PLR0917 - theme, tint, size and mirror are all indep
     transform, stroke = tile_glyph(size)
     style = Style(ink, stroke, shadow=False)
     body = _tile(sheen=False) + _glyph_group(pick(glyph, size), style, transform, mirror)
-    return _doc(size, title, _ceramic_defs(ground, ground, geometry.squircle()), body)
+    return _doc(size, title, _ceramic_defs(ground, ground, geometry.squircle(), theme), body)
 
 
 FOLDER_BACK = (
@@ -346,7 +350,9 @@ def status(  # noqa: PLR0913, PLR0917 - token, theme, size and mirror are all in
     return symbolic(glyph, size, title, mirror).replace("currentColor", colour)
 
 
-def badge(glyph: Glyph, hue: str, title: str, size: int = 128, mirror: bool = False) -> str:
+def badge(  # noqa: PLR0913, PLR0917 - hue, size, mirror and theme are all independent
+    glyph: Glyph, hue: str, title: str, size: int = 128, mirror: bool = False, theme: str = "light"
+) -> str:
     """A Settings pane: the glyph in white on a flat hue squircle.
 
     Flatter than Ceramic (no sheen, no glyph glaze, a soft contact shadow)
@@ -364,7 +370,7 @@ def badge(glyph: Glyph, hue: str, title: str, size: int = 128, mirror: bool = Fa
         + RIM_USE
         + _glyph_group(pick(glyph, size), style, f"translate({offset:.4g} {offset:.4g}) scale({scale})", mirror)
     )
-    return _doc(size, title, _ceramic_defs(top, bottom, geometry.squircle()), body)
+    return _doc(size, title, _ceramic_defs(top, bottom, geometry.squircle(), theme), body)
 
 
 DEVICE_BODY = [("0", "#F4F6F9", 1), ("0.55", "#D5DAE2", 1), ("1", "#A9B1BE", 1)]

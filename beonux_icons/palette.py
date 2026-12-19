@@ -195,6 +195,17 @@ def ceramic(hue: str, theme: str = "light") -> tuple[str, str, str]:
     return CERAMIC[key]
 
 
+# PROPOSED (Dusk): a tile whose base reads below this against the Dusk card
+# loses its outline there, because its drop shadow and dark lower rim
+# vanish on a dark surface. Such a tile gets a light rim all round instead.
+SILHOUETTE = 1.5
+
+
+def light_rim(base: str, theme: str) -> bool:
+    """Whether a tile with this base colour needs the light rim in `theme`."""
+    return theme == "dark" and contrast(base, THEMES["dark"]["surface-card"]) < SILHOUETTE
+
+
 def darker(colour: str, amount: float) -> str:
     """`colour` with OKLCH lightness moved by `amount` (negative = darker)."""
     ok_l, chroma, hue = to_oklch(colour)

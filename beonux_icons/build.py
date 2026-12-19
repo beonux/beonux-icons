@@ -68,10 +68,10 @@ def variants() -> list[Variant]:
         Variant("Beonux", "beonux Ceramic icons and Symbols", "Adwaita,hicolor"),
         Variant(
             "Beonux-Dark",
-            "beonux, Dusk: status art, emblems, paper, folders and the silver tile tuned for dark",
+            "beonux, Dusk: status art, emblems, paper, folders, the silver tile and dark-tile rims tuned for dark",
             "Beonux,Adwaita,hicolor",
             theme="dark",
-            kinds=("status", "symbol", "emblem", "document", "folder", "ceramic", "device"),
+            kinds=("status", "symbol", "emblem", "document", "folder", "ceramic", "badge", "device"),
         ),
     ]
     for p in PRESETS:
@@ -127,11 +127,11 @@ def _full_renderer(icon: Icon, v: Variant) -> Renderer | None:
 
     if kind == "ceramic" and v.mono:
         return lambda s, m: render.mono(g, t, v.theme, v.mono == "tinted", s, m)
-    if kind == "ceramic" and v.theme == "dark" and palette.HUE.get(icon.hue, icon.hue) not in palette.CERAMIC_DARK:
+    if _same_in_dusk(icon, v):
         return None  # identical in both themes: inherit from Beonux
     table: dict[str, Renderer] = {
         "ceramic": lambda s, m: render.ceramic(g, icon.hue, t, s, m, v.theme),
-        "badge": lambda s, m: render.badge(g, icon.hue, t, s, m),
+        "badge": lambda s, m: render.badge(g, icon.hue, t, s, m, v.theme),
         "device": lambda s, m: render.device(g, t, s, m, v.theme, icon.symbolic_glyph),
         "emblem": lambda s, m: render.emblem(g, accent("light") if _accent(icon) else icon.hue, t, s, v.theme),
         "folder": lambda s, m: render.folder(render.Emboss(g, icon.native), t, v.preset, s, icon.open_, m, v.theme),
@@ -142,6 +142,20 @@ def _full_renderer(icon: Icon, v: Variant) -> Renderer | None:
         "symbol": lambda s, m: render.status(g, "text-primary", v.theme, s, t, m),
     }
     return table.get(kind)
+
+
+def _same_in_dusk(icon: Icon, v: Variant) -> bool:
+    """Whether a Dusk variant would draw a tile exactly as Beonux does.
+
+    A Ceramic tile differs when its hue has Dusk values or needs the light
+    rim; a Settings badge differs only when it needs the light rim.
+    """
+    if v.theme != "dark" or icon.kind not in {"ceramic", "badge"}:
+        return False
+    if icon.kind == "badge":
+        return not palette.light_rim(palette.badge(icon.hue)[1], "dark")
+    _, bottom, _ = palette.ceramic(icon.hue, "dark")
+    return not (palette.HUE.get(icon.hue, icon.hue) in palette.CERAMIC_DARK or palette.light_rim(bottom, "dark"))
 
 
 def _accent(icon: Icon) -> bool:

@@ -2,7 +2,7 @@
 # Licence: LICENSE; the beonux name, logo and icons: TRADEMARK.md.
 [Icon Theme]
 Name=Beonux-Dark
-Comment=beonux, Dusk: status art, emblems, paper, folders and the silver tile tuned for dark
+Comment=beonux, Dusk: status art, emblems, paper, folders, the silver tile and dark-tile rims tuned for dark
 Inherits=Beonux,Adwaita,hicolor
 Example=folder
 DesktopDefault=48
