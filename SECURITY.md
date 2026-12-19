@@ -38,3 +38,22 @@ beonux-icons writes SVG files and an `index.theme` per theme. In scope:
   goes down, and audited with pip-audit on every push.
 - Release archives are built twice and compared, and carry SHA-256 sums,
   an SBOM and build provenance.
+- CodeQL analyses the Python and the workflows on every pull request,
+  every push to `main` and weekly; findings are code-scanning alerts.
+
+## OpenSSF Scorecard
+
+Scorecard runs weekly and on every push to `main`. Its checks that no
+code change can satisfy, and what does:
+
+- **Fuzzing:** not applicable. Fuzzing protects parsers of input an
+  attacker controls; the generator reads only this repository's own
+  sources and data ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)), and
+  its output is scanned instead (`scripts/check_svgs.py`).
+- **Branch-Protection:** a protection rule on `main` (pull requests and
+  the `validate` check required), set by the owner.
+- **Code-Review:** approved reviews on merged pull requests, which needs
+  a second maintainer.
+- **Maintained:** repository age and activity; it clears with time.
+- **CII-Best-Practices:** an OpenSSF Best Practices badge, registered by
+  the owner.

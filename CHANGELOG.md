@@ -9,6 +9,13 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ## [Unreleased]
 
+### Added
+
+- CodeQL static analysis of the Python and the workflows, on every pull
+  request, every push to `main` and weekly.
+- `SECURITY.md` records the Scorecard checks no code change can satisfy,
+  and why fuzzing does not apply.
+
 ## [0.0.1] - 2026-12-18
 
 ### Added
