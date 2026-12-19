@@ -58,7 +58,7 @@ def folders_and_documents() -> str:
     for i, theme in enumerate(FOLDER_THEMES):
         x = 40 + gap + i * (160 + gap)
         body += nest(icon_svg(folder, FULL, theme), f"f{i}-", (x, 110), 160)
-        body += text(theme.removeprefix("beonux-") if i else "Default", (x + 80, 320), Style(LIGHT[3], 19))
+        body += text(theme.removeprefix("beonux-").capitalize() if i else "Default", (x + 80, 320), Style(LIGHT[3], 19))
     docs = [(find("mimetypes", n), find("mimetypes", n).title) for n in DOCUMENTS]
     body += _row(docs, (40, 545, 1520), 170, "beonux", LIGHT)
     return document(body, LIGHT[0])
