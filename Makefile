@@ -23,7 +23,7 @@ EPOCH   := $(shell git log -1 --format=%ct 2>/dev/null || echo 0)
 TAR     ?= $(shell command -v gtar 2>/dev/null || echo tar)
 
 .PHONY: help check all lint fmt test build themes-check coverage coverage-check inert reproducible dist sbom audit gtk linkcheck \
-        sheets context demo cache install clean
+        sheets guide-images context demo cache install clean
 
 help: ## List the tasks
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -101,6 +101,9 @@ linkcheck: ## Check every link in the Markdown (network; config in lychee.toml)
 sheets: ## SVG contact sheets, Porcelain and Dusk, in docs/sheets/
 	$(PY) -m tools.svgsheet docs/sheets/contact-sheet.svg --theme light
 	$(PY) -m tools.svgsheet docs/sheets/contact-sheet-dark.svg --theme dark
+
+guide-images: ## Figures for docs/guidelines/ at 2x in $(BUILD)/guide/, for cloudcdn.pro (rsvg-convert)
+	$(PY) -m tools.guide $(BUILD)/guide --version $(VERSION)
 
 context: build ## The icons in a mock bar, dock, Settings sidebar and file list on the Fold wallpapers
 	$(PY) -m tools.context $(OUT) docs/sheets --wallpaper-light $(WALLPAPER_LIGHT) --wallpaper-dark $(WALLPAPER_DARK)

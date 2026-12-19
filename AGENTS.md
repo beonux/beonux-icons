@@ -20,14 +20,17 @@ these are the repository's own, and win where they are stricter.
 3. **Never redraw the beonux logo.** `brand/logo/` holds the brand kit's
    files unchanged; replace them from the kit, never edit them.
 4. **SVG only.** Every icon the build writes is an SVG. PNG renders are for
-   private review and are never committed or shipped.
+   review and are never committed or shipped in a theme; the guideline
+   figures are published only to cloudcdn.pro (rule 6).
 5. **Change the generator, never the output.** `themes/` is generated and
    committed, because the OS pulls icon updates from this repository: run
    `make build` and commit it with the generator change (`make
    themes-check` fails otherwise). `docs/COVERAGE.md` is generated and
    checked; `docs/sheets/` is generated and not committed.
-6. **Only the logo goes to cloudcdn.pro.** The README logo is served from
-   there; the icons are served from this repository.
+6. **Only the logo and the guideline figures go to cloudcdn.pro.** The
+   README logo and the figures in `docs/guidelines/` (`make
+   guide-images`, named `guide-<topic>-<version>.png` and never replaced)
+   are served from there; the icons are served from this repository.
 7. **One drawing per meaning.** A second name for an icon is an alias in the
    catalogue, never a second drawing.
 8. **Design System first.** A rule here that differs from the Design
