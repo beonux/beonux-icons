@@ -7,7 +7,7 @@
 <h1 align="center">beonux-icons</h1>
 
 <p align="center">
-  The beonux icon themes: original SVG icons, generated from one glyph source and held to the beonux Design System.
+  Every icon on the beonux desktop: glazed Ceramic app tiles, Settings badges, folders, documents and sharp Symbols, all original, generated from one source and checked against the beonux Design Guidelines.
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/beonux-icons/v1/images/demo-0.0.2.gif" alt="The beonux desktop on the Fold wallpaper, light then dark: the bar's 16 px Symbols and a dock of nine Ceramic app icons, Files, Terminal, Editor, Apps, Settings, Dotfiles, Security, Calendar and Maps" width="100%" />
+  <img src="https://cloudcdn.pro/beonux-icons/v1/images/demo-0.0.2-2.gif" alt="Someone using beonux in Dusk: the launcher finds Files, Files opens on the niri strip with folders and documents, Terminal and Settings open from the dock, then the control centre switches the desktop to Porcelain and the overview zooms out over every window" width="100%" />
 </p>
 
 ---
@@ -113,12 +113,10 @@ beonux-icons is the icon layer of beonux. It follows the [beonux Design Guidelin
 0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf) (Build the icon themes), and takes the logo unchanged from the beonux brand kit. Every theme after the first
 inherits from `beonux` and draws only what differs.
 
-<p align="center">
-  <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-overview-0.0.1.png" alt="Eight Ceramic app icons shown twice, on the light Porcelain surface and on the dark Dusk surface" width="100%" />
-</p>
+**Porcelain and Dusk.** Every app icon is a Ceramic tile: a superellipse glazed in its app's hue, lit from above, carrying one white or dark glyph that says what the app does. The same tile holds its edge and its colour on the light Porcelain surface and on the deep blue-black of Dusk.
 
 <p align="center">
-  <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-appearances-0.0.1.png" alt="Three app icons in six appearances: Default, Dark, Mono Light, Mono, Tinted Light and Tinted" width="100%" />
+  <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-overview-0.0.1.png" alt="Eight Ceramic app icons shown twice, on the light Porcelain surface and on the dark Dusk surface" width="100%" />
 </p>
 
 | Component | Purpose | Use case |
@@ -128,6 +126,12 @@ inherits from `beonux` and draws only what differs.
 | `beonux-<preset>` and `beonux-<preset>-dark` | Folders and accent art in Indigo, Slate, Rose, Coral, Gilt, Green or Graphite | folders that match the accent you chose (the base theme's folders are blue) |
 | `beonux-mono`, `beonux-mono-dark` | App tiles as neutral tiles with the glyph in the text colour | the Mono appearance |
 | `beonux-tinted`, `beonux-tinted-dark` | App tiles with the glyph in the accent | the Tinted appearance |
+
+**One drawing, six appearances.** Mono and Tinted are not separate artwork. The build puts the same glyph on a neutral glass tile, in the text colour or in your accent, so switching the appearance never changes what an icon means. [Appearances](docs/guidelines/appearances.md)
+
+<p align="center">
+  <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-appearances-0.0.1.png" alt="Three app icons in six appearances: Default, Dark, Mono Light, Mono, Tinted Light and Tinted" width="100%" />
+</p>
 
 ---
 
@@ -144,52 +148,52 @@ inherits from `beonux` and draws only what differs.
 | Right to left | Mirrored `-rtl` twins for directional icons | Done |
 | Brands | Never redrawn: own icon on a plate ([docs/THIRD-PARTY-ICONS.md](docs/THIRD-PARTY-ICONS.md)) | Policy; plates not built yet |
 
-<p align="center">
-  <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-app-icon-anatomy-0.0.1.png" alt="A Ceramic app icon enlarged, with callouts for the rim, the sheen, the glyph, the glaze, the superellipse tile and the contact shadow" width="49%" />
-  <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-color-0.0.1.png" alt="Twelve Ceramic tiles, one for each hue family, labelled with the family name and its top and bottom colours" width="49%" />
-</p>
+**Made like an object.** Rim, sheen, glaze and contact shadow are fixed numbers in the generator, taken from the Design System's masters, so every tile catches the light the same way, from the 512 px master down to hand-tuned 32, 24 and 16 px layouts. [App icons](docs/guidelines/app-icons.md)
 
 <p align="center">
-  [App icons](docs/guidelines/app-icons.md) · [Color](docs/guidelines/color.md)
+  <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-app-icon-anatomy-0.0.1.png" alt="A Ceramic app icon enlarged, with callouts for the rim, the sheen, the glyph, the glaze, the superellipse tile and the contact shadow" width="100%" />
 </p>
 
-<p align="center">
-  <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-settings-badges-0.0.1.png" alt="The Settings sidebar with eight badges, Network, Bluetooth, Display, Sound, Power, Notifications, Appearance and Keyboard, on Porcelain and on Dusk" width="49%" />
-  <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-folders-and-documents-0.0.1.png" alt="Folders in six accent colours, and five documents: text, spreadsheet, presentation, image and audio" width="49%" />
-</p>
+**Colour you can find things by.** Hue carries identity, the glyph carries meaning. Twelve hue families each stand for a kind of thing, so people learn to find an app by its colour before they read its name, and every glyph holds 3:1 against both ends of its tile. [Color](docs/guidelines/color.md)
 
 <p align="center">
-  [Settings badges](docs/guidelines/settings-badges.md) · [Folders and documents](docs/guidelines/folders-and-documents.md)
+  <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-color-0.0.1.png" alt="Twelve Ceramic tiles, one for each hue family, labelled with the family name and its top and bottom colours" width="100%" />
 </p>
+
+**Files you know at a glance.** Folders press their glyph into the front and follow the accent you pick. Documents are porcelain sheets that show their type with a hue and a metaphor, never a file extension. [Folders and documents](docs/guidelines/folders-and-documents.md)
+
+<p align="center">
+  <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-folders-and-documents-0.0.1.png" alt="Folders in six accent colours, and five documents: text, spreadsheet, presentation, image and audio" width="100%" />
+</p>
+
+**Settings you can scan.** Flat badges in the pane's hue with a white Symbol, deepened until the white reaches 3:1, so a sidebar reads at 28 px without the depth of a full tile. [Settings badges](docs/guidelines/settings-badges.md)
+
+<p align="center">
+  <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-settings-badges-0.0.1.png" alt="The Settings sidebar with eight badges, Network, Bluetooth, Display, Sound, Power, Notifications, Appearance and Keyboard, on Porcelain and on Dusk" width="100%" />
+</p>
+
+**Symbols that stay sharp.** Every Symbol is drawn on a 24-unit grid with four keylines that give circles, squares and rectangles the same weight. At 16 and 24 px the build moves each straight stroke onto the pixel grid, so it lands crisp instead of blurring across two pixels. [Symbols](docs/guidelines/symbols.md)
 
 <p align="center">
   <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-symbol-keylines-0.0.1.png" alt="The four keylines of the 24-unit grid, a circle, a square, a portrait and a landscape rectangle, each with a symbol drawn on it" width="49%" />
   <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-symbol-pixel-fitting-0.0.1.png" alt="Four symbols at 16 px, shown as enlarged pixels: blurred when scaled straight from the drawing, crisp after pixel fitting" width="49%" />
 </p>
 
-<p align="center">
-  [Symbols](docs/guidelines/symbols.md) · [Sizes and naming](docs/guidelines/sizes-and-naming.md)
-</p>
+**Status that never relies on colour.** Warnings, errors, presence and emblems each have their own shape as well as their status colour. Print them in one ink and you can still tell away from busy. [Status and emblems](docs/guidelines/status-and-emblems.md)
 
 <p align="center">
   <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-status-and-emblems-0.0.1.png" alt="Five status icons and five emblems, on Porcelain and on Dusk" width="49%" />
-  <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-devices-0.0.1.png" alt="Six devices, a laptop, a desktop computer, a phone, headphones, a camera and a hard disk, on Porcelain and on Dusk" width="49%" />
+  <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-accessibility-0.0.1.png" alt="Six presence states, available, away, idle, busy, invisible and offline, in colour and then all in one ink: the shapes alone still tell them apart" width="49%" />
 </p>
 
-<p align="center">
-  [Status and emblems](docs/guidelines/status-and-emblems.md) · [Devices](docs/guidelines/devices.md)
-</p>
+**Ready for every light and every language.** beonux-dark redraws only what changes at night: a light rim for dark tiles, deeper paper and status art. Every icon that points or moves has a mirrored twin for right-to-left languages; a clock or a shield is never mirrored. [Dark Mode](docs/guidelines/dark-mode.md)
 
 <p align="center">
   <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-dark-mode-0.0.1.png" alt="The same five icons, a terminal, Settings, a folder, a document and a Settings badge, on Porcelain and on Dusk" width="49%" />
   <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-right-to-left-0.0.1.png" alt="Four directional symbols, forward, undo, indent and play, with their mirrored twins; a shield and a clock are not mirrored" width="49%" />
 </p>
 
-<p align="center">
-  [Dark mode](docs/guidelines/dark-mode.md) · [Right to left](docs/guidelines/right-to-left.md)
-</p>
-
-Every rule behind these figures is in [the icon guidelines](docs/guidelines/README.md), drawn by `make guide-images` from the built themes.
+Every figure is drawn by `make guide-images` from the built themes, and every rule behind it is in [the icon guidelines](docs/guidelines/README.md).
 
 ---
 
@@ -244,7 +248,7 @@ See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
 | :--- | :--- | :--- |
 | `OUT` | `themes` | where `make build` writes the themes |
 | `PREFIX` | `~/.local/share/icons` | where `make install` copies them |
-| `WALLPAPER_LIGHT`, `WALLPAPER_DARK` | `~/Downloads/beonux-fold-*.webp` | the wallpapers `make context` and `make demo` use |
+| `WALLPAPER_LIGHT`, `WALLPAPER_DARK` | `~/Downloads/beonux-fold-*.webp` | the Fold wallpapers (light and dark, as in the Design Guidelines) that `make context` and `make demo` draw on |
 
 The build itself (`python -m beonux_icons.build`) takes `--out DIR` and `--only THEME,...`.
 
@@ -256,7 +260,7 @@ The build itself (`python -m beonux_icons.build`) takes `--out DIR` and `--only 
 | :--- | :--- |
 | `make sheets` | SVG contact sheets of every drawing, Porcelain and Dusk, in `docs/sheets/` |
 | `make context` | the icons in a mock bar, dock, Settings sidebar and 16 px file list, in `docs/sheets/` |
-| `make demo` | `.github/demo.gif`, the README demo: the desktop's bar and dock, Porcelain then Dusk |
+| `make demo` | `.github/demo.gif`, the README demo: someone using beonux, from the launcher to the overview, Dusk then Porcelain |
 | `make gtk` | nothing: loads the theme through GTK 3 and checks lookups and recolouring |
 
 ---

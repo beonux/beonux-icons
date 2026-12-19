@@ -34,9 +34,12 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 - Fuzzing: `fuzz/fuzz_check_svgs.py` fuzzes the inert-SVG check under
   ClusterFuzzLite and Atheris on pull requests that touch it, and
   `make check` replays its seed corpus (`fuzz/corpus/check_svgs/`).
-- The README shows the icons: a demo of the desktop's bar and dock in
-  Porcelain and Dusk (`make demo` renders `.github/demo.gif` from the
-  built themes), and fifteen figures from the icon guidelines.
+- The README shows the icons in use: a 20-second demo of someone using
+  beonux, from the launcher through Files, Terminal and Settings on the
+  niri strip to the control centre and the overview, in Dusk then
+  Porcelain (`make demo` renders it from the built themes with
+  `tools/demo.py`), and twelve guideline figures, each with a headline
+  and the reason behind it.
 
 ### Fixed
 
