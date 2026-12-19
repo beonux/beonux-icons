@@ -49,13 +49,19 @@ beonux-icons writes SVG files and an `index.theme` per theme. In scope:
 
 ## OpenSSF Scorecard
 
-Scorecard runs weekly and on every push to `main`. Its checks that no
-code change can satisfy, and what does:
+Scorecard runs weekly and on every push to `main`. SAST (CodeQL) and
+Fuzzing (ClusterFuzzLite) are met in code; SAST's score rises as the
+commits from before CodeQL leave its window. The checks no code change
+can satisfy, and what does:
 
-- **Branch-Protection:** a protection rule on `main` (pull requests and
-  the `validate` check required), set by the owner.
+- **Branch-Protection:** `main`'s ruleset blocks deletion and force
+  pushes, and requires signed commits, a pull request and the
+  `validate`, `Analyze (python)` and `Analyze (actions)` checks. The
+  higher tiers need approving reviews from someone other than the
+  author, so they wait for a second maintainer.
 - **Code-Review:** approved reviews on merged pull requests, which needs
   a second maintainer.
-- **Maintained:** repository age and activity; it clears with time.
+- **Maintained:** the repository must be 90 days old (from 2027-03-19)
+  and active; it clears with time.
 - **CII-Best-Practices:** an OpenSSF Best Practices badge, registered by
   the owner.
