@@ -17,6 +17,10 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   are now `beonux-mono-dark` and `beonux-tinted-dark`. Choose the theme
   again after updating.
 - Every theme falls back through Papirus, Adwaita and hicolor.
+- The beonux Design Guidelines 0.0.4 and Build Workbook 0.0.2, served
+  from cloudcdn.pro, are the source for every icon rule (`AGENTS.md`,
+  `README.md`, `docs/DESIGN-DELTA.md`); the Ceramic ink that differs from
+  the guide is recorded there as the owner's decision.
 
 ### Added
 

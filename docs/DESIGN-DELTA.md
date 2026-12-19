@@ -1,5 +1,11 @@
 # Design delta: this generator and the Design System
 
+The sources are the [beonux Design Guidelines 0.0.4](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-design-guidelines-0.0.4.pdf) (Icons, Icon theme, Token reference, the
+Icon name reference) and the [beonux Build Workbook 0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf) (Build the icon themes). Checked
+against them on 2026-12-19: the tile, sheen, rim, glyph, glaze and shadow numbers, the hand-tuned 16, 24
+and 32 px sizes, the Symbol strokes, the build checks, the theme names and fallbacks, and every name in
+the Icon name reference (`tests/test_guide_names.py`). What still differs is listed below.
+
 The beonux Design System's Iconography section now records the tiers, recipes and
 tokens this generator uses (updated 2026-12-18: tiers, Settings badges, devices, documents,
 emblems, outlined Symbols with GTK status classes, third-party icons; tokens
@@ -25,16 +31,14 @@ where its own masters break its rules.
   that is the Terminal tile (1.04:1), the Appearance badge and the Mono and Tinted tiles
   (1.30:1). `palette.SILHOUETTE` and `render.DUSK_RIM`; the values must reach `tokens.json`.
 
-- **Ceramic ink.** Owner decision 2026-12-19: every Ceramic glyph reaches 3:1 on both stops
-  of its tile. Amber and lime keep their hues and take the `#2A303C` ink; green becomes
+- **Ceramic ink.** Owner decision 2026-12-19, kept against the Design Guidelines 0.0.4: every
+  Ceramic glyph reaches 3:1 on both stops of its tile, as the guide's own Accessibility rule asks
+  of symbols. The guide's hue map gives every tile but Settings a white glyph, with green
+  `#2DB37A` to `#157A4E` and teal `#1FB5C4` to `#0E7F8C`; white on amber is about 2:1. The next
+  edition should carry these values. Amber and lime keep their hues and take the `#2A303C` ink; green becomes
   `#1CA971` to `#007146` and teal `#00A2B1` to `#006D7A` (OKLCH lightness -0.03 and -0.06),
   with white ink. `palette.CERAMIC`, held by `tests/test_ceramic_ink.py`; the values must
   reach `tokens.json`.
-
-## Open decisions for the owner
-
-- **Logo.** `start-here` and the About and greeter marks need the beonux logo. The Design
-  System says not to draw a placeholder, so `start-here` is left to fall back.
 
 ## Places where the Design System's own masters break a rule
 

@@ -33,8 +33,13 @@ these are the repository's own, and win where they are stricter.
    are served from there; the icons are served from this repository.
 7. **One drawing per meaning.** A second name for an icon is an alias in the
    catalogue, never a second drawing.
-8. **Design System first.** A rule here that differs from the Design
-   System's Iconography is a change to both, made together.
+8. **Design System first.** The beonux Design Guidelines
+   ([0.0.4](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-design-guidelines-0.0.4.pdf)) and the
+   Build Workbook ([0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf))
+   define every icon and visual; a newer edition supersedes them. A rule
+   here that differs from them is recorded in
+   [docs/DESIGN-DELTA.md](docs/DESIGN-DELTA.md) with the owner's
+   decision, as the change the next edition should carry.
 9. **Complexity ceilings** per function: cyclomatic 10, cognitive 15,
    Halstead difficulty 30, 60 lines (500 per file), checked by
    `scripts/check_complexity.py` against an empty baseline.

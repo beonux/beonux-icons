@@ -104,8 +104,9 @@ gsettings set org.gnome.desktop.interface icon-theme 'beonux-dark'  # Dusk
 
 ## The beonux-icons ecosystem
 
-beonux-icons is the icon layer of beonux. It draws from the beonux Design System (Iconography,
-tokens) and takes the logo unchanged from the beonux brand kit. Every theme after the first
+beonux-icons is the icon layer of beonux. It follows the [beonux Design Guidelines
+0.0.4](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-design-guidelines-0.0.4.pdf) (Icons, Icon theme, the Icon name reference) and the [Build Workbook
+0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf) (Build the icon themes), and takes the logo unchanged from the beonux brand kit. Every theme after the first
 inherits from `beonux` and draws only what differs.
 
 | Component | Purpose | Use case |
