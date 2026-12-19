@@ -9,9 +9,11 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ## [Unreleased]
 
+## [0.0.2] - 2026-12-19
+
 ### Changed
 
-- The themes take the Design Guidelines' names: `beonux`, `beonux-dark`,
+- **Breaking:** the themes take the Design Guidelines' names: `beonux`, `beonux-dark`,
   `beonux-mono`, `beonux-tinted`, `beonux-<preset>` and each one's
   `-dark` twin, in lower case. `Beonux-Mono` and `Beonux-Tinted` (Dusk)
   are now `beonux-mono-dark` and `beonux-tinted-dark`. Choose the theme
@@ -94,5 +96,6 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 - `SECURITY.md` records the Scorecard checks no code change can satisfy,
   and why fuzzing does not apply.
 
-[Unreleased]: https://github.com/sebastienrousseau/beonux-icons/compare/v0.0.1...HEAD
+[Unreleased]: https://github.com/sebastienrousseau/beonux-icons/compare/v0.0.2...HEAD
+[0.0.2]: https://github.com/sebastienrousseau/beonux-icons/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/sebastienrousseau/beonux-icons/releases/tag/v0.0.1
