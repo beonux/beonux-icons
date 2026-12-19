@@ -28,7 +28,7 @@ in an editor, so a rule changed once changes every icon it covers.
   appearance (Mono, Tinted). A variant draws only what differs from the
   theme it inherits.
 
-The registry, about 723 drawings and 1,365 aliases, lives in memory for one
+The registry, about 726 drawings and 1,377 aliases, lives in memory for one
 build; nothing persists between builds except the files written.
 
 ## Pipeline

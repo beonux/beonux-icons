@@ -55,6 +55,7 @@ RTL = frozenset(
         "sidebar-hide",
         "sidebar-hide-right",
         "external-link",
+        "document-export",
     }
 )
 
@@ -72,6 +73,9 @@ TITLES = {
     "keyboard-caps-lock-off": "Caps Lock Off",
     "keyboard-num-lock": "Num Lock On",
     "keyboard-num-lock-off": "Num Lock Off",
+    "keyboard-brightness": "Keyboard Brightness",
+    "checkbox-checked": "Checked",
+    "document-export": "Export",
     "view-pip": "Picture in Picture",
     "pip-out": "Leave Picture in Picture",
     "niri-overview": "Overview",
@@ -174,6 +178,9 @@ ALIASES: dict[str, dict[str, str]] = {
         "xapp-go-history-next": "go-next",
         "xapp-go-history-previous": "go-previous",
         "cinnamon-caps-lock": "keyboard-caps-lock",
+        # Design Guidelines names (Icon name reference)
+        "caps-lock": "keyboard-caps-lock",
+        "send-to": "document-send",
         "cinnamon-caps-lock-off": "keyboard-caps-lock-off",
         "cinnamon-num-lock": "keyboard-num-lock",
         "cinnamon-num-lock-off": "keyboard-num-lock-off",

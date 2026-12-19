@@ -18,6 +18,14 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   again after updating.
 - Every theme falls back through Papirus, Adwaita and hicolor.
 
+### Added
+
+- Every name in the Design Guidelines' Icon name reference: the beonux
+  apps' IDs (`org.beonux.Files` and nine more), `caps-lock` and
+  `send-to` as aliases, and three new Symbols: `document-export`,
+  `keyboard-brightness` and `checkbox-checked`. 726 drawings and 1,377
+  aliases now answer 4,386 names.
+
 ## [0.0.1] - 2026-12-19
 
 ### Added

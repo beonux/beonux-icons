@@ -170,11 +170,16 @@ _CATEGORY_BADGES = {
 # Aliases, one canonical per line: "canonical: alias alias ...". A canonical
 # may be "context/name" for a drawing that lives in another context.
 _APP_ALIASES = """
-helix: com.helix_editor.Helix
-kitty: utilities-terminal Etermutilities-terminal Terminal bash br.app.pw3270.terminal com.gexperts.Tilix deepin-terminal gnome-eterm gnome-terminal gnome-xterm io.github.tofudd.lanchat.terminal konsole lxterminal openterm org.gnome.Ptyxis org.gnome.Terminal org.xfce.terminal org.xfce.terminal-settings org.xfce.terminalemulator qterminal terminal-tango terra tilda velocitty xfce-terminal guake yakuake org.kde.yakuake terminator terminix terminology sakura xterm xterm-color xterm-color_32x32 xterm-color_48x48 xterm_32x32 xterm_48x48 finalterm final-term gksu-root-terminal byobu
-beonux-apps: app-launcher gnome-panel-launcher org.xfce.panel.launcher gnome-do synapse ulauncher
-beonux-updates: system-software-update software-update-available software-update-urgent aptdaemon-update-cache aptdaemon-upgrade aptkit-update-cache aptkit-upgrade pamac-updater update-manager zen-icon zen-icon.svg update-notifier
-beonux-ctl: preferences-system configuration_section gtk-preferences org.xfce.settings.editor system-settings preferences-management-service
+helix: com.helix_editor.Helix org.beonux.Editor
+yazi: org.beonux.Files
+beonux-security: org.beonux.Security
+beonux-power: org.beonux.PowerMode
+beonux-hardware: org.beonux.Hardware
+beonux-dotfiles: org.beonux.Dotfiles
+kitty: org.beonux.Terminal utilities-terminal Etermutilities-terminal Terminal bash br.app.pw3270.terminal com.gexperts.Tilix deepin-terminal gnome-eterm gnome-terminal gnome-xterm io.github.tofudd.lanchat.terminal konsole lxterminal openterm org.gnome.Ptyxis org.gnome.Terminal org.xfce.terminal org.xfce.terminal-settings org.xfce.terminalemulator qterminal terminal-tango terra tilda velocitty xfce-terminal guake yakuake org.kde.yakuake terminator terminix terminology sakura xterm xterm-color xterm-color_32x32 xterm-color_48x48 xterm_32x32 xterm_48x48 finalterm final-term gksu-root-terminal byobu
+beonux-apps: org.beonux.Apps app-launcher gnome-panel-launcher org.xfce.panel.launcher gnome-do synapse ulauncher
+beonux-updates: org.beonux.Updates system-software-update software-update-available software-update-urgent aptdaemon-update-cache aptdaemon-upgrade aptkit-update-cache aptkit-upgrade pamac-updater update-manager zen-icon zen-icon.svg update-notifier
+beonux-ctl: org.beonux.Settings preferences-system configuration_section gtk-preferences org.xfce.settings.editor system-settings preferences-management-service
 beonux-machines: boxes gnome-boxes org.gnome.Boxes virtman virt-manager
 beonux-firmware: org.gnome.Firmware
 beonux-containers: distrobox

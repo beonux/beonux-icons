@@ -163,7 +163,7 @@ See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
 
 ## Features
 
-- **One source:** 723 drawings, 1,365 aliases, 4,352 names in `beonux`; one drawing per meaning,
+- **One source:** 726 drawings, 1,377 aliases, 4,386 names in `beonux`; one drawing per meaning,
   never two copies.
 - **Every size:** `scalable` masters, hand-tuned `32`, `24` and `16`, `16@2x`, `24@2x`, `32@2x`
   and `symbolic`.
