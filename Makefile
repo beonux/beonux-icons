@@ -108,10 +108,10 @@ guide-images: ## Figures for docs/guidelines/ at 2x in $(BUILD)/guide/, for clou
 context: build ## The icons in a mock bar, dock, Settings sidebar and file list on the Fold wallpapers
 	$(PY) -m tools.context $(OUT) docs/sheets --wallpaper-light $(WALLPAPER_LIGHT) --wallpaper-dark $(WALLPAPER_DARK)
 
-demo: context ## Render $(BUILD)/demo.gif from the context mock-ups, for review (rsvg-convert, magick)
+demo: context ## Render .github/demo.gif, the README demo: the desktop in Porcelain then Dusk at 2x (rsvg-convert, magick)
 	@mkdir -p $(BUILD)/demo
-	for t in light dark; do rsvg-convert -w 768 docs/sheets/context-$$t.svg -o $(BUILD)/demo/$$t.png || exit 1; done
-	magick -delay 300 -loop 0 $(BUILD)/demo/light.png $(BUILD)/demo/dark.png $(BUILD)/demo.gif  # a palette per frame
+	for t in light dark; do rsvg-convert -w 1440 docs/sheets/desktop-$$t.svg -o $(BUILD)/demo/$$t.png || exit 1; done
+	magick -delay 300 -loop 0 $(BUILD)/demo/light.png $(BUILD)/demo/dark.png .github/demo.gif  # a palette per frame
 
 cache: ## Build GTK icon caches inside $(OUT)/
 	for t in $(OUT)/*/; do gtk-update-icon-cache -f -q "$$t"; done

@@ -34,6 +34,9 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 - Fuzzing: `fuzz/fuzz_check_svgs.py` fuzzes the inert-SVG check under
   ClusterFuzzLite and Atheris on pull requests that touch it, and
   `make check` replays its seed corpus (`fuzz/corpus/check_svgs/`).
+- The README shows the icons: a demo of the desktop's bar and dock in
+  Porcelain and Dusk (`make demo` renders `.github/demo.gif` from the
+  built themes), and fifteen figures from the icon guidelines.
 
 ### Fixed
 

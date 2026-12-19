@@ -203,18 +203,29 @@ def scene(root: Path, theme: str, wallpaper: Path) -> str:
     )
 
 
+def hero(root: Path, theme: str, wallpaper: Path) -> str:
+    """The desktop alone, landscape: the README's demo frame."""
+    data = f"{MIME[wallpaper.suffix.lower()]};base64," + base64.b64encode(wallpaper.read_bytes()).decode("ascii")
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+        f'viewBox="0 0 720 405" width="720" height="405">{desktop(Icons(root, theme), theme, data, 0, 0)}</svg>\n'
+    )
+
+
 def main() -> None:
-    """Write context-light.svg and context-dark.svg."""
+    """Write context-<theme>.svg and desktop-<theme>.svg for Porcelain and Dusk."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("themes", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--wallpaper-light", type=Path, required=True)
     ap.add_argument("--wallpaper-dark", type=Path, required=True)
     args = ap.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
     for theme, wallpaper in (("light", args.wallpaper_light), ("dark", args.wallpaper_dark)):
-        path = args.out / f"context-{theme}.svg"
-        path.write_text(scene(args.themes, theme, wallpaper), encoding="utf-8")
-        print(path)
+        for name, draw in (("context", scene), ("desktop", hero)):
+            path = args.out / f"{name}-{theme}.svg"
+            path.write_text(draw(args.themes, theme, wallpaper), encoding="utf-8")
+            print(path)
 
 
 if __name__ == "__main__":
