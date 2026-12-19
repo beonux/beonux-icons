@@ -26,6 +26,14 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   `keyboard-brightness` and `checkbox-checked`. 726 drawings and 1,377
   aliases now answer 4,386 names.
 
+### Fixed
+
+- The inert-SVG check (`scripts/check_svgs.py`) parses each file instead
+  of searching it, so it now rejects a namespace-prefixed `<s:script>`,
+  an entity that expands to markup, an animation that sets `href`, a
+  style sheet, an `<?xml-stylesheet?>` instruction and HTML elements,
+  which the old patterns let through. No built icon contained any.
+
 ## [0.0.1] - 2026-12-19
 
 ### Added
