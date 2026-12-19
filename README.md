@@ -163,7 +163,7 @@ See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
 
 ## Features
 
-- **One source:** 723 drawings, 1,368 aliases, 4,358 names in `Beonux`; one drawing per meaning,
+- **One source:** 723 drawings, 1,365 aliases, 4,352 names in `Beonux`; one drawing per meaning,
   never two copies.
 - **Every size:** `scalable` masters, hand-tuned `32`, `24` and `16`, `16@2x`, `24@2x`, `32@2x`
   and `symbolic`.
@@ -248,6 +248,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [DEVELOPMENT.md](DEVELOPMENT.md): toolchain, every gate, tests, release model
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): data model and pipeline
 - [docs/adr/](docs/adr/index.md): decisions
+- [docs/guidelines/](docs/guidelines/README.md): the icon guidelines, with figures
 - [docs/GLYPH-BRIEF.md](docs/GLYPH-BRIEF.md): the drawing rules
 - [docs/COVERAGE.md](docs/COVERAGE.md) and [docs/COMPARISON.md](docs/COMPARISON.md): which names are answered
 - [docs/THIRD-PARTY-ICONS.md](docs/THIRD-PARTY-ICONS.md), [docs/PLATED-APPS.md](docs/PLATED-APPS.md) and [BRANDS.md](BRANDS.md): brands

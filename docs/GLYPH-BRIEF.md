@@ -31,8 +31,12 @@ strokes, 1.5 at 24 px, 1.25 px at 16 px). Never draw a tier by hand.
 - Keylines: circle 20 diameter, square 18, portrait 16 x 20, landscape
   20 x 16. Every glyph must look the same visual weight as the shield
   (`core.SECURITY`). Compare on a contact sheet next to it.
-- Coordinates on 0.5 steps wherever a stroke runs horizontal or vertical,
-  so 1x renders snap to pixels.
+- Coordinates on 0.5 steps wherever a stroke runs horizontal or vertical.
+  That alone does not make a 1.5 or 1.25 px stroke crisp: the build fits
+  every straight stroke of 0.5 units or more onto a pixel centre at 16
+  and 24 px, and every straight dot edge onto a pixel edge
+  (`beonux_icons/fit.py`, checked by `tests/test_fit.py`). Draw straight
+  parts as straight segments so the fitting can find them.
 - Corner radii: 2-2.5 for large bodies, 1-1.6 for small parts, 0.8 for
   tiny ones. Round caps and joins always.
 - At most 12 strokes (sub-paths in `fill` + `line`). One idea per glyph.

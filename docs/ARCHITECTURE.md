@@ -28,7 +28,7 @@ in an editor, so a rule changed once changes every icon it covers.
   appearance (Mono, Tinted). A variant draws only what differs from the
   theme it inherits.
 
-The registry, about 723 drawings and 1,368 aliases, lives in memory for one
+The registry, about 723 drawings and 1,365 aliases, lives in memory for one
 build; nothing persists between builds except the files written.
 
 ## Pipeline
@@ -40,7 +40,8 @@ build; nothing persists between builds except the files written.
    (Design System tokens, and colours derived in OKLCH: deepened badge
    fills, preset accents and folders, Dusk overrides).
 3. Each Icon is written at `scalable` (128), 32, 24 and 16; symbolic Icons
-   also as `-symbolic`, stroked and then outlined by picosvg
+   also as `-symbolic`, fitted to the pixel grid at 16 and 24 px
+   (`beonux_icons/fit.py`), stroked and then outlined by picosvg
    (`beonux_icons/outline.py`) with the GTK status class on status parts.
 4. Aliases become relative symlinks; `@2x` directories link to the next
    size up; `brand.install` adds the logo from `brand/logo/`.

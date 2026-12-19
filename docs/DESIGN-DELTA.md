@@ -17,6 +17,19 @@ where its own masters break its rules.
   `text-primary`, for GTK 3 toolbars that ask for non-symbolic names.
 - **No "info" colour.** Information and question dialogs use `text-primary`.
 - **Open folder.** Used for `folder-open` and `folder-drag-accept`.
+- **Pixel fitting.** Symbols at 16 and 24 px move each straight stroke by up to half a pixel
+  onto a pixel centre (`beonux_icons/fit.py`). The stroke weights stay the Design System's.
+- **Dusk light rim.** A tile, Mono tile or Settings badge whose base reads below 1.5:1 on the
+  Dusk card gets a rim that is light all round (white 34%, 14%, 18%) in place of the
+  light-to-dark rim, because its shadow and dark lower edge vanish on a dark surface. Today
+  that is the Terminal tile (1.04:1), the Appearance badge and the Mono and Tinted tiles
+  (1.30:1). `palette.SILHOUETTE` and `render.DUSK_RIM`; the values must reach `tokens.json`.
+
+- **Ceramic ink.** Owner decision 2026-12-19: every Ceramic glyph reaches 3:1 on both stops
+  of its tile. Amber and lime keep their hues and take the `#2A303C` ink; green becomes
+  `#1CA971` to `#007146` and teal `#00A2B1` to `#006D7A` (OKLCH lightness -0.03 and -0.06),
+  with white ink. `palette.CERAMIC`, held by `tests/test_ceramic_ink.py`; the values must
+  reach `tokens.json`.
 
 ## Open decisions for the owner
 
