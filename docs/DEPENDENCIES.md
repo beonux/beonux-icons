@@ -49,3 +49,9 @@ the standards repository's workflows: `actions/checkout`,
 `actions/download-artifact`, `actions/attest-build-provenance`,
 `ossf/scorecard-action` and `github/codeql-action/upload-sarif`.
 Dependabot keeps them current.
+
+`github/codeql-action/init` and `github/codeql-action/analyze` run the
+CodeQL workflow (static analysis of the Python and the workflows). They
+come from the same repository, publisher (GitHub) and pinned commit as
+`upload-sarif`, so the set of action publishers does not grow. Approved
+by name by the owner on 2026-12-19.
