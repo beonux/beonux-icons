@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from . import geometry, palette
+from . import fit, geometry, palette
 from .glyphs.base import Glyph
 
 SVG_NS = 'xmlns="http://www.w3.org/2000/svg"'
@@ -321,9 +321,10 @@ def symbolic(glyph: Glyph, size: int, title: str, mirror: bool = False) -> str:
     """A freedesktop `-symbolic` icon: currentColor strokes, no fills but dots.
 
     Stroke 1.5 px at 24 px and above, 1.25 px at 16 px (1.875 grid units).
+    At 16 and 24 px the drawing is fitted to the pixel grid (`fit`).
     """
     stroke = 1.5 if size >= TINY else 1.25 * 24 / 16
-    art = pick(glyph, size)
+    art = fit.fitted(pick(glyph, size), size)
     paths = "".join(f'<path d="{d}"/>' for d in art.fill + art.line)
     dots = "".join(f'<path d="{d}"/>' for d in art.dot)
     body = paths + (f'<g fill="currentColor" stroke="none">{dots}</g>' if dots else "")
