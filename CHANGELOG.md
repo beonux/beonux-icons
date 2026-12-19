@@ -9,14 +9,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ## [Unreleased]
 
-### Added
-
-- CodeQL static analysis of the Python and the workflows, on every pull
-  request, every push to `main` and weekly.
-- `SECURITY.md` records the Scorecard checks no code change can satisfy,
-  and why fuzzing does not apply.
-
-## [0.0.1] - 2026-12-18
+## [0.0.1] - 2026-12-19
 
 ### Added
 
@@ -64,6 +57,10 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   dependency baselines, an inert-SVG check, reproducible release
   archives (packed with GNU tar, and failing if tar fails), CI, release
   and Scorecard workflows, and the governance and security documents.
+- CodeQL static analysis of the Python and the workflows, on every pull
+  request, every push to `main` and weekly.
+- `SECURITY.md` records the Scorecard checks no code change can satisfy,
+  and why fuzzing does not apply.
 
 [Unreleased]: https://github.com/sebastienrousseau/beonux-icons/compare/v0.0.1...HEAD
 [0.0.1]: https://github.com/sebastienrousseau/beonux-icons/releases/tag/v0.0.1
