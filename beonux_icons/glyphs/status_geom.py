@@ -24,6 +24,7 @@ from collections.abc import Callable, Iterable
 from .base import Glyph, _n
 
 Pt = tuple[float, float]
+TIE = 1e-9  # grid units: distances closer than this are equal (trig noise is ~1e-15)
 _TOKEN = re.compile(r"[MLHVCAZ]|-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?")
 _ARITY = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "A": 7, "Z": 0}
 
@@ -194,13 +195,18 @@ def flatten(d: str, step: float = 0.12) -> list[tuple[list[Pt], bool]]:
 
 
 def _simplify(pts: list[Pt], tol: float = 0.015) -> list[Pt]:
-    """Ramer-Douglas-Peucker: drop points the eye cannot see."""
+    """Ramer-Douglas-Peucker: drop points the eye cannot see.
+
+    Of points equally far from the chord (a symmetric arc has pairs), the
+    first is kept; ``TIE`` absorbs the last digit of the platform's
+    trigonometry, so every platform keeps the same one.
+    """
     if len(pts) < 3:
         return pts
     far, idx = 0.0, 0
     for i in range(1, len(pts) - 1):
         dist = seg_dist(pts[i], pts[0], pts[-1])
-        if dist > far:
+        if dist > far + TIE:
             far, idx = dist, i
     if far <= tol:
         return [pts[0], pts[-1]]

@@ -44,8 +44,10 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   rules, tiers, coverage, the logo.
 - Review tools: SVG contact sheets, in-context mock-ups, a real GTK 3
   check, and the coverage report.
-- Dashed status glyphs cut at exact arc lengths, so every dash is the
-  same length and the build gives the same bytes on Linux and macOS.
+- The build gives the same bytes on x86-64 Linux and macOS: dashes are
+  cut at exact arc lengths (so every dash is the same length), the
+  knock-out simplifier breaks ties the same way everywhere, and each
+  symbolic outline lists its contours in a fixed order.
 - No two names in a context that differ only in case, so every theme
   checks out on macOS and Windows: `org.gnome.ghex`, `thunar` and
   `terminal` give way to `org.gnome.GHex`, `Thunar` and `Terminal`.

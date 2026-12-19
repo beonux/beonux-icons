@@ -153,23 +153,30 @@ These look like HIG departures but are right for this platform:
 
 ### 4.4 The build differs between Linux and macOS
 
-- **Title / HIG Violation Class:** Non-reproducible geometry (dashed
-  glyphs)
-- **Severity:** High (it breaks the single gate on every Mac)
-- **Affected Component:** `user-invisible`, `do-not-disturb`,
-  `night-light-disabled`, `task-past-due`, `weather-overcast`,
-  `weather-few-clouds-night` (60 files across the themes);
-  `glyphs/status_geom.dashed`
+- **Title / HIG Violation Class:** Non-reproducible geometry (dashes,
+  knock-outs and outlines)
+- **Severity:** High (it breaks the single gate on one platform or the
+  other)
+- **Affected Component:** `glyphs/status_geom.dashed`,
+  `glyphs/status_geom._simplify` (every knock-out: slashes, badges,
+  weather overlaps) and `outline.outline` (symbolic outlines)
 - **Compliance Vector:** Verified: a fresh build on macOS differed from
-  the committed Linux build in 60 files, so `make themes-check` failed.
-  `dashed()` ended each dash on the nearest flattened sample, chosen by
-  a float comparison against the dash's arc length; the last digit of the
-  platform's trigonometry decided which sample won. Dashes also came out
-  uneven (3.135 to 3.254 units on the invisible ring).
-- **Remediation Guidance:** Fixed. Each dash now starts and ends at its
-  exact arc length, interpolated, so every dash is the same length
-  (`tests/test_dashes.py`). The macOS build passes `make check`;
-  CI's Linux build confirms the same bytes.
+  the committed Linux build in 60 files, so `make themes-check` failed
+  on every Mac; once the themes were rebuilt on macOS, CI's x86 Linux
+  build failed the same way. Three causes, each a float comparison that
+  the last digit of the platform's arithmetic decided: `dashed()` ended
+  each dash on the nearest flattened sample (dashes also came out
+  uneven, 3.135 to 3.254 units on the invisible ring); the point
+  simplifier picked between points equally far from a chord (a
+  symmetric arc has pairs) by a plain `>`; and Skia returns a union's
+  contours in a platform-dependent order.
+- **Remediation Guidance:** Fixed. Each dash starts and ends at its
+  exact arc length (`tests/test_dashes.py`); the simplifier treats
+  distances within 1e-9 as equal and keeps the first
+  (`tests/test_ties.py`); each outline lists its contours in sorted
+  order (`tests/test_outline_order.py`). Builds on macOS (arm64) and on
+  Linux x86-64 in a container now give the same bytes. Linux arm64
+  still differs: see 4.13.
 
 ### 4.5 Case-colliding names break checkouts on macOS and Windows
 
@@ -298,6 +305,25 @@ These look like HIG departures but are right for this platform:
   `libxml2-dev` and `libxslt1-dev`, approved by name by the owner on
   2026-12-19 and recorded in [DEPENDENCIES.md](DEPENDENCIES.md).
 
+### 4.13 Symbolic outlines differ by 0.001 on Linux arm64
+
+- **Title / HIG Violation Class:** Non-reproducible geometry (outline
+  rounding)
+- **Severity:** Low (CI and macOS agree; a Linux arm64 contributor's
+  `make themes-check` fails)
+- **Affected Component:** `outline.outline` (Skia via picosvg); 524
+  symbolic files
+- **Compliance Vector:** Verified in a `linux/arm64` container: Skia's
+  stroke outlines land on the other side of a 0.001 rounding step (for
+  example 21.188 against 21.187); the arithmetic difference inside
+  Skia was not isolated. Present before this fix (593 files at
+  `aa598e8`).
+- **Remediation Guidance:** Open. Snapping outline coordinates to a
+  coarser grid only moves the boundary; the robust fix is to compute
+  the outlines in Python instead of Skia, or to declare x86-64 Linux and
+  macOS the reference platforms in `CONTRIBUTING.md`. A decision for
+  the owner.
+
 ## 5. Verification
 
 - `make check` on a case-sensitive volume: lint, format, complexity,
@@ -309,5 +335,8 @@ These look like HIG departures but are right for this platform:
   under 3:1; three case-twin pairs; two duplicate parents.
 - The guidelines in [guidelines/](guidelines/README.md) draw every
   figure from the generator (`make guide-images`).
-- Not run here: `make gtk` (no PyGObject on the audit machine) and the
-  Linux build, both run by CI.
+- The themes were built on macOS (arm64) and in `linux/amd64` and
+  `linux/arm64` containers: macOS and x86-64 Linux give the same bytes;
+  arm64 Linux is 4.13.
+- Not run here: `make gtk` (no PyGObject on the audit machine); CI runs
+  it.
