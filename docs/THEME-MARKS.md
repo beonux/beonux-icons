@@ -4,8 +4,11 @@
 # Theme marks
 
 Every theme of the static-site themes gallery has a logo: a beonux glyph
-that says what the theme is for. The theme's keyword is its name, its URL
-and the mark's meaning. The marks live in `beonux_icons/marks.py`; the
+that says what the theme is for. The theme's keyword is its name, its URL,
+its sample brand and the mark's meaning. Because the sample brand is just
+the theme's name, the mark has to say specifically what the theme is
+for: a waveform for audio, not headphones; a terminal window with its
+cursor for CLI, not a bare prompt (owner decision, 2026-12-20). The marks live in `beonux_icons/marks.py`; the
 drawings beonux did not already have are in
 `beonux_icons/glyphs/marks_ssg.py`. `make web` exports them
 ([the web subset](#the-web-subset)); they are not part of the freedesktop
@@ -24,7 +27,8 @@ The marks follow the beonux Design Guidelines 0.0.4, Icons section, and
   landscape, each mark the weight of the shield. Coordinates on 0.5 steps
   where a stroke runs straight; round caps and joins.
 - **One idea, at most 12 strokes, no text** (p. 35). There are no letters
-  in any mark, including `font`, which is a type cursor.
+  in any mark, including `font`, which is an em square with its guides
+  and a text cursor.
 - **Closed shapes are glazed, open strokes are not** (p. 35).
 - **Hand-tuned small sizes** (p. 35, "Sizes"): a mark that does not read
   at 16 px has a `small=` drawing, used at 24 and 16 px.
@@ -33,12 +37,14 @@ The marks follow the beonux Design Guidelines 0.0.4, Icons section, and
   column). A test checks it is the same object, and that a new drawing is
   not a copy of one in the catalogue.
 - **The hue carries identity, the glyph carries meaning** (p. 34, "The
-  hue map"). Hues follow GLYPH-BRIEF.md's table. Money and sport have no
-  row there: banking takes green (trust and keys), fintech teal (transfer),
-  payments, investment amber, accounting lime (maths, as the Calculator),
-  gym green (health) and cycling teal (movement, the family of transfer).
-  Marks that belong together never share a hue: gym and cycling are
-  apart, as are ide and docs, which no longer share brackets either.
+  hue map"). Hues follow GLYPH-BRIEF.md's table where it has a row.
+  Money and sport have none: accounting and investment take green (money,
+  growth), banking blue (trust), payments amber, club coral (play and
+  energy, the family of games). Two families exist only for the marks
+  (`marks.WEB_HUES`, docs/DESIGN-DELTA.md): **red** for security (owner
+  rule) and **gold**, antique gold `#C89721`, for portfolio (owner
+  direction). Neighbours in the gallery's order never share a hue, and a
+  test holds it.
 - **No tile on the web** (p. 33: the squircle means "this opens an
   app", and only things you launch sit on one): a website is not an app,
   so every file is the plain glyph. The header logo sits in text, so it
@@ -56,45 +62,43 @@ The marks follow the beonux Design Guidelines 0.0.4, Icons section, and
 The `ssg-` namespace keeps every mark's name clear of the icon theme's
 names; a test checks there is no collision.
 
-| Keyword | Title | Mark | Hue | Reuses |
-| :--- | :--- | :--- | :--- | :--- |
-| `manual` | Manual | an open book | blue | `apps/gnome-books` |
-| `cli` | CLI | a prompt | neutral-dark | `apps/kitty` |
-| `library` | Library | books on a shelf, one leaning | blue | new |
-| `cryptography` | Cryptography | a key | green | `apps/gnupg` |
-| `science` | Science | a flask | lime | `categories/applications-science` |
-| `opensource` | Opensource | a branch that forks and joins | violet | `apps/gitg` |
-| `ide` | IDE | angle brackets with a bar | violet | `apps/helix` |
-| `app` | App | a 2 x 2 grid of apps | coral | `apps/beonux-apps` |
-| `security` | Security | a shield and a check | green | `apps/beonux-security` |
-| `platform` | Platform | three modules stacked on a base | neutral-mid | new |
-| `api` | API | a plug | teal | `apps/extensions` |
-| `ai` | AI | two sparkles | violet | new |
-| `docs` | Docs | a page with index tabs | blue | new |
-| `specification` | Specification | a sheet with a set-square | violet | new |
-| `generator` | Generator | a bolt | amber | new |
-| `saas` | SaaS | a cloud | teal | `actions/cloud` |
-| `fintech` | Fintech | a wallet | teal | new |
-| `payments` | Payments | a card | amber | `actions/payment-card` |
-| `banking` | Banking | a bank: pediment and columns | green | new |
-| `accounting` | Accounting | a calculator | lime | `apps/accessories-calculator` |
-| `data` | Data | a database cylinder | teal | `mimetypes/x-office-database` |
-| `dashboard` | Dashboard | a bar chart | neutral-dark | `mimetypes/x-office-chart` |
-| `audio` | Audio | headphones | purple | `devices/audio-headphones` |
-| `consulting` | Consulting | two speech bubbles | blue | `actions/chat` |
-| `investment` | Investment | a rising line with an arrow | amber | new |
-| `advisor` | Advisor | a compass | neutral-dark | new |
-| `agency` | Agency | a briefcase | magenta | `categories/applications-office` |
-| `portfolio` | Portfolio | a stack of pictures | magenta | `apps/gnome-photos` |
-| `academic` | Academic | a mortarboard | lime | `categories/applications-education` |
-| `research` | Research | a lens over a rising line | lime | new |
-| `blog` | Blog | a pencil writing a line | magenta | new |
-| `font` | Font | a type cursor | magenta | `apps/font-viewer` |
-| `planner` | Planner | a calendar | amber | `apps/calendar` |
-| `gym` | Gym | a dumbbell | green | new |
-| `cycling` | Cycling | a bicycle | teal | new |
-| `product` | Product | a box | coral | `apps/system-software-package-manager` |
-| `ecommerce` | Ecommerce | a shopping bag | coral | `apps/system-software-install` |
+| Keyword | Title | Mark | Hue | Inks (light, dark) | Reuses |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `academic` | Academic | a mortarboard over an open book | lime | `#458102`, `#86C23F` | new |
+| `accounting` | Accounting | a column of figures with a double-ruled total | green | `#007146`, `#1CA971` | new |
+| `advisor` | Advisor | a signpost pointing two ways | neutral-dark | `#12151C`, `#7C8391` | new |
+| `ai` | AI | a processor die with a sparkle | violet | `#4C37C0`, `#806EF7` | new |
+| `app` | App | a phone with a grid of apps | coral | `#C23A22`, `#F2694B` | new |
+| `audio` | Audio | a sound waveform | purple | `#7632B0`, `#B266E6` | `mimetypes/audio-x-generic` |
+| `banking` | Banking | a bank: pediment, four columns, two steps | blue | `#1A5CC2`, `#3A8DF5` | new |
+| `blog` | Blog | a quill over the line it writes | magenta | `#962A5A`, `#D2558C` | new |
+| `cli` | CLI | a terminal window with a prompt and a cursor | teal | `#006D7A`, `#00A2B1` | new |
+| `club` | Club | a club roundel with a star | coral | `#C23A22`, `#F2694B` | new |
+| `consulting` | Consulting | an expert with a speech bubble | blue | `#1A5CC2`, `#3A8DF5` | new |
+| `dashboard` | Dashboard | a console of panels: sidebar, trend and bars | neutral-dark | `#12151C`, `#7C8391` | new |
+| `data` | Data | a scatter of points on axes | teal | `#006D7A`, `#00A2B1` | new |
+| `docs` | Docs | an open manual with a search lens | blue | `#1A5CC2`, `#3A8DF5` | new |
+| `ecommerce` | Ecommerce | a shopfront with an awning | coral | `#C23A22`, `#F2694B` | new |
+| `font` | Font | an em square with its guides and a text cursor | magenta | `#962A5A`, `#D2558C` | new |
+| `generator` | Generator | a stack of pages struck by a bolt | amber | `#A56300`, `#F5B23A` | new |
+| `ide` | IDE | an editor window with a gutter and indented code | violet | `#4C37C0`, `#806EF7` | new |
+| `investment` | Investment | three rising candlesticks | green | `#007146`, `#1CA971` | new |
+| `opensource` | Opensource | code brackets round a heart | violet | `#4C37C0`, `#806EF7` | new |
+| `payments` | Payments | a card with contactless waves | amber | `#A56300`, `#F5B23A` | new |
+| `planner` | Planner | a calendar with a day ticked off | blue | `#1A5CC2`, `#3A8DF5` | new |
+| `platform` | Platform | a hub with four services plugged in | neutral-mid | `#434C5A`, `#778292` | new |
+| `portfolio` | Portfolio | a gallery wall with a starred frame | gold | `#946A0C`, `#C89721` | new |
+| `product` | Product | a rocket at launch | coral | `#C23A22`, `#F2694B` | new |
+| `research` | Research | a microscope | lime | `#458102`, `#86C23F` | new |
+| `saas` | SaaS | a cloud with a renewal loop | teal | `#006D7A`, `#00A2B1` | new |
+| `science` | Science | an atom | lime | `#458102`, `#86C23F` | new |
+| `security` | Security | a shield and a check | red | `#A81F33`, `#E94354` | `apps/beonux-security` |
+| `specification` | Specification | a sheet with its dimension lines | violet | `#4C37C0`, `#806EF7` | new |
+
+Retired with their themes on 2026-12-20: `manual`, `library`,
+`cryptography`, `api`, `fintech`, `agency`, `gym` and `cycling`
+(`club` replaces the last two). Their catalogue glyphs stay where the
+catalogue uses them; the drawings only the marks used are gone.
 
 ## The web subset
 
@@ -122,6 +126,7 @@ owner (AGENTS.md rule 6); nothing here uploads it.
 2. Add the keyword to `SSG` in `marks.py`, to `THEMES` in
    `tests/test_marks.py` and to the table above.
 3. Look at it: `make web` and open the files on light and dark grounds;
-   `python3 -m tools.sheet marks <out.png>` also shows the glyph at 96, 32
-   and 16 px and the Symbols on both grounds.
+   `python3 -m tools.sheet marks <out.png>` also shows the drawing at 96,
+   32 and 16 px and the Symbols on both grounds. Check it reads as its
+   theme at 16 px, and draw a `small=` version when it does not.
 4. `make check`.

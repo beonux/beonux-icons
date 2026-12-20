@@ -38,7 +38,7 @@ from pathlib import Path
 from . import palette, render, web_glyphs
 from .flags import web as flags_web
 from .flags.names import NAMES
-from .marks import SSG, Mark
+from .marks import SSG, Mark, hue_stops
 
 FOLDER = "ssg-themes"
 FLAGS_FOLDER = "flags"
@@ -77,7 +77,7 @@ def adaptive(mark: Mark) -> str:
 def hue_inks(hue: str) -> tuple[str, str]:
     """(light, dark): the hue's deep stop darkened, and its top stop lightened,
     to 4.5:1 on the Porcelain and Dusk cards."""
-    top, bottom, _ = palette.ceramic(hue)
+    top, bottom = hue_stops(hue)
     light = palette.ink_on(bottom, palette.THEMES["light"]["surface-card"], INK_CONTRAST)
     dark = palette.ink_off(top, palette.THEMES["dark"]["surface-card"], INK_CONTRAST)
     return light, dark
