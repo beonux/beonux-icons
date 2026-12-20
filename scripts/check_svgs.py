@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved
 """Every built icon is inert: no script, no event handler, no external reference, no bitmap.
 
-Usage: python scripts/check_svgs.py <themes-dir>
+Usage: python scripts/check_svgs.py [--web] <dir>
 
 SECURITY.md promises this of every SVG the build writes. Links inside one
 file (href="#id") are allowed; anything else that would make a renderer run
@@ -13,6 +13,11 @@ The file is parsed, not searched, so a prefixed <s:script>, an entity that
 expands to markup, an animation that rewrites href, a style sheet and a
 processing instruction that loads one are all seen. The parse stops at a
 document type declaration, so no entity is ever expanded.
+
+`--web` (the theme marks' web subset, `make web-check`) allows one style
+sheet: a `<style>` whose whole text is the colour-scheme rule
+`beonux_icons/web.py` writes, two hex colours and nothing else, so it can
+neither import nor fetch. The icon themes never allow one.
 """
 
 from __future__ import annotations
@@ -37,6 +42,10 @@ ELEMENTS = {
     "animateMotion": "animation",
     "animateTransform": "animation",
 }
+SCHEME_RULE = re.compile(
+    r"svg\{color:#[0-9A-Fa-f]{6}\}"
+    r"@media \(prefers-color-scheme:dark\)\{svg\{color:#[0-9A-Fa-f]{6}\}\}"
+)
 EXTERNAL_URL = re.compile(r"url\(\s*['\"]?(?!#)", re.IGNORECASE)
 
 
@@ -47,8 +56,20 @@ class _Doctype(Exception):
 class _Scan:
     """Collects the names of the forbidden constructs, each once, in order."""
 
-    def __init__(self) -> None:
+    def __init__(self, scheme: bool = False) -> None:
         self.found: list[str] = []
+        self.scheme = scheme  # allow the one colour-scheme style sheet
+        self.style: list[str] | None = None  # text of the open <style>, when allowed
+
+    def text(self, data: str) -> None:
+        if self.style is not None:
+            self.style.append(data)
+
+    def end(self, name: str) -> None:
+        if self.style is not None and name == f"{SVG_NS} style":
+            if not SCHEME_RULE.fullmatch("".join(self.style)):
+                self.flag("style sheet")
+            self.style = None
 
     def flag(self, name: str) -> None:
         if name not in self.found:
@@ -65,7 +86,9 @@ class _Scan:
         ns, _, local = name.rpartition(" ")
         if ns != SVG_NS:
             self.flag("foreign element")
-        if local in ELEMENTS:
+        if local == "style" and self.scheme and ns == SVG_NS and self.style is None:
+            self.style = []
+        elif local in ELEMENTS:
             self.flag(ELEMENTS[local])
         for key, value in attrs.items():
             self.attribute(key, value)
@@ -82,12 +105,15 @@ class _Scan:
             self.flag("external url()")
 
 
-def problems(svg: str) -> list[str]:
-    """The names of the forbidden constructs found in one SVG."""
-    scan = _Scan()
+def problems(svg: str, scheme: bool = False) -> list[str]:
+    """The names of the forbidden constructs found in one SVG; `scheme` allows
+    the colour-scheme style sheet of the web subset."""
+    scan = _Scan(scheme)
     parser = expat.ParserCreate(namespace_separator=" ")
     parser.StartDoctypeDeclHandler = scan.doctype
     parser.StartElementHandler = scan.element
+    parser.EndElementHandler = scan.end
+    parser.CharacterDataHandler = scan.text
     parser.ProcessingInstructionHandler = scan.instruction
     try:
         parser.Parse(svg, True)
@@ -100,9 +126,11 @@ def problems(svg: str) -> list[str]:
 
 def main() -> int:
     """Scan every regular SVG file under the directory given; print each offender."""
-    root = Path(sys.argv[1])
+    args = sys.argv[1:]
+    scheme = args[:1] == ["--web"]
+    root = Path(args[-1])
     files = [p for p in root.rglob("*.svg") if not p.is_symlink()]
-    bad = {p: found for p in files if (found := problems(p.read_text(encoding="utf-8")))}
+    bad = {p: found for p in files if (found := problems(p.read_text(encoding="utf-8"), scheme))}
     for path, found in sorted(bad.items()):
         print(f"{path}: {', '.join(found)}")
     print(f"svgs: {len(files)} files, {len(bad)} with forbidden content")

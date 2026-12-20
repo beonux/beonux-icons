@@ -55,6 +55,25 @@ class CheckSvgs(unittest.TestCase):
         )
         self.assertEqual(check_svgs.problems(svg), [])
 
+    def test_the_web_colour_scheme_rule_passes_only_in_web_mode(self):
+        rule = "svg{color:#1a1a1a}@media (prefers-color-scheme:dark){svg{color:#f0f0f0}}"
+        svg = f'<svg {SVG}><style>{rule}</style><path d="M0 0"/></svg>'
+        self.assertEqual(check_svgs.problems(svg, scheme=True), [])
+        self.assertEqual(check_svgs.problems(svg), ["style sheet"])
+
+    def test_any_other_style_sheet_fails_in_web_mode(self):
+        rules = [
+            '@import "http://example.com/x.css";',
+            "svg{color:#1a1a1a}@media (prefers-color-scheme:dark){svg{color:#f0f0f0}}"
+            "svg{background:url(http://example.com/x.png)}",
+            "svg{color:red}",
+            "",
+        ]
+        for rule in rules:
+            with self.subTest(rule=rule):
+                svg = f"<svg {SVG}><style>{rule}</style></svg>"
+                self.assertEqual(check_svgs.problems(svg, scheme=True), ["style sheet"])
+
 
 if __name__ == "__main__":
     unittest.main()

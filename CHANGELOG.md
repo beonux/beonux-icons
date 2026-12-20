@@ -9,6 +9,26 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ## [Unreleased]
 
+### Added
+
+- Theme marks: a logo for each of the 37 static-site themes, one beonux
+  glyph each, 20 of them reused from the catalogue and 17 newly drawn
+  (`beonux_icons/marks.py`, [docs/THEME-MARKS.md](docs/THEME-MARKS.md)).
+- `make web` exports their web subset to `build/web/ssg-themes/`: a
+  header logo (adaptive, light, dark and `currentColor`), and a 16 px
+  favicon and a 128 px icon in the mark's hue, plain glyphs with no tile,
+  per mark, with `index.json`. `make web-check`,
+  part of `make check`, holds it to the inert-SVG rule.
+- `python3 -m tools.sheet marks` renders the marks for review.
+
+### Changed
+
+- AGENTS.md rule 6: the theme marks' web subset goes to cloudcdn.pro
+  with the README logo and the guideline figures.
+- `scripts/check_svgs.py --web` (`make web-check`) allows the web
+  subset's one style sheet, the exact `prefers-color-scheme` colour rule,
+  and nothing else; the icon themes still allow none.
+
 ## [0.0.2] - 2026-12-19
 
 ### Changed

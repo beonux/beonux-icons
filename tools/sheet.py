@@ -1,6 +1,6 @@
 """Render catalogue entries to a PNG contact sheet for visual review.
 
-Usage: python3 -m tools.sheet <catalog-module> <out.png> [--size N] [--only name,...]
+Usage: python3 -m tools.sheet <catalog-module | marks> <out.png> [--size N] [--only name,...]
 
 Each entry is shown at 128 (or --size), 32 and 16 px, plus its symbolic
 at 24 and 16 px, on light and dark grounds. Needs rsvg-convert and magick.
@@ -15,8 +15,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from beonux_icons import build, render
-from beonux_icons.catalog.spec import Icon
+from beonux_icons import build, marks, render
+from beonux_icons.catalog.spec import Icon, ceramic
 
 RSVG = shutil.which("rsvg-convert") or "/usr/bin/rsvg-convert"
 MAGICK = shutil.which("magick") or "/usr/bin/magick"
@@ -56,12 +56,19 @@ def _args() -> argparse.Namespace:
     return ap.parse_args()
 
 
+def _entries(module: str) -> list[tuple[str, Icon]]:
+    """A catalogue area's icons, or the theme marks as Ceramic tiles."""
+    if module == "marks":
+        return [(m.name, ceramic(m.glyph, m.hue, m.title)) for m in marks.SSG.values()]
+    mod = importlib.import_module(f"beonux_icons.catalog.{module}")
+    return [(n, i) for ctx in mod.ENTRIES.values() for n, i in ctx.items()]
+
+
 def main() -> None:
     """Render the sheet."""
     args = _args()
-    mod = importlib.import_module(f"beonux_icons.catalog.{args.module}")
     only = set(filter(None, args.only.split(",")))
-    entries = [(n, i) for ctx in mod.ENTRIES.values() for n, i in ctx.items() if not only or n in only]
+    entries = [(n, i) for n, i in _entries(args.module) if not only or n in only]
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d)
         rows = []

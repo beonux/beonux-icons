@@ -22,13 +22,13 @@ EPOCH   := $(shell git log -1 --format=%ct 2>/dev/null || echo 0)
 # GNU tar (gtar on macOS): BSD tar has no --sort, and the archive must be deterministic.
 TAR     ?= $(shell command -v gtar 2>/dev/null || echo tar)
 
-.PHONY: help check all lint fmt test build themes-check coverage coverage-check inert reproducible dist sbom audit gtk linkcheck \
+.PHONY: help check all lint fmt test build themes-check coverage coverage-check inert web web-check reproducible dist sbom audit gtk linkcheck \
         sheets guide-images context demo cache install clean
 
 help: ## List the tasks
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
 
-check: lint test themes-check coverage-check inert reproducible audit ## Run every gate CI runs (the single gate)
+check: lint test themes-check coverage-check inert web-check reproducible audit ## Run every gate CI runs (the single gate)
 	@echo "make check: all gates passed"
 
 all: check ## Same as check
@@ -65,6 +65,15 @@ coverage-check: ## Fail if docs/COVERAGE.md is not what the build answers
 
 inert: ## Every built SVG is inert: no script, handler, external reference or bitmap (SECURITY.md)
 	$(PY) scripts/check_svgs.py $(OUT)
+
+WEB := $(BUILD)/web
+
+web: ## Export the theme marks' web subset (logos and favicons, SVG only) to $(WEB)/ for cloudcdn.pro
+	rm -rf $(WEB)
+	$(PY) -m beonux_icons.web --out $(WEB)
+
+web-check: web ## Every exported web SVG is inert
+	$(PY) scripts/check_svgs.py --web $(WEB)
 
 reproducible: ## Build twice and require byte-identical themes and release archive
 	rm -rf $(BUILD)/repro-a $(BUILD)/repro-b
