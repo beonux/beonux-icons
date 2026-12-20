@@ -91,6 +91,7 @@ _ACTIONS: dict[str, tuple] = {
     "file": (F.FILE, "File", False),
     "scale": (F.SCALE, "Scale", False),
     "quote": (F.QUOTE, "Quote", False),
+    "gauge": (F.GAUGE, "Gauge", False),
 }
 
 ENTRIES: dict[str, dict[str, Icon]] = {

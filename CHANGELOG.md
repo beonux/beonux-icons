@@ -41,10 +41,13 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   are new Symbols, also in the icon themes. Monitor also answers
   `computer` and `desktop-computer`; shield is batch 2's.
 - Web family batch 5, the meanings the academic site theme asked for:
-  file, scale, gauge, quote and microphone. File, scale and quote are
-  new Symbols, also in the icon themes; gauge is the power-mode dial and
-  microphone the microphone Symbol. Book also answers `books`, `library`
-  and `read`.
+  file, scale, gauge, quote and microphone. File, scale, quote and
+  gauge (the power-mode dial, centred) are new Symbols, also in the icon
+  themes; microphone is the microphone Symbol. Book also answers
+  `books`, `library` and `read`.
+- The microphone Symbol stays symmetric when fitted at 24 px: its axis
+  stem no longer skews the capsule and cradle half a pixel to the right
+  (status `microphone`, `microphone-in-use`, `gnome-sound-recorder`).
 - `python3 -m tools.family_sheet` writes a live-SVG review page of one
   or more batches on Porcelain and Dusk, each meaning's 16 px file also magnified 4x,
   pixel for pixel.

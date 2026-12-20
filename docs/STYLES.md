@@ -282,9 +282,12 @@ request ([DESIGN-DELTA.md](DESIGN-DELTA.md)).
 | `pencil` | Edit | `actions/pencil` | violet |
 
 Batch 5, the meanings the academic site theme asked for (papers,
-licences, performance, quotations and talks): 3 new drawings (`file`,
-`scale` and `quote`) and 2 the catalogue already drew (`gauge` is the
-power-mode dial, `microphone` the microphone Symbol). Book was already
+licences, performance, quotations and talks): 4 new drawings (`file`,
+`scale`, `quote` and `gauge`) and 1 the catalogue already drew
+(`microphone`). `gauge` is the power-mode dial lowered 1.5 units so it
+sits centred in its square; the OS indicator keeps its place beside the
+other power profiles. `microphone` is held when fitted, so its 24 px
+file stays symmetric about x = 12 (`fit._held`). Book was already
 a meaning, so it is aliases, not a drawing: batch 3's `book` also
 answers `books`, `library` and `read`. `file` is the text file's page
 without its lines, so the two share an outline and differ in what the
@@ -294,8 +297,8 @@ type ([DESIGN-DELTA.md](DESIGN-DELTA.md)).
 | Name | Title | Line drawing | Hue |
 | :--- | :--- | :--- | :--- |
 | `file` | File | `actions/file` | blue |
-| `scale` | Scale | `actions/scale` | neutral-mid |
-| `gauge` | Gauge | `status/power-mode` | amber |
+| `scale` | Scale | `actions/scale` | blue |
+| `gauge` | Gauge | `actions/gauge` | amber |
 | `quote` | Quote | `actions/quote` | violet |
 | `microphone` | Microphone | `status/microphone` | purple |
 

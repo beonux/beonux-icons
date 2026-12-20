@@ -6,6 +6,7 @@ import math
 import re
 import unittest
 import xml.etree.ElementTree as ET
+from dataclasses import replace
 
 from picosvg.svg_types import SVGPath
 
@@ -52,13 +53,18 @@ def _stems(d: str) -> list[float]:
     return out
 
 
+def _fitted_stems(glyph, d: str) -> list[float]:
+    """The stems fitting snaps: a held glyph's axis stem stays on the axis (fit._held)."""
+    return [v for v in _stems(d) if not (glyph.held and abs(v - GRID / 2) < TOLERANCE)]
+
+
 class PixelFit(unittest.TestCase):
     def test_straight_strokes_sit_on_pixel_centres(self):
         for size in FITTED_SIZES:
             scale = size / GRID
             for key, glyph in _symbols():
                 for d in _stroked(render.symbolic(glyph, size, key)):
-                    for v in _stems(d):
+                    for v in _fitted_stems(glyph, d):
                         frac = (v * scale) % 1
                         with self.subTest(icon=key, size=size, at=v):
                             self.assertLess(abs(frac - 0.5), TOLERANCE)
@@ -79,6 +85,22 @@ class PixelFit(unittest.TestCase):
         fx, _ = fit.fields(art, 16)
         xs = [i / 10 for i in range(GRID * 10 + 1)]
         self.assertEqual([fx(x) for x in xs], sorted(fx(x) for x in xs))
+
+    def test_held_glyph_stays_symmetric(self):
+        # the microphone at 24 px: its axis stem would skew the capsule and cradle
+        mic = catalog.load().entries["status"]["microphone"].symbolic_glyph
+        self.assertTrue(mic.held)
+        fx, _ = fit.fields(mic, 24)
+        for d in mic.fill + mic.line:
+            for x, _y in fit.points(d):
+                with self.subTest(x=x):
+                    self.assertAlmostEqual(fx(x) - GRID / 2, GRID / 2 - fx(GRID - x), places=4)
+        self.assertEqual(fx(GRID / 2), GRID / 2)
+
+    def test_unheld_axis_stem_still_snaps(self):
+        mic = catalog.load().entries["status"]["microphone"].symbolic_glyph
+        fx, _ = fit.fields(replace(mic, held=False), 24)
+        self.assertEqual(fx(GRID / 2), 12.5)
 
     def test_larger_sizes_are_not_fitted(self):
         svg = render.symbolic(status_misc.WARNING, 48, "x")

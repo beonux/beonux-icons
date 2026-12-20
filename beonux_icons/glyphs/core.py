@@ -5,7 +5,7 @@ sets the visual weight). Do not redraw them here: change the Design
 System first.
 """
 
-from .base import circ, g, poly, rect
+from .base import circ, g, held, poly, rect
 
 __all__ = ["g"]
 
@@ -114,7 +114,8 @@ SYM = {
         fill=(rect(9, 3.5, 6, 5, 1.2), rect(3.5, 15.5, 6, 5, 1.2), rect(14.5, 15.5, 6, 5, 1.2)),
         line="M12 8.5V12M6.5 15.5V12H17.5V15.5",
     ),
-    "microphone": g(fill=rect(9.5, 3.5, 5, 10, 2.5), line=("M6.5 11A5.5 5.5 0 0 0 17.5 11", "M12 16.5V20")),
+    # held: at 24 px its axis stem stays on x=12, so the capsule and cradle stay symmetric
+    "microphone": held(g(fill=rect(9.5, 3.5, 5, 10, 2.5), line=("M6.5 11A5.5 5.5 0 0 0 17.5 11", "M12 16.5V20"))),
     "window-close": g(line=("M7 7L17 17", "M17 7L7 17")),
 }
 

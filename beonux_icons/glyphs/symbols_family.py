@@ -329,13 +329,18 @@ SCALE = g(
 )
 # Quote: a pair of opening quotation marks, each a round head whose tail sweeps up and over.
 # The heads are filled: a ring over a dot of the small-dot radius, so the marks read as
-# punctuation, not as the digit six an open loop draws.
-QUOTE_X = (7, 16)
-QUOTE_TAILS = tuple(f"M{_n(c - 1.4)} 15.5C{_n(c - 1.4)} 11 {_n(c)} 8 {_n(c + 3)} 6.5" for c in QUOTE_X)
+# punctuation, not as the digit six an open loop draws, and carry their neighbours' weight.
+QUOTE_X = (6.75, 16.25)
+QUOTE_TAILS = tuple(f"M{_n(c - 2)} 16C{_n(c - 2)} 11 {_n(c)} 7.5 {_n(c + 3)} 5.5" for c in QUOTE_X)
 QUOTE_COMMAS = tuple(
-    f"M{_n(c + 3)} 6.5C{_n(c)} 8 {_n(c - 1.4)} 11 {_n(c - 1.4)} 15.5H{_n(c + 1.4)}L{_n(c + 3)} 6.5Z" for c in QUOTE_X
+    f"M{_n(c + 3)} 5.5C{_n(c)} 7.5 {_n(c - 2)} 11 {_n(c - 2)} 16H{_n(c + 2)}L{_n(c + 3)} 5.5Z" for c in QUOTE_X
 )
 QUOTE = g(
-    line=(*(circ(c, 15.5, 1.4) for c in QUOTE_X), *QUOTE_TAILS),
-    dot=tuple(circ(c, 15.5, 1.4) for c in QUOTE_X),
+    line=(*(circ(c, 16, 2) for c in QUOTE_X), *QUOTE_TAILS),
+    dot=tuple(circ(c, 16, 1.4) for c in QUOTE_X),
 )
+# Gauge: the power-mode dial (``core``) lowered 1.5 units, so the dome sits centred in its
+# square as a meaning of its own; the OS indicator keeps its place beside its siblings.
+GAUGE_DIAL = "M4.5 17A7.8 7.8 0 1 1 19.5 17"
+GAUGE_NEEDLE = "M12 16L16.2 11.3"
+GAUGE = g(line=(GAUGE_DIAL, GAUGE_NEEDLE, circ(12, 16, 1.2)))

@@ -1,9 +1,9 @@
 """Batch 5 of the web family: the meanings the academic site theme asked
 for (papers, licences, talks, quotations and performance).
 
-Three are new Symbols (``glyphs.symbols_family``): file, scale and
-quote. Gauge and microphone were in the catalogue (the power-mode dial
-and the microphone Symbol). Book is already a meaning (batch 3), so it
+Four are new Symbols (``glyphs.symbols_family``): file, scale and
+quote, and gauge, the power-mode dial centred in its square. Microphone
+was in the catalogue. Book is already a meaning (batch 3), so it
 gains aliases, not a drawing (AGENTS.md rule 7). The solid, duotone and
 flat siblings follow batch 1's rules (``family.batch01``,
 docs/STYLES.md).
@@ -30,8 +30,8 @@ FILE = Meaning(
     aliases=("file-blank", "blank-file", "page", "paper", "file-empty"),
 )
 
-_HEADS = tuple(circ(c, 15.5, 2.5) for c in F.QUOTE_X)
-_HOOKS = tuple(f"M{c - 1.5} 15.5C{c - 1.5} 11 {c} 8 {c + 3} 6.75" for c in F.QUOTE_X)  # on the heads' left edge
+_HEADS = tuple(circ(c, 16, 2.75) for c in F.QUOTE_X)
+_HOOKS = tuple(f"M{c - 1.75} 16C{c - 1.75} 11 {c} 7.75 {c + 3} 5.75" for c in F.QUOTE_X)  # on the heads' left edge
 QUOTE = Meaning(
     "quote",
     "Quote",
@@ -55,7 +55,7 @@ SCALE = Meaning(
     "Scale",
     "legal",
     "actions/scale",
-    "neutral-mid",
+    "blue",  # a licence is a document (GLYPH-BRIEF hue map); neutral-mid's deep stop fades on Dusk
     solid=fill(
         body=_PANS,
         line=(*F.SCALE_STAND, F.SCALE_BEAM, *F.SCALE_HANGERS),
@@ -72,17 +72,17 @@ SCALE = Meaning(
 )
 
 # --- performance and speaking ------------------------------------------------------------------
-_DIAL = "M4.5 15.5A7.8 7.8 0 1 1 19.5 15.5Z"
-_NEEDLE = "M12 14.5L16.2 9.8"
+_DIAL = F.GAUGE_DIAL + "Z"
+_NEEDLE = F.GAUGE_NEEDLE
 GAUGE = Meaning(
     "gauge",
     "Gauge",
     "charts",
-    "status/power-mode",
+    "actions/gauge",
     "amber",
     solid=fill(body=_DIAL, line=_DIAL, cut=_NEEDLE),
-    duotone=duo("M5.34 15.5A7 7 0 1 1 18.66 15.5Z"),
-    flat=fill(body=_DIAL, soft=_DIAL, detail=circ(12, 14.5, 1.75), line=_NEEDLE),
+    duotone=duo("M5.34 17A7 7 0 1 1 18.66 17Z"),
+    flat=fill(body=_DIAL, soft=_DIAL, detail=circ(12, 16, 1.75), line=_NEEDLE),
     aliases=("speedometer", "performance", "speed", "meter", "dial"),
 )
 

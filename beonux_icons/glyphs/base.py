@@ -14,7 +14,7 @@ icon (glazed), a folder emboss, a document mark, a Mono tile and a
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 
 @dataclass(frozen=True)
@@ -23,6 +23,7 @@ class Glyph:
     line: tuple[str, ...] = ()
     dot: tuple[str, ...] = ()
     small: Glyph | None = field(default=None, compare=False)
+    held: bool = False  # hand-tuned: keep the drawing symmetric when fitted (fit._held)
 
     def strokes(self) -> int:
         """Count of stroked sub-paths (the 12-stroke rule)."""
@@ -36,6 +37,11 @@ def g(fill=(), line=(), dot=(), small=None) -> Glyph:
         return (value,) if isinstance(value, str) else tuple(value)
 
     return Glyph(tup(fill), tup(line), tup(dot), small)
+
+
+def held(glyph: Glyph) -> Glyph:
+    """`glyph` hand-tuned to stay symmetric when fitted (``fit._held``)."""
+    return replace(glyph, held=True)
 
 
 def _n(v: float) -> str:

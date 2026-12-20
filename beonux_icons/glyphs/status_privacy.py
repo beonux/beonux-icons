@@ -8,7 +8,7 @@ a level bar, so one glance says which device is running low.
 
 from __future__ import annotations
 
-from .base import Glyph, arc, circ, g, merge, poly, rect
+from .base import Glyph, arc, circ, g, held, merge, poly, rect
 from .core import SECURITY, SYM, UPDATES
 from .status_geom import dashed
 from .status_marks import badge
@@ -18,7 +18,7 @@ CAMERA_IN_USE = g(
     fill=(rect(3.5, 7, 11.5, 10, 2.2), poly(15, 10.6, 20.5, 7.6, 20.5, 16.4, 15, 13.4, closed=True)),
 )
 _MIC = SYM["microphone"]
-MICROPHONE_IN_USE = g(fill=_MIC.fill, line=_MIC.line, dot=_MIC.fill)  # a solid capsule: live
+MICROPHONE_IN_USE = held(g(fill=_MIC.fill, line=_MIC.line, dot=_MIC.fill))  # a solid capsule: live
 _SCREEN = rect(3.5, 4.5, 17, 11.5, 2.2)
 _STAND = ("M12 16V19.5", "M8.5 19.5H15.5")
 SCREEN_RECORDING = g(fill=(_SCREEN, circ(12, 10.25, 2.9)), line=_STAND, dot=circ(12, 10.25, 1.3))
