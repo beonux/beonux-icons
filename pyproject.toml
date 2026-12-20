@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved
+
+[project]
+name = "beonux-icons"
+version = "0.0.2"
+description = "beonux Ceramic and Symbols icon themes, generated from one glyph source"
+requires-python = ">=3.12"
+license = "LicenseRef-beonux-All-Rights-Reserved"
+license-files = ["LICENSE", "TRADEMARK.md"]
+authors = [{ name = "Sebastien Rousseau", email = "sebastienrousseau@users.noreply.github.com" }]
+# picosvg turns stroked Symbols into the filled outlines GTK recolours
+# (docs/DEPENDENCIES.md). It is the one runtime dependency.
+dependencies = ["picosvg==0.23.0"]
+
+[project.urls]
+Homepage = "https://github.com/beonux/beonux-icons"
+Changelog = "https://github.com/beonux/beonux-icons/blob/main/CHANGELOG.md"
+Issues = "https://github.com/beonux/beonux-icons/issues"
+
+# Approved by name on 2026-12-18 (AGENTS.md section 11), as used in the
+# standards repository: docs/DEPENDENCIES.md gives each one's reason.
+[dependency-groups]
+dev = [
+  "complexipy>=4.0",
+  # pip-audit pulls in filelock; no filelock before 4.2.1 is free of advisories.
+  "pip-audit>=2.7",
+  "radon>=6.0",
+  "ruff>=0.8",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+# Advisories: filelock up to 4.2.0 (GHSA-v4x8-3wr5-3wq8 and others, fixed
+# in 4.2.1). No affected version may resolve.
+constraint-dependencies = ["filelock>=4.2.1"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["themes", "build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "BLE", "S", "UP", "SIM", "C90", "PL", "RUF", "D1"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+# Glyph tables are path data: long literal lines and many magic numbers by nature.
+"beonux_icons/glyphs/**" = ["E501", "PLR2004", "D1"]
+"beonux_icons/catalog/**" = ["E501", "D1"]
+# Flag tables are construction data: coordinates and colours from each flag's sheet.
+"beonux_icons/flags/table_*.py" = ["E501", "PLR2004"]
+"tests/**" = ["S101", "PLR2004", "D1"]

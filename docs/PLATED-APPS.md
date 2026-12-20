@@ -1,0 +1,788 @@
+# Plated apps
+
+Reference app names that beonux deliberately does not draw. They keep
+their own artwork, shown on the Design System's neutral plate
+(`beonux-iconplate`), so the theme never imitates a product's identity.
+
+## Rule applied
+
+- **Drawn as Ceramic (launchable apps and menu categories only):**
+  freedesktop standard app names (`accessories-*`, `system-*`,
+  `utilities-*`, `multimedia-*`, `internet-*`, `applications-*`), the
+  beonux apps (`beonux-*`) and desktop utilities whose identity is
+  their job: calculator, clocks, weather, calendar, disks, text editor,
+  archive manager, viewers. The default apps of GNOME, KDE, Xfce, MATE
+  and Cinnamon that present themselves by function (Evince, Totem,
+  Rhythmbox, gThumb, Shotwell, Brasero, Seahorse...) are aliases of the
+  functional entry, as kitty, yazi and helix are in the Design System.
+- **Drawn as badges:** Settings panes (`preferences-*`, `locale`,
+  `system-users`, `session-properties`...), a white Symbol on a flat hue
+  squircle. Cinnamon pane names (`cs-*`) are aliases of the beonux pane
+  that means the same, or are not shipped.
+- **Plated (listed below):** any name whose identity is a brand or
+  product mark: browsers, chat and social, games (the GNOME games
+  included) and launchers, office and creative suites (LibreOffice
+  included), IDEs and editors known by
+  a logo (Vim, Emacs), every `web-*` site, crypto, VPN, password and
+  cloud brands, and distribution or desktop-environment marks (`mint*`,
+  `ubuntu*`, `fedora*`, `opensuse*`, `desktop-environment-*`, Wine).
+  Independent third-party apps with their own logo (GIMP, VLC,
+  Audacity, Deluge, KeePassXC...) are plated even when their job is
+  generic.
+- `-symbolic` reference names whose base name is drawn are not listed:
+  the build emits the `-symbolic` twin.
+- Names claimed by another area's catalogue (actions, files, status)
+  are not listed here either.
+
+1592 names in total; each line is a reference name followed by its
+aliases.
+
+## Twin-pane file managers (left to the files area) (5)
+
+- `doublecmd`
+- `gnome-commander`
+- `mc`
+- `sunflower`: `sunflower-fm`
+
+## Web apps and web sites (`web-*`) (406)
+
+- `google-earth`
+- `web-google-earth`
+- `web-aim`: `im-aim`
+- `web-airdroid`: `chrome-hkgndiocipalkpejnpafdbdlfdjihomd-Default`
+- `web-amazon`: `Amazon-www.amazon.ca`, `Amazon-www.amazon.cn`, `Amazon-www.amazon.co.uk`, `Amazon-www.amazon.com`, `Amazon-www.amazon.de`, `Amazon-www.amazon.es`, `Amazon-www.amazon.fr`, `Amazon-www.amazon.it`, `amazon-mp3-store-source`, `amazon-store`
+- `web-angry-birds`: `angry-birds`, `chrome-aknpkdffaafgjchaibgeefbgmgeghloj-Default`
+- `web-anydo`: `anydo`, `chrome-ocgddccilgpeepgglnlpchkpgamkgmld-Default`
+- `web-ask.fm`
+- `web-audible`
+- `web-bamboo`
+- `web-bitbucket`
+- `web-blogger`: `blogger`, `chrome-lejliakmhcfhakneflmicaoikhbicggc-Default`
+- `web-chrome-web-store`: `chrome-ahfgeienlihckogmohjhadlkjgocpleb-Default`
+- `web-circ`: `chrome-bebigdkelppomhhjaaianniiifjbgocn-Default`
+- `web-confluence`
+- `web-copy`: `Copy`, `CopyAgent`, `copy`, `copyagent`
+- `web-crucible`
+- `web-deezer`
+- `web-deviantart`: `Deviantart-deviantart.com`, `chrome-namljbfbglehfnlonjmebceimaalofei-Default`, `chrome-pbppfiakkcakldnnhcfncfmclhkhhdcp-Default`, `unity-webapps-deviantart`
+- `web-draw-io`: `com.jgraph.drawio.desktop`
+- `web-duolingo`: `chrome-aiahmijlpehemcpleichkcokhegllfjl-Default`, `ro.go.hmlendea.DL-Desktop`
+- `web-ebay`: `chrome-bnadbgmffcofipfljniafanjcafjlbom-Default`
+- `web-evernote`: `Evernote`, `Evernote-evernote.com`, `Evernote-www.evernote.com`, `chrome-lbfehkoinhhcknnbdgnnmjhiladcgbol-Default`, `everpad`
+- `web-facebook`: `facebook`, `facebook-facebook.com`, `facebookresource`, `goa-account-facebook`, `im-facebook`, `unity-webapps-facebook`
+- `web-facebook-messenger`: `FacebookMessenger-facebook.com`, `chrome-mdapmeleikeppmfgadilffngabfpibok-Default`, `fbmessenger`
+- `web-fastmail`: `fastmail`
+- `web-feedly`: `Feedly-feedly.com`, `chrome-hipbfijinpcgfogaopmgehiegacbhmob-Default`, `feedly`
+- `web-flickr`: `goa-account-flickr`
+- `web-foursquare`: `foursquare`, `goa-account-foursquare`
+- `web-gadugadu`: `im-gadugadu`, `kadu`
+- `web-github`
+- `web-gizmo`: `im-gizmo`
+- `web-google`: `chrome-coobgpohoikkiipiblmjeljniedjpjpf-Default`, `goa-account-google`, `google`, `unity-webapps-google-news`
+- `web-google-apps-script`: `chrome-eoieeedlomnegifmaghhjnghhmcldobl-Default`
+- `web-google-calendar`: `chrome-ejjicmeblgpmajnghnpcppodonldlgfn-Default`, `google-calendar`, `unity-webapps-google-calendar`
+- `web-google-cast`: `chrome-boadgeojelhgndaghljhdicfkmllpafd-Default`
+- `web-google-chat`: `GoogleChat-chat.google.com`, `brave-mdpkiolbdkhdjpekfbkbmhigcaggjagi-Default`, `google-chat`
+- `web-google-docs`: `chrome-aohghmighlieiainnegkcijnfilokake-Default`, `google-docs`, `unity-webapps-googledocs`
+- `web-google-drawings`: `chrome-mkaakpdehdafacodkgkpghoibnmamcme-Default`
+- `web-google-drive`: `chrome-apdfllckaahabafndbhieahigkjlhalf-Default`, `gdrive`, `google-drive`, `gwoffice`
+- `web-google-drive-old`
+- `web-google-forms`: `chrome-jhknlonaankphkkbnmjdlpehkinifeeg-Default`
+- `web-google-fusion-tables`: `chrome-pfoeakahkgllhkommkfeehmkfcloagkl-Default`
+- `web-google-gemini`: `Gemini-gemini.google.com`, `google-gemini`
+- `web-google-gmail`: `GMail-mail.google.com`, `Gmail-mail.google.com`, `checkgmail`, `chrome-pjkljhegncpnkpknbcohdijeoejaedia-Default`, `gmail`, `gnome-gmail`, `unity-webapps-gmail`
+- `web-google-gmail-offline`: `chrome-ejidjjhkpiempkbhmpbfngldlkglhimk-Default`
+- `web-google-hangouts`: `chrome-nckgahadagoaajjgafhacjanaoiihapd-Default`, `google-hangouts`, `im-google-talk`
+- `web-google-keep`: `chrome-hmjkmjkepdijhoojdojkdfohbdgmmhki-Default`, `google-keep`
+- `web-google-maps`: `chrome-lneaknkopdijkpnocmklfnjbeapigfbh-Default`
+- `web-google-meet`: `GoogleMeet-meet.google.com`
+- `web-google-photos`: `chrome-efjnaogkjbogokcnohkmnjdojkikgobo-Default`
+- `web-google-play`: `chrome-komhbcfkdcgmcdoenjcjheifdiabikfi-Default`
+- `web-google-play-books`: `chrome-mmimngoggfoobjdlefbcabngfnmieonb-Default`
+- `web-google-play-movies`: `chrome-fppdphmgcddhjeddoeghpjefkdlccljb-Default`
+- `web-google-play-music`: `chrome-fahmaaghhglfmonjliepjlchgpgfmobi-Default`, `chrome-icppfcnhkcmnfdhfhphakoifcfokfdhg-Default`, `com.googleplaymusicdesktopplayer.GPMDP`, `google-music`, `googlemusicframe`
+- `web-google-plus`: `Google-plus.google.com`, `chrome-dlppkpafhbajpcmmoheippocdidnckmm-Default`, `googleplus`, `unity-webapps-google-plus`
+- `web-google-sheets`: `chrome-felcaaldnbdncclmgdcncolpebgiejap-Default`
+- `web-google-slides`: `chrome-aapocclcgogkmnckokdopfmhonfmgoek-Default`
+- `web-google-wallet`
+- `web-google-youtube`: `YouTube-youtube.com`, `Youtube-youtube.com`, `chrome-blpcfgokakmgnkcojhhkbfbldkacnbeo-Default`, `etube.com`, `krunner_youtube.com`, `unity-webapps-youtube.com`
+- `web-google-youtube-music`: `YouTubeMusic-music.youtube.com`, `YoutubeMusic-music.youtube.com`, `app.ytmdesktop.ytmdesktop`, `chrome-cinhimbnkkaeohfgghhklpknlkffjgod-Default`
+- `web-grooveshark`: `Grooveshark-grooveshark.com`, `grooveshark`, `unity-webapps-grooveshark`
+- `web-html`
+- `web-hulu`: `huludesktop`, `unity-webapps-hulu`
+- `web-icq`: `icq`, `im-icq`
+- `web-identica`: `identica`, `im-identi.ca`, `im-identica`
+- `web-instagram`: `chrome-eknidjojcplfcgkoffboklcbfhmcdhip-Default`, `unity-webapps-instagram`
+- `web-internet-archive`
+- `web-irc`: `irc`
+- `web-itch`: `io.itch.itch`
+- `web-jira`
+- `web-jolicloud`: `chrome-nfakdllpdfjjbfommlcnfkedmbigkfdo-Default`, `jolidrive-icon`
+- `web-khan-academy`: `chrome-pahdiadnidmaaoohjmlkcjffbfcapgko-Default`
+- `web-kindle`: `chrome-icdipabjmbhpdkjaihfjoikhjjeneebd-Default`
+- `web-lastfm`: `as-icon`, `as-powered`, `lastfm`, `lastfm-audioscrobbler`, `lastfm-www.last.fm`, `unity-webapps-lastfm`
+- `web-lastpass`: `chrome-hdokiejnpimakedhajhdlcegeplioahd-Default`, `chrome-ncliohomlfopnmlfkepkcbnhmeijkhhf-Default`, `lastpass`
+- `web-launchpad`: `Launchpad-launchpad.net`, `unity-webapps-launchpad`
+- `web-linkedin`: `LinkedIn-linkedin.com`, `linkedin`, `unity-webapps-linkedin`
+- `web-mailru`: `mailru-mail.ru`, `unity-webapps-mail-ru`, `unity-webapps-news-mail-ru`
+- `web-mastodon`
+- `web-matrix`
+- `web-meanwhile`: `im-meanwhile`
+- `web-mega`
+- `web-memrise`: `chrome-ipanemchpnjhopmgcmmjhjcniogmoooc-Default`
+- `web-microsoft`: `goa-account-microsoft`, `goa-account-msn`, `im-msn`, `microsoft`, `msn`
+- `web-microsoft-onedrive`: `chrome-nffchahhjecejoiigmnhhicpoabngedk-Default`
+- `web-mint`: `chrome-mhgffcfekbglhpcdjkhhjekhdnddkflg-Default`
+- `web-ms-office`
+- `web-mxit`: `im-mxit`, `mxit`
+- `web-myspace`: `im-myspace`, `myspace`
+- `web-netflix`: `NetflixIcon`, `chrome-ahdabofbdlkjeniniajfcdlhanijbakd-Default`, `chrome-deceagebecbceejblnlcjooeohmmeldh-Default`, `netflix-desktop`
+- `web-newsblur`: `Newsblur-newsblur.com`, `chrome-gchdledhagjbhhodjjhiclbnaioljomj-Default`, `unity-webapps-newsblur`
+- `web-notion`: `Notion-www.notion.com`, `Notion-www.notion.so`, `notion`
+- `web-novell`: `novell`
+- `web-omg-chrome`: `chrome-aeellliejpiclijnghognjagifplmmij-Default`
+- `web-omgubuntu`: `chrome-pmoodaljflkhbojjaiibgnlindbhebme-Default`, `omgubuntu`
+- `web-onenote`: `chrome-ciniambnphakdoflgeamacamhfllbkmo-Default`, `ms-onenote`
+- `web-outlook`: `chrome-pfpeapihoiogbcmdmnibeplnikfnhoge-Default`, `goa-account-exchange`, `goa-account-live`, `live`, `ms-outlook`, `unity-webapps-outlook`
+- `web-pandora`: `chrome-fbangkleohkafngihneedemihgfeikcl-Default`, `pandoracom-pandora.com`
+- `web-patreon`
+- `web-paypal`
+- `web-penpot`
+- `web-pinterest`
+- `web-pixelfed`
+- `web-pixiv`: `Pixiv-pixiv.net`, `Pixiv-www.pixiv.net`
+- `web-pocket`: `Pocket-getpocket.com`, `chrome-mjcnijlhddpbdemagnpefmlkjdagkogk-Default`, `chrome-niloccemoadcdkdjlinkgdfekeahmflj-Default`, `goa-account-pocket`, `unity-webapps-pocket`
+- `web-proton`: `Proton-proton.me`
+- `web-proton-calendar`: `ProtonCalendar-calendar.proton.me`
+- `web-proton-drive`: `ProtonDrive-drive.proton.me`
+- `web-proton-mail`: `ProtonMail-mail.proton.me`
+- `web-rdio`: `Rdio-www.rdio.com`, `aqualung`, `chrome-pchjhmiapbbphflbgejhigbmfmmgbngn-Default`, `unity-webapps-rdio`
+- `web-reddit`: `Reddit-pay.reddit.com`, `Reddit-reddit.com`, `unity-webapps-reddit`
+- `web-rumble`: `Rumble-rumble.com`, `rumble`
+- `web-scratch`: `Scratch-scratch.mit.edu`, `scratch`
+- `web-slack`: `chrome-jeogkiiogjbmhklcnbgkdcjoioegiknm-Default`, `com.slack.Slack`
+- `web-soundcloud`: `chrome-ipebkipbeggmmkjjljenoblnfaenambp-Default`
+- `web-spotify`: `Spotify`, `chrome-cnkjkdjlofllcpbemipjbcpfnglbgieh-Default`, `com.spotify.Client`, `spotify`, `spotify-client`, `spotify-exe`, `spotify-launcher`, `spotify-linux-48x48`
+- `web-stash`
+- `web-teams`: `Teams-teams.live.com`, `Teams-teams.microsoft.com`, `teams`
+- `web-telegram`: `chrome-clhhggbfdinjmjhajaheehoeibfljjno-Default`, `org.telegram.desktop`, `telegram`, `telegram-desktop`, `unity-webapps-telegram`
+- `web-tidal`
+- `web-trello`: `chrome-oflhioojkbelepjlnafgmgkkjhojphcg-Default`, `trello`
+- `web-tumblr`: `Tumblr-tumblr.com`
+- `web-twitch`: `Twitch`, `Twitch-twitch.tv`
+- `web-twitter`: `Twitter-twitter.com`, `goa-account-twitter`, `gtwitter`, `twitter`, `unity-webapps-twitter`
+- `web-viber`: `com.viber.Viber`, `viber`
+- `web-vimeo`: `chrome-bfimiibpomebbdeomajcknhccgpkjmlh-Default`
+- `web-vk`: `Vk-vk.com`, `Vk-vk.ru`, `unity-webapps-vkontakte-ru`
+- `web-whatsapp`: `com.github.eneshecan.WhatsAppForLinux`, `com.ktechpit.whatsie`, `io.github.mimbrero.WhatsAppDesktop`, `whatsapp`
+- `web-wikipedia`: `wikipedia`
+- `web-wolfram-alpha`
+- `web-wordpress`: `Wordpress-wordpress.com`, `chrome-khjnjifipfkgglficmipimgjpbmlbemd-Default`, `unity-webapps-wordpress`, `wordpress`
+- `web-wunderlist`: `chrome-fjliknjliaohjgjajlgolhijphojjdkc-Default`, `chrome-ojcflmmmcfpacggndoaaflkmcoblhnbh-Default`
+- `web-x`: `X-x.com`, `x`
+- `web-yahoo`: `goa-account-yahoo`, `im-yahoo`, `unity-webapps-yahoo-mail`, `unity-webapps-yahoonews`, `yahoo`
+- `web-zephyr`: `im-zephyr`
+- `webide`: `PhpStorm`
+
+## Distribution, desktop-environment and vendor marks (193)
+
+- `air`: `AdobeAIR`, `adobe-air`
+- `amd`: `ccc-large`, `ccc_large`, `net.mkiol.SpeechNote.Addon.amd`
+- `apache`: `jmeter`
+- `budgie`
+- `cairo-dock`
+- `ccsm`: `fusion-icon`, `simple-ccsm`
+- `checkbox`: `checkbox-qt`
+- `colorhug`
+- `colorhug-ccmx`: `steam_icon_8870`
+- `colorhug-flash`: `steam_icon_209790`
+- `conky-manager`
+- `crossover`
+- `dart`: `dart-editor`
+- `mintbackup`
+- `desktop-environment-gnome`
+- `desktop-environment-lxde`
+- `desktop-environment-unity`: `plugin-unityshell`
+- `desktop-environment-xfce`: `org.xfce.panel`, `org.xfce.panel.applicationsmenu`, `xfce4-logo`, `xfce4-panel`, `xfce4-panel-menu`
+- `dockstation`
+- `docky`
+- `electron`
+- `elegance-colors`
+- `emerald`: `emerald-decorator`, `emerald-theme-manager`, `emerald-theme-manager-icon`, `emerald-theme-manager-icons`
+- `fedora-release-notes`
+- `fedora-utils`: `fedorautils`
+- `flash`: `adobe-flashplayer`, `adobeflashplugin`, `com.adobe.Flash-Player-Projector`, `com.jpexs.decompiler.flash`, `flash-player-properties`, `flashplayer`, `flashplayerproperties`
+- `mintgit`
+- `gnu-r`: `Rlogo`, `rlogo_icon`
+- `gksu-properties`
+- `gpk-service-pack`
+- `gstreamer`: `photo-gstreamer`
+- `hp-logo`: `hp-toolbox`
+- `hplip`
+- `mintlocale-im`
+- `intel-linux-graphics-installer`
+- `java`: `cacao-oj6`, `cacao-oj7`, `cacao-oj8`, `javaws`, `openjdk-6`, `openjdk-7`, `openjdk-8`, `openjdk-9`, `oracle-javaws`, `oracle_java6`, `oracle_java7`, `oracle_java8`, `sun-java`, `sun-javaws`, `sun-jcontrol`
+- `kde`: `desktop-environment-kde`, `kde-windows`, `kmenu`
+- `laptop-mode-tools`
+- `mate`: `desktop-environment-mate`
+- `mintdrivers`: `jockey`, `jockey-gtk`
+- `mintinstall`
+- `mintreport`
+- `mintsysadm`
+- `mintupdate`
+- `mintupload`
+- `mintwelcome`
+- `moka`
+- `mono-runtime`: `mono-runtime-common`
+- `multisystem`: `crack-attack`, `multisystem-liveusb`
+- `nepomuk`
+- `ntfs-config`
+- `nvidia-settings`: `nvidia-current-settings`
+- `obconf`: `obconf-qt`
+- `opensuse-menu-icon`
+- `opensuse_menu_icon`
+- `oxygen`
+- `plank`
+- `plasma`
+- `mintsysadm-settings-user`
+- `python`: `ipython`, `python2.6`, `python2.7`, `python3.0`, `python3.2`, `python3.3`, `python3.4`
+- `qtconfig-qt4`
+- `selinux`: `setroubleshoot_icon`, `system-config-selinux`
+- `mintsources`
+- `solaar`: `io.github.pwr_solaar.solaar`
+- `system-remixer`: `remastersys`, `remastersys-gtk`, `uck`
+- `mintupdate-release-upgrade`
+- `mintsysadm-users`
+- `system76`: `system76-driver`
+- `ubuntu-sdk`: `ubuntu-qtcreator`
+- `ubuntu-tweak`
+- `ubuntuone`: `goa-account-ubuntusso`, `ubuntuone-client`, `ubuntuone-installer`
+- `ubuntuone-music`
+- `unity-lens-photos`
+- `unity-scope-gdrive`
+- `mintstick`
+- `vala`: `valama`
+- `vineyard`: `vineyard-preferences`
+- `wayland`
+- `wine`: `1CD8_rundll32.0`, `7765_winebrowser.0`, `A35F_hh.0`, `application-x-wine-extension-its`, `com.fightcade.Fightcade.Wine`, `org.winehq.Wine`, `regedit`, `wine-file.0`, `wine-regedit`, `winefile`
+- `wine-browser`: `7596_iexplore.0`, `FB4C_iexplore.0`
+- `wine-folder`: `folder-wine`
+- `wine-help`: `4137_winhlp32.0`, `C06E_winhlp32.0`, `D15F_hh.0`
+- `wine-notepad`: `1E64_notepad.0`, `notepad-48`
+- `wine-uninstaller`
+- `wine-wordpad`: `2EF4_wordpad.0`
+- `winecfg`: `wine-winecfg`
+- `winetricks`
+- `wingpanel`
+- `xdiagnose`
+- `xorg`
+- `y-ppa-manager`
+- `yast`: `yast2`
+
+## Web browsers (58)
+
+- `brave`: `brave-browser`, `com.brave.Browser`
+- `chrome-app-list`
+- `chromium`: `chromium-browser`, `chromium-browser-old`, `com.github.Eloston.UngoogledChromium`, `org.chromium.Chromium`
+- `firefox`: `firefox-3.0`, `firefox-3.5`, `firefox-4.0`, `firefox-default`, `firefox-esr`, `firefox-gtk3`, `firefox-icon`, `firefox-original`, `firefox3`, `org.mozilla.firefox`
+- `firefox-nightly`: `firefox-aurora`, `firefox-developer-icon`, `firefox-nightly-icon`
+- `firefox-trunk`
+- `floorp`: `one.ablaze.floorp`
+- `google-chrome`: `com.google.Chrome`, `google-chrome-beta`, `google-chrome-old`, `google-chrome-stable`, `google-chrome-unstable`, `google-chrome2`
+- `iceweasel`
+- `konqueror`: `rekonq`
+- `lantern`
+- `librewolf`: `io.gitlab.librewolf-community`
+- `librewolf-beta`
+- `maxthon`: `maxthon-browser`
+- `midori`: `org.midori_browser.Midori`
+- `ms-edge`: `com.microsoft.Edge`, `microsoft-edge`
+- `opera`: `com.opera.Opera`, `opera-beta`, `opera-browser`, `opera-developer`
+- `qupzilla`
+- `tor-browser`
+- `vidalia`
+- `vivaldi`: `com.vivaldi.Vivaldi`
+
+## Chat, social and calls (111)
+
+- `sopcast-player`
+- `anydesk`: `com.anydesk.Anydesk`
+- `anydesk_beta`
+- `birdie`
+- `btsync-gui`: `bittorrentsync`, `btsync-gui-gtk`, `btsync-user`
+- `citrix-workspace`
+- `corebird`: `org.baedert.corebird`
+- `deluge`: `org.deluge_torrent.deluge`
+- `dev.vencord.Vesktop`: `vesktop`
+- `direct-connect`: `linuxdcpp`
+- `discord`: `com.discordapp.Discord`
+- `discord-canary`
+- `ekiga`: `im-ekiga`
+- `element`: `Element-app.element.io`, `Element-element.io`, `im.riot.Riot`, `mintchat`
+- `empathy`
+- `emule`: `amule`
+- `ferdium`: `org.ferdium.Ferdium`
+- `franz`: `com.meetfranz.Franz`, `io.defn.Franz`
+- `friends`
+- `frostwire`
+- `gajim`: `org.gajim.Gajim`
+- `gfeedline`
+- `gwibber`
+- `haguichi`: `com.github.ztefn.haguichi`
+- `hexchat`: `io.github.Hexchat`
+- `hipchat`
+- `icedove`
+- `jabber`: `im-jabber`
+- `konversation`: `org.kde.konversation`
+- `kopete`: `org.kde.kopete`
+- `mattermost-desktop`
+- `mumble`: `info.mumble.Mumble`
+- `nicotine`: `nicotine-plus`, `org.nicotine_plus.Nicotine`
+- `parsec`: `Parsec-parsec.app`, `Parsec-web.parsec.app`, `parsecd`
+- `pidgin`: `im.pidgin.Pidgin`
+- `pleroma`
+- `polari`: `org.gnome.Polari`
+- `polly`
+- `quassel`
+- `rambox`
+- `rambox-legacy`
+- `reditr`
+- `NoMachine`
+- `revolt`: `Revolt`, `Revolt-app.revolt.chat`, `Revolt-revolt.chat`, `chat.revolt.RevoltDesktop`
+- `signal`: `org.signal.Signal`, `signal-desktop`
+- `skype`: `com.skype.Client`, `skypeforlinux`
+- `smuxi`
+- `synergy`
+- `teamspeak`: `com.teamspeak.TeamSpeak`, `teamspeak3`, `ts3client_linux_amd64`
+- `teamviewer`
+- `telepathy-kde`
+- `thunderbird`: `org.mozilla.Thunderbird`, `thunderbird-trunk`
+- `thunderbird-old`
+- `thunderbird-old2`
+- `tox`
+- `trillian`
+- `turpial`
+- `tweetdeck`: `Tweetdeck-tweetdeck.twitter.com`, `chrome-hbdpomandigafcibbmofojjchbcdagbl-Default`
+- `upwork`
+- `us.zoom.Zoom`
+- `vocal`: `com.github.needleandthread.vocal`
+- `xchat`: `xchat-gnome`
+
+## GNOME games (17)
+
+Third-party apps with their own artwork, plated like every other game.
+`applications-games` and `applications-puzzles` stay drawn.
+
+- `chess`: `glchess`, `gnome-chess`, `gnome-glchess`, `org.gnome.Chess`, `org.sugarlabs.Chess`, `pychess`, `tagua`, `xboard`
+- `aisleriot`: `gnome-aisleriot`, `org.gnome.Aisleriot`, `kpat`, `org.kde.kpat`
+- `sudoku`: `com.github.alexkdeveloper.sudoku`, `gnome-sudoku`, `ksudoku`, `org.gnome.Sudoku`
+- `hitori`: `org.gnome.Hitori`
+- `gnomines`: `gnome-mines`, `org.gnome.Mines`
+- `mahjongg`: `gnome-mahjongg`, `org.gnome.Mahjongg`
+- `gnome-tetravex`: `org.gnome.Tetravex`, `org.gnome.tetravex`
+- `gnome-quadrapassel`: `org.gnome.Quadrapassel`, `org.gnome.quadrapassel`, `quadrapassel`
+- `gnotski`: `gnome-klotski`
+- `lightsoff`: `org.gnome.LightsOff`
+- `gnome-nibbles`: `org.gnome.Nibbles`
+- `gnome-robots`: `org.gnome.Robots`
+- `gnome-tali`: `org.gnome.Tali`, `tali`, `gnubg`
+- `iagno`: `gnome-iagno`, `org.gnome.iagno`
+- `five-or-more`
+- `four-in-a-row`
+- `swell-foop`
+
+## Desktop-environment panel and menu tools (3)
+
+Tools for panels and menus beonux does not ship; plated when installed.
+
+- `menu-editor`: `alacarte`, `ezame`, `kmenuedit`, `menulibre`
+- `panel`: `gnome-panel`, `mate-panel`, `tint2conf`
+- `panel-applets`: `avant-window-navigator`, `awn-settings`, `dockbarx`
+
+## Games, emulators and game launchers (151)
+
+- `0ad`: `com.play0ad.zeroad`
+- `2048`: `gnome-2048`, `org.gnome.TwentyFortyEight`
+- `battlenet`: `FC6C_Battle.net.0`, `steam_icon_287390`
+- `beamng_drive`: `BeamNG.drive`, `steam_icon_28410`
+- `com.heroicgameslauncher.hgl`
+- `counter-strike`: `steam_icon_240`
+- `counter-strike-2`: `steam_icon_730`
+- `desura`
+- `dolphin-emu`: `org.DolphinEmu.dolphin-emu`
+- `dosbox`: `com.dosbox.DOSBox`
+- `dota2`
+- `ds-emulator`: `desmume`
+- `eufloria`: `eufloriahd`, `steam_icon_41210`
+- `fez`: `steam_icon_224760`
+- `frozen-bubble`: `org.frozen_bubble.frozen-bubble`
+- `gameconqueror`: `GameConqueror_128x128`, `GameConqueror_72x72`
+- `gba`: `VisualBoyAdvance-gtk-32x32`, `gvbam`, `io.mgba.mGBA`, `vbam`
+- `gbrainy`: `org.gnome.gbrainy`
+- `geometry_dash`: `steam_icon_322170`
+- `gfceu`: `folder-sparkleshare`, `org.sparkleshare.SparkleShare`, `sparkleshare`
+- `gloobus`: `enigma`, `gloobus-preview`, `pinball`, `sdl-ball`, `sdlball`, `trackballs`
+- `gog`
+- `half-life`: `steam_icon_70`
+- `half-life2`: `steam_icon_220`
+- `higan`
+- `katawa-shoujo`: `com.katawa_shoujo.KatawaShoujo`
+- `left-for-dead`: `steam_icon_550`
+- `lunar_client`: `Lunar_Client`, `appimagekit-lunarclient`, `com.lunarclient.LunarClient`, `lunarclient`
+- `lutris`: `jstest-gtk`, `net.lutris.Lutris`
+- `manaplus`: `org.manaplus.ManaPlus`
+- `minecraft`: `com.mojang.Minecraft`, `minecraft-launcher`
+- `nexuiz`
+- `ninja-ide`: `steam_icon_43160`
+- `openspades`: `jp.yvt.OpenSpades`
+- `openttd`: `org.openttd.OpenTTD`, `steam_icon_1536610`
+- `pillarsofeternity`
+- `playonlinux`: `org.phoenicis.playonlinux`
+- `portal`: `openarena`, `steam_icon_400`
+- `portal_2`: `steam_icon_620`
+- `prism-launcher`: `org.prismlauncher.PrismLauncher`
+- `rakarak`: `steam_icon_225260`, `tuxguitar`
+- `redeclipse`: `chrome-mojepfklcankkmikonjlnidiooanmpbb-Default`, `net.redeclipse.RedEclipse`, `web-sunrise-calendar`
+- `retroarch`: `org.libretro.RetroArch`
+- `rygel`: `steam_icon_570`
+- `serious-sam3-bfe`: `steam_icon_41070`
+- `sober`: `org.vinegarhq.Sober`
+- `steam`: `10B4_steam.0`, `com.valvesoftware.Steam`, `steam-launcher`, `steampowered`
+- `stepmania`: `com.stepmania.StepMania`
+- `team-fortress-2`: `steam_icon_440`
+- `trophy`: `org.supertuxproject.SuperTux`, `org.tuxfamily.XMoto`, `supertux`, `supertuxkart`, `supertuxkart_128`, `xmoto`
+- `vinegar`: `org.vinegarhq.Vinegar`
+- `warsow`: `net.warsow.Warsow`, `warsow128x128`
+- `wesnoth`: `org.wesnoth.Wesnoth`, `steam_icon_241930`, `wesnoth-1.10-icon`, `wesnoth-icon`
+- `wesnoth-map-editor`: `wesnoth-1.10_editor-icon`
+- `x-plane`
+- `xhydra`: `steam_icon_35720`
+- `xnoise`: `pcsx-icon`, `steam_icon_235800`
+- `xonotic`: `org.xonotic.Xonotic`
+- `zsnes`: `com.snes9x.Snes9x`, `io.github.xyproto.zsnes`, `snes9x`, `snes9x-gtk`
+
+## Office suites and productivity products (187)
+
+- `abiword`: `abiword_48`, `com.abisource.AbiWord`
+- `acroread`: `AdobeReader`, `AdobeReader10`, `AdobeReader11`, `AdobeReader12`, `AdobeReader8`, `AdobeReader9`, `adobe-reader`, `com.adobe.Reader`
+- `anki`: `net.ankiweb.Anki`
+- `cantor`
+- `avogadro`
+- `boinc`: `boincmgr`
+- `calibre`: `calibre-ebook-edit`, `calibre-gui`, `calibre-viewer`, `com.calibre_ebook.calibre`, `lrfviewer`
+- `cherrytree`: `net.giuspen.cherrytree`
+- `comix`: `mcomix`
+- `crow`
+- `dasher`
+- `espeak`: `espeak-gui`
+- `fbreader`
+- `focuswriter`: `org.gottcode.FocusWriter`
+- `freemind`: `vym`
+- `gelemental`
+- `geogebra`: `chrome-bnbaboaihhkjoaolfnfoablhllahjnee-Default`, `geogebra-classic`, `org.geogebra.GeoGebra`
+- `FBReader`
+- `com.github.johnfactotum.Foliate`
+- `gnucash`: `gnucash-icon`, `org.gnucash.GnuCash`
+- `gnumeric`: `org.gnumeric.Gnumeric`
+- `gramps`: `org.gramps_project.Gramps`
+- `gummi`: `app.gummi.gummi`
+- `homebank`: `fr.free.Homebank`
+- `jabref`: `JabRef-icon-48`, `org.jabref.jabref`
+- `joplin-desktop`: `joplin`, `net.cozic.joplin`, `net.cozic.joplin-desktop`, `org.joplinapp.joplin`, `org.joplinapp.joplin-desktop`, `snap.joplin-james-carroll.joplin`, `snap.joplin-james-carroll.joplin-desktop`
+- `kile`: `org.kde.kile`
+- `kingsoft-presentation`: `wps-office-wppmain`
+- `kingsoft-spreadsheets`: `wps-office-etmain`
+- `kingsoft-writer`: `wps-office-wpsmain`
+- `kmymoney`: `org.kde.kmymoney`
+- `libreoffice-base`: `libreoffice3-base`, `libreoffice34-base`, `ooo-base`, `org.libreoffice.LibreOffice.base`
+- `libreoffice-calc`: `libreoffice3-calc`, `libreoffice34-calc`, `ooo-calc`, `org.libreoffice.LibreOffice.calc`
+- `libreoffice-draw`: `libreoffice3-draw`, `libreoffice34-draw`, `ooo-draw`, `org.libreoffice.LibreOffice.draw`
+- `libreoffice-impress`: `libreoffice3-impress`, `libreoffice34-impress`, `ooo-impress`, `org.libreoffice.LibreOffice.impress`
+- `libreoffice-main`: `libreoffice`, `libreoffice-startcenter`, `libreoffice3`, `libreoffice3-main`, `libreoffice3-startcenter`, `libreoffice34`, `libreoffice34-main`, `ooo`, `org.libreoffice.LibreOffice.startcenter`
+- `libreoffice-math`: `libreoffice3-math`, `libreoffice34-math`, `ooo-math`, `org.libreoffice.LibreOffice.math`
+- `libreoffice-writer`: `libreoffice3-writer`, `libreoffice34-writer`, `ooo-writer`, `org.libreoffice.LibreOffice.writer`
+- `lyx`: `org.lyx.LyX`
+- `master-pdf-editor`
+- `mathematica`: `wolfram-mathematica`
+- `matlab`
+- `mendeley`: `com.elsevier.MendeleyDesktop`, `mendeleydesktop`
+- `moneydance`
+- `ms-excel`
+- `ms-powerpoint`
+- `ms-word`: `io.gitlab.o20.word`
+- `nitrotasks`
+- `notable`
+- `obsidian`: `md.obsidian.Obsidian`
+- `octave`: `octave-icon`, `octave-logo`, `org.octave.Octave`, `qoctave`, `qtoctave`
+- `onlyoffice`: `onlyoffice-desktopeditors`, `org.onlyoffice.desktopeditors`
+- `pdfmod`: `pdfchain`
+- `pdfsam`: `gscan2pdf`, `pdfshuffler`
+- `qtiplot`
+- `retext`: `me.mitya57.ReText`
+- `scilab`: `org.scilab.Scilab`
+- `scribus`: `net.scribus.Scribus`
+- `sheet`
+- `sigil`: `com.sigil_ebook.Sigil`
+- `simplenote`: `com.simplenote.Simplenote`
+- `springseed`
+- `stellarium`: `org.stellarium.Stellarium`
+- `texmaker`: `net.xm1math.Texmaker`
+- `texstudio`: `TeXmacs`, `kbibtex`, `latexila`, `org.texstudio.TeXstudio`
+- `texworks`: `TeXworks`, `org.tug.texworks`
+- `typecatcher`
+- `verbiste`
+- `xiphos`: `bibletime`, `org.xiphos.Xiphos`
+- `xmind`: `net.xmind.XMind`, `xmind-logo-36`
+- `xournal`: `net.sourceforge.xournal`
+- `zim`: `org.zim_wiki.Zim`
+- `zotero`: `org.zotero.Zotero`
+
+## Development tools and IDEs (155)
+
+- `QtProject-qtcreator`: `io.qt.QtCreator`
+- `androidstudio`: `android-studio`, `com.google.AndroidStudio`
+- `anjuta`
+- `aptanastudio`
+- `arduino`: `arduino-ide`, `cc.arduino.arduinoide`
+- `assistant`: `QtProject-assistant`, `assistant-qt4`
+- `atom`: `io.atom.Atom`, `steam_icon_286690`
+- `atom-beta`
+- `beaver`: `io.dbeaver.DBeaverCommunity`
+- `bluefish`: `nl.openoffice.bluefish`
+- `bluegriffon`
+- `bokken`
+- `brackets`: `io.brackets.Brackets`
+- `ccstudio`
+- `cmake`
+- `codeblocks`: `org.codeblocks.codeblocks`
+- `codium`
+- `cudatext`: `cudatext-512`
+- `cutecom`: `com.gitlab.cutecom.cutecom`
+- `d-feet`: `d-feet-icon`
+- `designer`: `QtProject-designer`, `designer-qt4`, `io.qt.Designer`
+- `drracket`: `org.racket_lang.DrRacket`
+- `eclipse`: `org.eclipse.Java`
+- `elasticsearch`
+- `elk`
+- `emacs`: `deepin-emacs`, `emacs23`, `emacs24`, `org.gnu.emacs`
+- `ettercap`
+- `cervisia`
+- `geany`: `org.geany.Geany`
+- `genymotion`
+- `gitkraken`: `com.axosoft.GitKraken`
+- `glade`: `glade-3`, `org.gnome.Glade`
+- `nmap_icon`
+- `godot`: `org.godotengine.Godot`
+- `gtkwave`: `io.github.gtkwave.GTKWave`
+- `jetbrains-goland`: `com.jetbrains.GoLand`, `goland`
+- `jetbrains-intellij-idea`: `com.jetbrains.IntelliJ-IDEA-Community`, `com.jetbrains.IntelliJ-IDEA-Ultimate`, `idea`, `intellij`, `intellij-idea`, `intellij-idea-ce`, `intellij-idea-ultimate-edition`, `intellij_idea`
+- `jetbrains-phpstorm`: `com.jetbrains.PhpStorm`, `phpstorm`
+- `jetbrains-pycharm`: `com.jetbrains.PyCharm-Community`, `pycharm`
+- `jetbrains-rubymine`: `com.jetbrains.RubyMine`, `rubymine`
+- `jetbrains-webstorm`: `com.jetbrains.WebStorm`, `webstorm`
+- `komodo`: `komodoedit`
+- `kompozer`
+- `lazarus`
+- `linguist`: `QtProject-linguist`, `io.qt.Linguist`, `linguist-qt4`
+- `virtaal`
+- `mongodb`: `robomongo`
+- `monodevelop`: `unity-monodevelop`
+- `mysql-workbench`
+- `navicat`
+- `nemiver`
+- `neovim`
+- `netbeans`: `netbeans-beta`, `org.apache.netbeans`
+- `notepadqq`: `com.notepadqq.Notepadqq`
+- `phpmyadmin`
+- `poedit`: `lokalize`, `net.poedit.Poedit`
+- `postgresql`: `pgadmin3`
+- `postman`: `com.getpostman`, `com.getpostman.Postman`
+- `putty`: `gstm`, `uk.org.greenend.chiark.sgtatham.putty`
+- `redis-db`
+- `smartgit`: `com.syntevo.SmartGit`
+- `sqldeveloper`
+- `sqlitebrowser`: `org.sqlitebrowser.sqlitebrowser`
+- `sqliteman`
+- `sublime_merge`: `sublime-merge`
+- `sublime_text`: `63EE_sublime_text.0`, `sublime-text`, `sublimetext`
+- `vim`: `gvim`, `org.vim.Vim`
+- `visual-studio-code`: `com.visualstudio.code`, `com.visualstudio.code.insiders`, `com.visualstudio.code.oss`, `vscode`
+- `visual-studio-code-insiders`
+- `vscodium`: `com.vscodium.codium`
+- `vscodium-insiders`
+- `wireshark`: `org.wireshark.Wireshark`
+- `wxformbuilder`
+- `xampp`
+- `zenmap`: `org.nmap.Zenmap`
+
+## Security, VPN, password, crypto and cloud brands (53)
+
+- `authy`: `com.authy.Authy`
+- `avast`: `avastgui`
+- `bitcoin`: `bitcoin-qt`
+- `bitdefender`
+- `bitwarden`: `com.bitwarden.desktop`
+- `clamav`: `clamtk`, `com.gitlab.davem.ClamTk`
+- `cyberghostvpn`
+- `dogecoin`: `multidoge`
+- `dropbox`: `chrome-ioekoebejdcmnlefjiknokhhafglcjdl-Default`, `com.dropbox.Client`, `folder-dropbox`
+- `freefilesync`: `FreeFileSync`, `org.freefilesync.FreeFileSync`
+- `grsync`
+- `gtkhash`: `org.gtkhash.gtkhash`
+- `insync`
+- `keepass`: `keepass2`, `keepassx`, `keepassx2`, `keepassxc`, `org.keepassxc.KeePassXC`
+- `mega`: `nz.mega.MEGAsync`
+- `nordvpn`
+- `owncloud`: `goa-account-owncloud`
+- `1password`
+- `protonpass`: `ProtonPass-pass.proton.me`, `proton-pass`
+- `protonvpn`: `proton-vpn-logo`
+- `realtimesync`: `RealTimeSync`, `org.freefilesync.FreeFileSync.RealTimeSync`
+- `seafile`
+- `surfshark`
+- `syncthing`
+- `truecrypt`
+- `tunnelbear`
+- `unison-gtk`
+- `wuala`
+
+## Creative, media and other third-party products (253)
+
+- `acetoneiso`
+- `amarok`: `amarok-icon`, `amarok2`, `org.kde.amarok`
+- `ardour`: `ardour2`, `ardour5`, `ardour_icon_22px`, `org.ardour.Ardour`
+- `arista`
+- `aseprite`: `com.github.libresprite.LibreSprite`
+- `astahc`
+- `audacious`: `audacious-16`, `audacious-32`, `org.atheme.audacious`
+- `audacity`: `audacity16`, `audacity32`, `org.audacityteam.Audacity`
+- `autokey`
+- `banshee`: `banshee-1`, `media-player-banshee`
+- `bitwig-studio`
+- `blender`: `Blender`, `org.blender.Blender`, `steam_icon_365670`
+- `clementine`: `application-x-clementine`, `clementine-playe`, `org.clementine_player.Clementine`
+- `clinica`
+- `clipgrab`
+- `cmplayer`
+- `cockos-reaper`: `fm.reaper.Reaper`
+- `curlew`
+- `darktable`: `darktable-2`, `org.darktable.Darktable`
+- `davinci-resolve`: `DV_Resolve`
+- `deadbeef`
+- `deepin-media-player`
+- `dia`
+- `digikam`: `photolayoutseditor`
+- `nero`
+- `serpentine`
+- `display.im6`
+- `dvdrip`: `dvd95`
+- `dvdstyler`
+- `easytag`: `EasyTAG_icon`, `org.gnome.EasyTAG`
+- `exaile`: `org.exaile.Exaile`
+- `exfalso`: `io.github.quodlibet.ExFalso`
+- `f3d`: `com.kitware.F3D`, `io.github.f3d_app.f3d`
+- `filebot`: `net.filebot.FileBot`
+- `filezilla`: `org.filezillaproject.Filezilla`
+- `fitbit`
+- `fontforge`: `io.github.Fontforge`, `org.fontforge.FontForge`
+- `freecad`: `org.freecad.FreeCAD`, `org.freecadweb.FreeCAD`
+- `gaupol`: `io.otsaloma.gaupol`
+- `gcstar`
+- `gensgs`
+- `gimp`: `org.gimp.GIMP`
+- `gmpc`
+- `gmusicbrowser`: `org.gmusicbrowser.gmusicbrowser`
+- `goobox`
+- `google-music-manager`: `google-musicmanager`
+- `google-webdesigner`
+- `gtkpod`
+- `guayadeque`
+- `handbrake`: `fr.handbrake.ghb`, `hb-icon`, `photofilmstrip`
+- `hugin`: `net.sourceforge.Hugin`
+- `hydrogen`: `h2-icon`, `org.hydrogenmusic.Hydrogen`
+- `hypnotix`
+- `imagemagick`
+- `inkscape`: `org.inkscape.Inkscape`
+- `io.github.celluloid_player.Celluloid`
+- `io.gitlab.zehkira.Monophony`
+- `isomaster`
+- `jack`: `jackeq`, `qjackctl`
+- `jamin`
+- `jdownloader`: `jdownloader-beta`, `org.jdownloader.JDownloader`
+- `jokosher`
+- `juk`
+- `kodi`: `tv.kodi.Kodi`
+- `krita`: `calligrakrita`, `org.kde.krita`
+- `leocad`: `org.leocad.LeoCAD`
+- `librecad`: `org.librecad.librecad`
+- `lightworks`
+- `lightzone`: `io.github.ktgw0316.LightZone`
+- `lmms`: `io.lmms.LMMS`
+- `luminance-hdr`
+- `lxmusic`
+- `minitube`: `org.tordini.flavio.Minitube`
+- `miro`: `miro-72x72`, `miro-browse`, `miro-guide-source`
+- `mixxx`: `mixxx-icon`, `org.mixxx.Mixxx`
+- `mkvinfo`
+- `mkvmergeGUI`: `mkv-extractor-gui`, `mkv-gui`, `mkvmerge`, `mkvtoolnix-gui`, `org.bunkus.mkvtoolnix-gui`
+- `mpd`: `cantana`
+- `mplayer`: `gnome-mplayer`, `smplayer`
+- `mpv`: `io.github.GnomeMpv`, `io.mpv.Mpv`, `mpv-icon-8bit-64x64`
+- `mscore`: `musescore`, `org.musescore.MuseScore`
+- `muon`: `io.github.subhra74.Muon`
+- `musique`
+- `net.blockbench.Blockbench`
+- `nuvolaplayer`
+- `obs-studio`: `com.obsproject.Studio`
+- `octopi`
+- `openshot`: `org.openshot.OpenShot`
+- `patchage`
+- `pencil`
+- `picard`: `org.musicbrainz.Picard`
+- `pithos`: `io.github.Pithos`, `natron`
+- `plex`: `chrome-fpniocchabmgenibceglhnfeimmdhdfm-Default`, `plexhometheater`, `plexmediamanager`
+- `popcorntime`
+- `pragha`: `io.github.pragha_music_player.pragha`
+- `v4l2ucp`
+- `prusaslicer`: `com.prusa3d.PrusaSlicer`, `prusa-slicer`
+- `prusaslicer-gcodeviewer`: `com.prusa3d.PrusaSlicer.GCodeViewer`
+- `puddletag`: `net.puddletag.puddletag`
+- `pycad`
+- `pyrenamer`
+- `qcad`
+- `qreator`: `qr-creator`, `qrqt`
+- `qsynth`: `org.rncbc.qsynth`
+- `quiterss`
+- `quodlibet`: `io.github.quodlibet.QuodLibet`
+- `radiotray`
+- `rapid-photo-downloader`
+- `rawtherapee`: `com.rawtherapee.RawTherapee`
+- `rstudio`
+- `samba`: `system-config-samba`
+- `sencha-animator`
+- `shutter`
+- `sketchup`: `devassistant`
+- `sound-juicer`
+- `subdownloader`
+- `superlight`
+- `tenacity`: `org.tenacityaudio.Tenacity`
+- `thingy`
+- `timidity`: `linthesia`
+- `tomahawk`
+- `ufraw`
+- `uget`: `com.ugetdm.uGet`, `uget-icon`
+- `umplayer`
+- `hwinfo`
+- `chrome-ocjnemjmlhjkeilmaidemofakmpclcbi-Default`
+- `varicad`: `varicad-viewer`
+- `variety`
+- `vbaexpress`
+- `venom`
+- `virtualbox`: `VBox`, `virtualbox-ose`
+- `vlc`: `org.videolan.VLC`
+- `vmplayer`: `vmware-player`
+- `vmware`: `vmware-workstation`
+- `warpinator`: `org.x.Warpinator`
+- `winff`
+- `wireframing-app`: `WireframeSketcherStudio`, `wireframing`
+- `xbmc`
