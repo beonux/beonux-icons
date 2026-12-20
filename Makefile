@@ -165,3 +165,11 @@ clean: ## Remove build output and review sheets (themes/ is committed)
 .PHONY: bench
 bench:
 	@bash scripts/bench.sh
+
+.PHONY: lean
+lean:
+	@PATH="$$HOME/.elan/bin:$$PATH" bash -c 'cd proofs && lake build'
+
+.PHONY: telemetry
+telemetry:
+	@python3 scripts/observability.py
