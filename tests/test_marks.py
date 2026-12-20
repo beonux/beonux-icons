@@ -7,7 +7,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from beonux_icons import brand, catalog, palette, web
+from beonux_icons import brand, catalog, geometry, palette, web
 from beonux_icons.marks import PREFIX, SSG
 from scripts.check_svgs import problems
 from tests.test_icons import CANONICAL, GRID_MAX, GRID_MIN, MAX_STROKES, _coords
@@ -147,16 +147,36 @@ class Web(unittest.TestCase):
         self.assertIn("prefers-color-scheme:dark", adaptive)
         self.assertEqual(set(HEX.findall(adaptive)), {light, dark})
 
-    def test_favicon_is_the_16_px_ceramic_tile(self):
-        files = web.files(SSG["security"])
-        self.assertIn('width="16" height="16"', files["security-favicon.svg"])
-        self.assertIn('width="128" height="128"', files["security-icon.svg"])
+    def test_no_tile_anywhere(self):
+        """The squircle means "this opens an app"; a website is not one."""
+        squircle = geometry.squircle()[:40]
+        for mark in SSG.values():
+            for name, svg in web.files(mark).items():
+                with self.subTest(file=name):
+                    self.assertNotIn(squircle, svg)
+                    self.assertNotIn("Gradient", svg)
 
-    def test_docs_list_every_mark_with_its_hue(self):
+    def test_favicon_and_icon_are_the_glyph_in_its_hue(self):
+        files = web.files(SSG["security"])
+        light, dark = web.hue_inks("green")
+        for name, px in (("security-favicon.svg", 16), ("security-icon.svg", 128)):
+            with self.subTest(file=name):
+                self.assertIn(f'width="{px}" height="{px}"', files[name])
+                self.assertIn("prefers-color-scheme:dark", files[name])
+                self.assertEqual(set(HEX.findall(files[name])), {light, dark})
+
+    def test_hue_inks_hold_4_5_to_1_on_both_cards(self):
+        for hue in {m.hue for m in SSG.values()}:
+            light, dark = web.hue_inks(hue)
+            with self.subTest(hue=hue):
+                self.assertGreaterEqual(palette.contrast(light, palette.THEMES["light"]["surface-card"]), 4.5)
+                self.assertGreaterEqual(palette.contrast(dark, palette.THEMES["dark"]["surface-card"]), 4.5)
+
+    def test_docs_list_every_mark_as_drawn(self):
         doc = (ROOT / "docs" / "THEME-MARKS.md").read_text(encoding="utf-8")
         for keyword, mark in SSG.items():
             with self.subTest(mark=keyword):
-                self.assertRegex(doc, rf"\| `{keyword}` \|[^\n]*\| {mark.hue} \|")
+                self.assertIn(f"| `{keyword}` | {mark.title} | {mark.meaning} | {mark.hue} |", doc)
 
 
 if __name__ == "__main__":

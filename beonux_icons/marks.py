@@ -33,7 +33,7 @@ class Mark:
 
     keyword   the theme's name and URL, one lower-case word.
     glyph     the drawing, on the 24-unit grid.
-    hue       a hue family (palette.HUE): the identity of the favicon tile.
+    hue       a hue family (palette.HUE): the colour of the favicon and icon.
     title     the accessible name.
     meaning   what the drawing shows, for the docs and the review sheet.
     reuses    the beonux icon whose glyph this is, or "" for a new drawing.
@@ -77,7 +77,7 @@ SSG: dict[str, Mark] = {
         _m("platform", N.PLATFORM, "neutral-mid", "three modules stacked on a base"),
         _m("api", S.PLUG, "teal", "a plug", "apps/extensions"),
         _m("ai", N.AI, "violet", "two sparkles"),
-        _m("docs", T.DEV_BOOK, "blue", "a book with code brackets", "apps/devhelp"),
+        _m("docs", N.DOCS, "blue", "a page with index tabs"),
         _m("specification", N.SPECIFICATION, "violet", "a sheet with a set-square"),
         _m("generator", N.GENERATOR, "amber", "a bolt"),
         _m("saas", N.SAAS, "teal", "a cloud"),
@@ -99,7 +99,7 @@ SSG: dict[str, Mark] = {
         _m("font", T.FONT, "magenta", "a type cursor", "apps/font-viewer"),
         _m("planner", T.CALENDAR, "amber", "a calendar", "apps/calendar"),
         _m("gym", N.GYM, "green", "a dumbbell"),
-        _m("cycling", N.CYCLING, "green", "a bicycle"),
+        _m("cycling", N.CYCLING, "teal", "a bicycle"),
         _m("product", S.PACKAGE, "coral", "a box", "apps/system-software-package-manager"),
         _m("ecommerce", T.STORE_BAG, "coral", "a shopping bag", "apps/system-software-install"),
     )

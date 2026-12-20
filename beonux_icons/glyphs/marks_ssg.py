@@ -22,6 +22,19 @@ LIBRARY = g(
     ),
     line=("M5.5 8H6.5", "M11 10.5H12"),
 )
+# Docs: a page of a guide, with index tabs down its edge.
+DOCS = g(
+    fill=rect(4.5, 3.5, 12, 17, 2),
+    line=(
+        "M16.5 6H18.5C19.1 6 19.5 6.4 19.5 7V9.5C19.5 10.1 19.1 10.5 18.5 10.5H16.5",
+        "M16.5 12.5H18.5C19.1 12.5 19.5 12.9 19.5 13.5V16C19.5 16.6 19.1 17 18.5 17H16.5",
+        "M7.5 8H13.5M7.5 11.5H13.5M7.5 15H11",
+    ),
+    small=g(
+        fill=rect(4, 3.5, 11.5, 17, 2),
+        line=("M15.5 5.5H18.5C19.1 5.5 19.5 5.9 19.5 6.5V10.5H15.5", "M15.5 13H19.5V17C19.5 17.6 19.1 18 18.5 18H15.5"),
+    ),
+)
 # Specification: a portrait sheet with a drafting set-square on it.
 SPECIFICATION = g(
     fill=rect(5, 3.5, 14, 17, 2.2),

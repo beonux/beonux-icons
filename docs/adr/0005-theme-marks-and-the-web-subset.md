@@ -22,9 +22,11 @@ AGENTS.md rule 6 sent only the README logo there.
 - Marks stay out of the freedesktop themes: a website is not an app on
   the computer, and the Design System keeps the tile for things you open.
 - `make web` renders the web subset into `build/web/ssg-themes/`: the
-  Symbol as the header logo and the Ceramic tile as the favicon and icon.
-  It is generated and not committed; the owner publishes it to
-  cloudcdn.pro. Rule 6 now names it.
+  Symbol in the text colour as the header logo, and the plain glyph in the
+  mark's hue as the favicon and icon. No web file carries the squircle
+  tile: it means "this opens an app", and a website is not one (owner's
+  decision, 2026-12-20). It is generated and not committed; the owner
+  publishes it to cloudcdn.pro. Rule 6 now names it.
 
 ## Consequences
 

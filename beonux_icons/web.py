@@ -9,14 +9,18 @@ Writes ``<out>/ssg-themes/`` (published to cloudcdn.pro, AGENTS.md rule 6):
   <keyword>-light.svg      the same, fixed for a light page
   <keyword>-dark.svg       the same, fixed for a dark page
   <keyword>-symbolic.svg   the same in currentColor, for inline SVG
-  <keyword>-favicon.svg    browser tab: the Ceramic tile at its 16 px tuning
-  <keyword>-icon.svg       touch and app icon: the Ceramic master (128)
-  index.json               every mark, its hue, meaning and files
+  <keyword>-favicon.svg    browser tab: the 16 px drawing in the mark's hue,
+                           deep on a light tab, light on a dark one
+  <keyword>-icon.svg       touch and large icon: the full drawing in its hue
+  index.json               every mark, its hue, inks, meaning and files
 
-A header logo sits beside the site's name, in text, so it is a Symbol; a
-favicon stands for the site the way an app icon does, so it is a Ceramic
-tile (Design Guidelines 0.0.4, Icons, "Do and don't", p. 38). Only SVG is
-written (AGENTS.md rule 4).
+Every file is the plain glyph, with no tile: the squircle means "this
+opens an app" (Design Guidelines 0.0.4, Icons, p. 33) and a website is not
+one. The header logo sits in text, so it takes the text colour; the
+favicon and icon carry the hue, the mark's identity (p. 34), walked to
+4.5:1 on each theme's card, the bar for a coloured glyph (Tokens, accent,
+p. 211), so they hold at least 3:1 on common light and dark tab bars.
+Only SVG is written (AGENTS.md rule 4).
 """
 
 from __future__ import annotations
@@ -30,8 +34,9 @@ from .marks import SSG, Mark
 
 FOLDER = "ssg-themes"
 LOGO_SIZE = 32  # header size: the full drawing (24 px and below use the small one), stroke 1.5 grid units
-FAVICON_SIZE = 16  # a tab: the hand-tuned 16 px tile
-ICON_SIZE = 128  # the Ceramic master
+FAVICON_SIZE = 16  # a tab: the hand-tuned 16 px drawing, stroke 1.25 px
+ICON_SIZE = 128  # the full drawing
+INK_CONTRAST = palette.ACCENT_MIN_CONTRAST  # a coloured glyph on its ground: 4.5:1
 SCHEME = "svg{{color:{light}}}@media (prefers-color-scheme:dark){{svg{{color:{dark}}}}}"
 
 
@@ -49,12 +54,29 @@ def fixed(mark: Mark, theme: str) -> str:
     return symbolic(mark).replace("currentColor", _ink(theme))
 
 
+def _scheme(svg: str, light: str, dark: str) -> str:
+    """`svg` (in currentColor) inked `light` or `dark` by the reader's colour scheme."""
+    head, rest = svg.split("<title>", 1)
+    return f"{head}<style>{SCHEME.format(light=light, dark=dark)}</style><title>{rest}"
+
+
 def adaptive(mark: Mark) -> str:
     """The Symbol that follows the reader's colour scheme, like the brand's favicon."""
-    style = SCHEME.format(light=_ink("light"), dark=_ink("dark"))
-    svg = symbolic(mark)
-    head, rest = svg.split("<title>", 1)
-    return f"{head}<style>{style}</style><title>{rest}"
+    return _scheme(symbolic(mark), _ink("light"), _ink("dark"))
+
+
+def hue_inks(hue: str) -> tuple[str, str]:
+    """(light, dark): the hue's deep stop darkened, and its top stop lightened,
+    to 4.5:1 on the Porcelain and Dusk cards."""
+    top, bottom, _ = palette.ceramic(hue)
+    light = palette.ink_on(bottom, palette.THEMES["light"]["surface-card"], INK_CONTRAST)
+    dark = palette.ink_off(top, palette.THEMES["dark"]["surface-card"], INK_CONTRAST)
+    return light, dark
+
+
+def coloured(mark: Mark, size: int) -> str:
+    """The plain glyph in its hue, for a favicon (16) or an icon (128)."""
+    return _scheme(render.symbolic(mark.glyph, size, mark.title), *hue_inks(mark.hue))
 
 
 def files(mark: Mark) -> dict[str, str]:
@@ -65,8 +87,8 @@ def files(mark: Mark) -> dict[str, str]:
         f"{k}-light.svg": fixed(mark, "light"),
         f"{k}-dark.svg": fixed(mark, "dark"),
         f"{k}-symbolic.svg": symbolic(mark),
-        f"{k}-favicon.svg": render.ceramic(mark.glyph, mark.hue, mark.title, FAVICON_SIZE),
-        f"{k}-icon.svg": render.ceramic(mark.glyph, mark.hue, mark.title, ICON_SIZE),
+        f"{k}-favicon.svg": coloured(mark, FAVICON_SIZE),
+        f"{k}-icon.svg": coloured(mark, ICON_SIZE),
     }
 
 
@@ -76,6 +98,7 @@ def _entry(mark: Mark, names: list[str]) -> dict[str, object]:
         "name": mark.name,
         "title": mark.title,
         "hue": mark.hue,
+        "inks": dict(zip(("light", "dark"), hue_inks(mark.hue), strict=True)),
         "meaning": mark.meaning,
         "files": sorted(names),
     }

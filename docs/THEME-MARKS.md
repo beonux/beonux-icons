@@ -36,14 +36,19 @@ The marks follow the beonux Design Guidelines 0.0.4, Icons section, and
   hue map"). Hues follow GLYPH-BRIEF.md's table. Money and sport have no
   row there: banking takes green (trust and keys), fintech teal (transfer),
   payments, investment amber, accounting lime (maths, as the Calculator),
-  gym and cycling green (health). No mark uses neutral-light, the one hue
-  with a Dusk value, so one favicon serves both colour schemes.
-- **A Symbol in text, a tile for the site** (p. 38, "Do and don't": no app
-  icon inside text, no Symbol where an app icon belongs): the header logo
-  sits beside the site's name, so it is the Symbol in the text colour
-  (`text-primary`, p. 33, "What changes between them"); the favicon stands for the site
-  as an installed web app does (tier D, p. 37), so it is the Ceramic tile
-  (p. 34).
+  gym green (health) and cycling teal (movement, the family of transfer).
+  Marks that belong together never share a hue: gym and cycling are
+  apart, as are ide and docs, which no longer share brackets either.
+- **No tile on the web** (p. 33: the squircle means "this opens an
+  app", and only things you launch sit on one): a website is not an app,
+  so every file is the plain glyph. The header logo sits in text, so it
+  takes the text colour (`text-primary`, p. 33, "What changes between
+  them", and p. 38, "Do and don't"). The favicon and icon carry the hue
+  (p. 34), as a single colour: the hue's deep stop darkened, or its top
+  stop lightened, until it reaches 4.5:1 on the Porcelain or Dusk card,
+  the bar for a coloured glyph (Tokens, `accent`, p. 211). That keeps at
+  least 3:1 on the usual light and dark browser tab bars. A test holds
+  every hue to it and checks no web file carries the tile.
 - **SVG only** (AGENTS.md rule 4). PNG renders are for private review.
 
 ## The marks
@@ -65,7 +70,7 @@ names; a test checks there is no collision.
 | `platform` | Platform | three modules stacked on a base | neutral-mid | new |
 | `api` | API | a plug | teal | `apps/extensions` |
 | `ai` | AI | two sparkles | violet | new |
-| `docs` | Docs | a book with code brackets | blue | `apps/devhelp` |
+| `docs` | Docs | a page with index tabs | blue | new |
 | `specification` | Specification | a sheet with a set-square | violet | new |
 | `generator` | Generator | a bolt | amber | new |
 | `saas` | SaaS | a cloud | teal | new |
@@ -87,7 +92,7 @@ names; a test checks there is no collision.
 | `font` | Font | a type cursor | magenta | `apps/font-viewer` |
 | `planner` | Planner | a calendar | amber | `apps/calendar` |
 | `gym` | Gym | a dumbbell | green | new |
-| `cycling` | Cycling | a bicycle | green | new |
+| `cycling` | Cycling | a bicycle | teal | new |
 | `product` | Product | a box | coral | `apps/system-software-package-manager` |
 | `ecommerce` | Ecommerce | a shopping bag | coral | `apps/system-software-install` |
 
@@ -101,10 +106,11 @@ names; a test checks there is no collision.
 | `<keyword>-light.svg` | The header logo fixed for a light page |
 | `<keyword>-dark.svg` | The header logo fixed for a dark page |
 | `<keyword>-symbolic.svg` | The Symbol in `currentColor`, for inline SVG that follows the page's own theme switch |
-| `<keyword>-favicon.svg` | Browser tab: the Ceramic tile at its hand-tuned 16 px layout |
-| `<keyword>-icon.svg` | Touch and web-app icon: the Ceramic master |
+| `<keyword>-favicon.svg` | Browser tab: the hand-tuned 16 px drawing in the mark's hue, deep on a light tab and light on a dark one (`prefers-color-scheme`) |
+| `<keyword>-icon.svg` | Touch and large icon: the full drawing in its hue, switching the same way |
 
-`index.json` lists every mark with its title, hue, meaning and files.
+`index.json` lists every mark with its title, hue, the two hue inks,
+meaning and files.
 `make web-check` exports the subset and scans it with the inert-SVG check;
 `make check` runs it. The subset is published to cloudcdn.pro by the
 owner (AGENTS.md rule 6); nothing here uploads it.
@@ -115,6 +121,7 @@ owner (AGENTS.md rule 6); nothing here uploads it.
    `glyphs/marks_ssg.py` only when it does not.
 2. Add the keyword to `SSG` in `marks.py`, to `THEMES` in
    `tests/test_marks.py` and to the table above.
-3. Look at it: `make web`, then `python3 -m tools.sheet marks <out.png>`
-   for the 96, 32 and 16 px tiles and the Symbols on both grounds.
+3. Look at it: `make web` and open the files on light and dark grounds;
+   `python3 -m tools.sheet marks <out.png>` also shows the glyph at 96, 32
+   and 16 px and the Symbols on both grounds.
 4. `make check`.
