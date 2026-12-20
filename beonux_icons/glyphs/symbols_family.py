@@ -159,3 +159,118 @@ BANK = g(
 )
 # Shield: the core shield on its own (protection, before any verdict).
 SHIELD = g(fill="M12 3.5L18.5 6.2V11.6C18.5 15.7 15.7 19 12 20.5C8.3 19 5.5 15.7 5.5 11.6V6.2Z")
+
+# --- batch 3: the meanings the site redesigns asked for ----------------------------------
+# Bolt: a lightning bolt, struck from the top right (instant, power).
+BOLT = g(fill=poly(14, 3.5, 6, 13, 11.5, 13, 10, 20.5, 18, 11, 12.5, 11, closed=True))
+# Bicycle: two wheels and a diamond frame, saddle and bars (cycling).
+BICYCLE = g(
+    line=(
+        circ(6.5, 16, 3.5),
+        circ(17.5, 16, 3.5),
+        poly(6.5, 16, 9.5, 9.5, 11.5, 16, 6.5, 16),
+        poly(9.5, 9.5, 15, 9.5, 11.5, 16),
+        "M15 9.5L17.5 16",
+        "M9.5 9.5V7.5M8 7.5H11",
+        "M15 9.5L14.5 7H17",
+    ),
+    small=g(line=(circ(6.5, 16, 3.5), circ(17.5, 16, 3.5), poly(6.5, 16, 9.5, 9.5, 11.5, 16, 15, 9.5, 17.5, 16))),
+)
+# Currency exchange: two coins changing places, each carried by its own arrow.
+CURRENCY_EXCHANGE = g(
+    fill=(circ(8, 8, 3.5), circ(16, 16, 3.5)),
+    line=(
+        "M13.5 4.5H15.5A4 4 0 0 1 19.5 8.5V10.5",
+        head(19.5, 10.5, 90, 2.5),
+        "M10.5 19.5H8.5A4 4 0 0 1 4.5 15.5V13.5",
+        head(4.5, 13.5, 270, 2.5),
+    ),
+)
+# Webhook: a hook hung from its source node, its tip an arrow coming back (a callback).
+WEBHOOK = g(
+    fill=circ(15, 5.75, 2.25),
+    line=("M15 8V14.5A5 5 0 0 1 5 14.5V12", head(5, 12, 270, 2.5)),
+)
+# Briefcase: a case with its handle, the seam and the clasp (work, business).
+BRIEFCASE = g(
+    fill=(rect(3.5, 7.5, 17, 12, 2.5), rect(10.5, 11.5, 3, 2.5, 0.75)),
+    line=(
+        "M9 7.5V6A1.5 1.5 0 0 1 10.5 4.5H13.5A1.5 1.5 0 0 1 15 6V7.5",
+        "M3.5 12.75H10.5",
+        "M13.5 12.75H20.5",
+    ),
+)
+# Medical cross: the healthcare plus, arms of equal length on the square keyline.
+MEDICAL_CROSS = g(
+    fill="M10 3.5H14A1 1 0 0 1 15 4.5V9H19.5A1 1 0 0 1 20.5 10V14A1 1 0 0 1 19.5 15H15V19.5A1 1 0 0 1 14 20.5"
+    "H10A1 1 0 0 1 9 19.5V15H4.5A1 1 0 0 1 3.5 14V10A1 1 0 0 1 4.5 9H9V4.5A1 1 0 0 1 10 3.5Z",
+)
+# Factory: a sawtooth roof of workshops beside a tall chimney, two windows lit.
+FACTORY = g(
+    fill="M3.5 20.5V12L8 9V12L12.5 9V12H15.5V4.5A1 1 0 0 1 16.5 3.5H19.5A1 1 0 0 1 20.5 4.5V20.5Z",
+    dot=(rect(6.5, 15, 2, 2, 0.4), rect(10.5, 15, 2, 2, 0.4), rect(15, 15, 2, 2, 0.4)),
+)
+# Handshake: two cuffs and the clasp of two hands, fingers interlaced (agreement).
+HANDSHAKE = g(
+    fill="M3.5 10L7.5 8.2L12.5 10.5L16.4 14.3A1.3 1.3 0 0 1 14.6 16.1L13.6 15.2A1.3 1.3 0 0 1 11.8 17L10.8 16.1"
+    "A1.3 1.3 0 0 1 9 17.7L3.5 14.5Z",
+    line="M20.5 14.5L18 15.5L16.4 14.3M20.5 9.5L16.5 8.2L13.5 8.6L10.2 11.4A1.4 1.4 0 0 0 12.1 13.4L14.2 11.8",
+)
+# Pie chart: a pie with one slice drawn out (a share of the whole).
+CHART_PIE = g(
+    fill=("M11 5.5A7.5 7.5 0 1 0 18.5 13H11Z", "M13 3.5V11H20.5A7.5 7.5 0 0 0 13 3.5Z"),
+)
+# Leaf: an upright leaf on its stem, the midrib and two veins (nature, sustainability).
+LEAF = g(
+    fill="M12 3.5C16.5 6.5 18.5 9.5 18.5 12.5A6.5 6.5 0 0 1 5.5 12.5C5.5 9.5 7.5 6.5 12 3.5Z",
+    line=("M12 8.5V20.5", "M12 12.5L14.8 10", "M12 15.5L9.2 13"),
+)
+# Whistle: the referee's whistle: round chamber, mouthpiece and the pea inside.
+WHISTLE = g(
+    fill="M9.5 8.5H19.5A1 1 0 0 1 20.5 9.5V11.5A1 1 0 0 1 19.5 12.5H14.7A5.5 5.5 0 1 1 9.5 8.5Z",
+    line="M13 8.5V10.5",
+    dot=circ(9.5, 14, 1.2),
+)
+# Runner: a figure in full stride, leaning into the run (running, athletics).
+RUNNER = g(
+    fill=circ(14.75, 5, 1.75),
+    line=(
+        poly(8, 10.5, 10.5, 8.5, 14, 8.5, 16.5, 11.5),
+        "M14 8.5L11.5 14",
+        poly(11.5, 14, 14.5, 16.5, 13.5, 20.5),
+        poly(11.5, 14, 9.5, 17.5, 5.5, 17.5),
+    ),
+)
+# Boxing glove: the padded fist, its thumb, and the laced cuff.
+BOXING_GLOVE = g(
+    fill=(
+        "M8.5 15V8.5A5 5 0 0 1 13.5 3.5H15A4.5 4.5 0 0 1 19.5 8V12A3 3 0 0 1 16.5 15Z",
+        rect(8.5, 16.5, 10, 4, 1.2),
+    ),
+    line="M8.5 9.5H7.5A3 3 0 0 0 7.5 15.5H8.5",
+)
+# Dice: one die showing five (chance, games).
+DICE = g(
+    fill=rect(4, 4, 16, 16, 3),
+    dot=tuple(circ(x, y, 1.25) for x, y in ((8.5, 8.5), (15.5, 8.5), (12, 12), (8.5, 15.5), (15.5, 15.5))),
+)
+
+
+def _folder(x: float, y: float, w: float, h: float) -> str:
+    """A small folder: a tab at the left of its top edge, round corners."""
+    return (
+        f"M{_n(x)} {_n(y + h - 1)}V{_n(y + 1)}A1 1 0 0 1 {_n(x + 1)} {_n(y)}H{_n(x + 2.6)}L{_n(x + 3.6)} {_n(y + 1)}"
+        f"H{_n(x + w - 1)}A1 1 0 0 1 {_n(x + w)} {_n(y + 2)}V{_n(y + h - 1)}A1 1 0 0 1 {_n(x + w - 1)} {_n(y + h)}"
+        f"H{_n(x + 1)}A1 1 0 0 1 {_n(x)} {_n(y + h - 1)}Z"
+    )
+
+
+# Folder tree: a root folder and its branch to two folders below (a hierarchy).
+FOLDER_TREE = g(
+    fill=(_folder(3.5, 3.5, 7.5, 5.5), _folder(12.5, 9, 8, 4.5), _folder(12.5, 16, 8, 4.5)),
+    line=("M6.5 9V18.25H12.5", "M6.5 11.25H12.5"),
+    small=g(
+        fill=(rect(3.5, 3.5, 7.5, 5, 1.2), rect(13, 9.5, 7.5, 4, 1.2), rect(13, 16.5, 7.5, 4, 1.2)),
+        line=("M6.5 8.5V18.5H13", "M6.5 11.5H13"),
+    ),
+)

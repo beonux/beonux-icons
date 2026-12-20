@@ -29,6 +29,12 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   their drawings, and `glyphs/index.json` names each one's family
   meaning (`family`). Bank, text file and shield are new Symbols, also
   in the icon themes.
+- Web family batch 3, the meanings the site redesigns asked for: bolt,
+  currency exchange, webhook, flask, briefcase, medical cross, factory,
+  shopping bag, handshake, pie chart, leaf, trophy, team, whistle, first
+  aid, stopwatch, bicycle, runner, boxing glove, dice, Wi-Fi, server,
+  folder tree and book. Fifteen are new Symbols, also in the icon
+  themes.
 - `python3 -m tools.family_sheet` writes a live-SVG review page of one
   or more batches on Porcelain and Dusk.
 
@@ -71,6 +77,9 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 - `scripts/check_svgs.py --web` (`make web-check`) allows the web
   subset's one style sheet, the exact `prefers-color-scheme` colour rule,
   and nothing else; the icon themes still allow none.
+- Users (`system-users`) keeps both people in its 16 and 24 px drawing,
+  the app tile's and the Symbol's (it showed one), so the web family's
+  `users` reads as a team at every size.
 
 ## [0.0.2] - 2026-12-19
 

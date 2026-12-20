@@ -220,7 +220,14 @@ PACKAGE = replace(PACKAGE, small=g(fill=PACKAGE.fill, line=(poly(4.5, 7.5, 12, 1
 BUG = replace(BUG, small=g(fill=BUG.fill, line=("M12 12V20", "M7.5 13.5H4.5M16.5 13.5H19.5")))
 THERMOMETER = replace(THERMOMETER, small=g(fill=THERMOMETER.fill, dot=circ(12, 16.6, 1.4)))
 SCREEN_KEYBOARD = replace(SCREEN_KEYBOARD, small=g(fill=SCREEN_KEYBOARD.fill, line=("M3.5 11H20.5", "M8.5 15.5H15.5")))
-USERS = replace(USERS, small=g(fill=USERS.fill))
+# Users at 16 px keeps both people (the web family's `users`), the one behind drawn shorter.
+USERS = replace(
+    USERS,
+    small=g(
+        fill=(circ(9, 8.5, 3), "M3.5 19.5C3.5 15.8 6 13.5 9 13.5C12 13.5 14.5 15.8 14.5 19.5Z"),
+        line=("M15 5.8A3 3 0 0 1 15 11.2", "M17.5 14C19.4 14.9 20.5 16.8 20.5 19.5"),
+    ),
+)
 COOKIE = replace(COOKIE, small=g(fill=COOKIE.fill, dot=(circ(9, 10, 1.4), circ(13, 14.5, 1.4))))
 SLIDERS = replace(
     SLIDERS,

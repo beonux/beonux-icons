@@ -62,10 +62,25 @@ _ACTIONS: dict[str, tuple] = {
     "thumbs-down": (F.THUMBS_DOWN, "Not helpful", False),
     "wrench": (F.WRENCH, "Configure", False),
     "helmet": (F.HELMET, "Helmet", False),
-    # batch 2 (family.batch02): its new drawings
+    # batches 2 and 3 (family.batch02, family.batch03): their new drawings
     "file-text": (F.FILE_TEXT, "Text file", False),
     "shield": (F.SHIELD, "Shield", False),
     "bank": (F.BANK, "Bank", False),
+    "zap": (F.BOLT, "Instant", False),
+    "bicycle": (F.BICYCLE, "Bicycle", False),
+    "currency-exchange": (F.CURRENCY_EXCHANGE, "Currency exchange", False),
+    "webhook": (F.WEBHOOK, "Webhook", False),
+    "briefcase": (F.BRIEFCASE, "Briefcase", False),
+    "medical-cross": (F.MEDICAL_CROSS, "Medical", False),
+    "factory": (F.FACTORY, "Factory", False),
+    "handshake": (F.HANDSHAKE, "Partnership", False),
+    "chart-pie": (F.CHART_PIE, "Pie chart", False),
+    "leaf": (F.LEAF, "Leaf", False),
+    "whistle": (F.WHISTLE, "Whistle", False),
+    "runner": (F.RUNNER, "Running", False),
+    "boxing-glove": (F.BOXING_GLOVE, "Boxing", False),
+    "dice": (F.DICE, "Dice", False),
+    "folder-tree": (F.FOLDER_TREE, "Folder tree", False),
 }
 
 ENTRIES: dict[str, dict[str, Icon]] = {

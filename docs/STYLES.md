@@ -229,6 +229,36 @@ and `shield`), and 4 the catalogue already drew.
 | `info` | Information | `status/dialog-information` | blue |
 | `download` | Download | `actions/document-save` | teal |
 
+Batch 3, the meanings the site redesigns reported missing, in their
+priority order: 15 new drawings and 9 the catalogue already drew.
+
+| Name | Title | Line drawing | Hue |
+| :--- | :--- | :--- | :--- |
+| `zap` | Instant | `actions/zap` | amber |
+| `currency-exchange` | Currency exchange | `actions/currency-exchange` | green |
+| `webhook` | Webhook | `actions/webhook` | violet |
+| `flask` | Lab | `categories/applications-science` | lime |
+| `briefcase` | Work | `actions/briefcase` | coral |
+| `medical-cross` | Medical | `actions/medical-cross` | green |
+| `factory` | Factory | `actions/factory` | neutral-mid |
+| `shopping-bag` | Shopping bag | `apps/system-software-install` | coral |
+| `handshake` | Partnership | `actions/handshake` | teal |
+| `chart-pie` | Pie chart | `actions/chart-pie` | lime |
+| `leaf` | Leaf | `actions/leaf` | lime |
+| `trophy` | Trophy | `status/trophy-gold` | amber |
+| `users` | Team | `apps/system-users` | coral |
+| `whistle` | Whistle | `actions/whistle` | teal |
+| `first-aid` | First aid | `apps/beonux-recovery` | green |
+| `stopwatch` | Stopwatch | `apps/hamster` | amber |
+| `bicycle` | Bicycle | `actions/bicycle` | teal |
+| `runner` | Running | `actions/runner` | teal |
+| `boxing-glove` | Boxing | `actions/boxing-glove` | coral |
+| `dice` | Dice | `actions/dice` | coral |
+| `wifi` | Wi-Fi | `status/network-wireless` | teal |
+| `server` | Server | `places/network-server` | neutral-mid |
+| `folder-tree` | Folder tree | `actions/folder-tree` | blue |
+| `book` | Book | `apps/gnome-books` | lime |
+
 ## Adding a batch
 
 1. Draw each new line meaning in `glyphs/symbols_family.py` and register
