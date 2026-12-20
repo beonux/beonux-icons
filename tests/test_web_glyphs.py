@@ -7,6 +7,7 @@ import re
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from dataclasses import replace
 from pathlib import Path
 
 from beonux_icons import catalog, render, web_glyphs
@@ -28,9 +29,11 @@ class WebGlyphs(unittest.TestCase):
         for name, ref in web_glyphs.GLYPHS.items():
             with self.subTest(glyph=name):
                 self.assertRegex(name, r"^[a-z]+(-[a-z]+)*$")
-                icon = web_glyphs.source(ref, reg)
-                want = render.symbolic(icon.symbolic_glyph, web_glyphs.SIZE, web_glyphs.title(name))
-                self.assertEqual(web_glyphs.svg(name, reg), want)
+                glyph = web_glyphs.source(ref, reg).symbolic_glyph
+                full = render.symbolic(replace(glyph, small=None), web_glyphs.SIZE, web_glyphs.title(name))
+                self.assertEqual(web_glyphs.svg(name, reg), full)  # the full drawing at 24 px and above
+                small = render.symbolic(glyph, web_glyphs.SMALL, web_glyphs.title(name))
+                self.assertEqual(web_glyphs.svg(name, reg, web_glyphs.SMALL), small)
 
     def test_every_file_is_valid_inert_and_current_colour(self):
         reg = catalog.load()
@@ -47,9 +50,21 @@ class WebGlyphs(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             count = web_glyphs.export(Path(tmp))
             index = json.loads((Path(tmp) / "index.json").read_text(encoding="utf-8"))
-            self.assertEqual(count, len(web_glyphs.GLYPHS))
+            self.assertEqual(count, 2 * len(web_glyphs.GLYPHS))
             self.assertEqual([e["name"] for e in index], list(web_glyphs.GLYPHS))
             self.assertEqual(sorted(p.stem for p in Path(tmp).glob("*.svg")), sorted(web_glyphs.GLYPHS))
+            small = Path(tmp) / str(web_glyphs.SMALL)
+            self.assertEqual(sorted(p.stem for p in small.glob("*.svg")), sorted(web_glyphs.GLYPHS))
+
+    def test_a_glyph_with_a_small_drawing_keeps_its_detail_at_24(self):
+        reg = catalog.load()
+        tuned = [n for n, ref in web_glyphs.GLYPHS.items() if web_glyphs.source(ref, reg).symbolic_glyph.small]
+        self.assertTrue(tuned)
+        for name in tuned:
+            with self.subTest(glyph=name):
+                self.assertNotEqual(
+                    web_glyphs.svg(name, reg), web_glyphs.svg(name, reg, web_glyphs.SMALL).replace('"16"', '"24"')
+                )
 
     def test_docs_list_every_glyph(self):
         doc = (ROOT / "docs" / "WEB-GLYPHS.md").read_text(encoding="utf-8")

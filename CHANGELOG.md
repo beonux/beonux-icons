@@ -11,6 +11,19 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Added
 
+- The web icon family ([docs/STYLES.md](docs/STYLES.md),
+  [ADR 0007](docs/adr/0007-web-family-styles.md)): each meaning in line,
+  solid, duotone and flat, the last three hand-drawn siblings of the line
+  drawing. `make web` exports `build/web/icons/<style>/` (24 px) and
+  `<style>/16/` (16 px), a sprite per style and `index.json`. Batch 1 is
+  the audit's 24 P0 meanings: activity, transfer, audio lines, banknote,
+  feather, files, lightbulb, checklist, monitor and phone, verified
+  search, store, building, thumbs up and down, wrench and helmet (new
+  Symbols, also in the icon themes), and monitor, send, refresh, shield
+  check, warning, home, eye and eye off.
+- `python3 -m tools.family_sheet` writes a live-SVG review page of a
+  batch on Porcelain and Dusk.
+
 - Theme marks: a logo for each of the 37 static-site themes, one beonux
   glyph each, 23 of them reused from the catalogue and 14 newly drawn
   (`beonux_icons/marks.py`, [docs/THEME-MARKS.md](docs/THEME-MARKS.md)).
@@ -31,7 +44,8 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   payments and consulting marks' drawings too.
 - The Design System's `agent` now resolves, as do `close`, `rss`,
   `map-marker`, `dark-mode`, `light-mode` and `chevron-*`.
-- `make web` also exports 55 web glyphs to `build/web/glyphs/`:
+- `make web` also exports 55 web glyphs to `build/web/glyphs/` (the full
+  drawing; the hand-tuned 16 px drawing in `glyphs/16/`):
   catalogue Symbols in `currentColor`, no tile, with `index.json`
   ([docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md)).
 - The world flags: every ISO 3166-1 country and territory (249 codes,

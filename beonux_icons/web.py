@@ -2,8 +2,9 @@
 
 Usage: python3 -m beonux_icons.web [--out build/web]
 
-Writes ``<out>/ssg-themes/``, ``<out>/glyphs/`` and ``<out>/flags/`` (the
-world flags, docs/FLAGS.md), published to
+Writes ``<out>/ssg-themes/``, ``<out>/glyphs/``, ``<out>/icons/`` (the
+web icon family in line, solid, duotone and flat, docs/STYLES.md) and
+``<out>/flags/`` (the world flags, docs/FLAGS.md), published to
 cloudcdn.pro (AGENTS.md rule 6). The marks, per keyword:
 
   <keyword>.svg            header logo: the Symbol in text-primary, Porcelain
@@ -26,7 +27,8 @@ p. 211), so they hold at least 3:1 on common light and dark tab bars.
 The web glyphs (``glyphs/<name>.svg`` and ``glyphs/index.json``) are the
 Symbols a website uses in its text and controls, each the ``-symbolic``
 drawing of a catalogue icon (``web_glyphs.GLYPHS``) in currentColor, with
-no tile either. Only SVG is written (AGENTS.md rule 4).
+no tile either: the full drawing at 24 px, and the hand-tuned small one in
+``glyphs/16/`` for 20 px and below. Only SVG is written (AGENTS.md rule 4).
 """
 
 from __future__ import annotations
@@ -36,6 +38,8 @@ import json
 from pathlib import Path
 
 from . import palette, render, web_glyphs
+from .family import FAMILY
+from .family import web as family_web
 from .flags import web as flags_web
 from .flags.names import NAMES
 from .marks import SSG, Mark
@@ -131,7 +135,8 @@ def _export_marks(out: Path) -> int:
 def export(out: Path) -> int:
     """Write the web subset under ``out``; return the number of SVG files."""
     marks = _export_marks(out)
-    return marks + web_glyphs.export(out / web_glyphs.FOLDER) + flags_web.export(out / FLAGS_FOLDER)
+    glyphs = web_glyphs.export(out / web_glyphs.FOLDER)
+    return marks + glyphs + family_web.export(out / family_web.FOLDER) + flags_web.export(out / FLAGS_FOLDER)
 
 
 def main() -> None:
@@ -142,6 +147,7 @@ def main() -> None:
     count = export(Path(args.out))
     print(
         f"{FOLDER}: {len(SSG)} marks; {web_glyphs.FOLDER}: {len(web_glyphs.GLYPHS)} glyphs; "
+        f"{family_web.FOLDER}: {len(FAMILY)} meanings in 4 styles; "
         f"{FLAGS_FOLDER}: {len(NAMES)} flags; {count} SVG files"
     )
 
