@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structured JSON observability & security posture probe for `beonux/beonux-icons`."""
+"""Structured JSON observability and security posture probe for `beonux/beonux-icons`."""
 
 from __future__ import annotations
 
@@ -50,6 +50,11 @@ def check_workflows_pinned(root: Path) -> tuple[int, bool]:
     return len(wfs), True
 
 
+def has_security_proofs(root: Path) -> bool:
+    """Return True if a Lean 4 `Security.lean` module exists under `proofs/`."""
+    return bool(glob.glob(str(root / "proofs/**/Security.lean"), recursive=True))
+
+
 def collect_telemetry(root: Path) -> dict[str, object]:
     """Collect a deterministic, machine-readable telemetry snapshot for `root`."""
     theorems, lean_clean = count_lean_theorems(root)
@@ -61,10 +66,16 @@ def collect_telemetry(root: Path) -> dict[str, object]:
         "repository": REPO_NAME,
         "lean_theorems": theorems,
         "lean_sorry_free": lean_clean,
+        "security_proofs": has_security_proofs(root),
         "fuzz_targets": fuzzers,
         "workflows": wf_count,
         "workflows_sha_pinned": wf_pinned,
         "reuse_present": (root / "REUSE.toml").is_file(),
+        "licenses_dir": (root / "LICENSES").is_dir(),
+        "sbom_generator": (root / "scripts/sbom.py").is_file(),
+        "architecture_doc": (root / "docs/ARCHITECTURE.md").is_file(),
+        "threat_model_doc": (root / "docs/THREAT_MODEL.md").is_file(),
+        "runbook_doc": (root / "docs/RUNBOOK.md").is_file(),
         "scorecard_workflow": (root / ".github/workflows/scorecard.yml").is_file(),
         "codeql_workflow": (root / ".github/workflows/codeql.yml").is_file(),
         "lean_workflow": (root / ".github/workflows/lean.yml").is_file(),
