@@ -29,7 +29,7 @@ artwork, and AGENTS.md rule 1 forbids copying it in.
 - Emblems are reduced to silhouettes that read at 16 px; text is never
   drawn (docs/FLAGS.md lists each simplified flag).
 - The flags ship in the `beonux` theme as `scalable/intl/flag-<code>.svg`
-  (Context International), and `make flags` exports them for the web to
+  (Context International), and `make web` exports them for the web to
   `build/web/flags/` with an `index.json`, for the owner to publish to
   cloudcdn.pro.
 - docs/FLAGS.md tells a language selector to label each choice with the

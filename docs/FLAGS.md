@@ -25,7 +25,8 @@ The decision is [ADR 0006](adr/0006-world-flags.md).
   `-symbolic` twin (a flag's colours are its meaning) and no hand-tuned
   pixel sizes, so the scalable drawing serves 16 px and up
   (`MinSize=8`).
-- **For the web**: `make flags` writes `build/web/flags/<code>.svg`, one
+- **For the web**: `make web` (with the rest of the web subset; `make
+  flags` alone) writes `build/web/flags/<code>.svg`, one
   file for each of the 257 codes, and `build/web/flags/index.json`
   (`code`, English `name`, `file`, `kind` of `country` or `other`, and
   `same_as` for an alias). The owner publishes it to cloudcdn.pro with

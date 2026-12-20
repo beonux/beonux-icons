@@ -10,7 +10,7 @@ from .spec import CONTEXTS, KINDS, Icon
 # Areas load first; the Design System's own names (core) fill in whatever no
 # area claimed, so a freedesktop context owner (e.g. actions/window-close)
 # keeps the name while core's identical glyph is not registered twice.
-AREAS = ("actions", "status", "apps", "files", "core")
+AREAS = ("actions", "status", "apps", "files", "symbols", "core")
 
 
 @dataclass

@@ -315,6 +315,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [docs/adr/](docs/adr/index.md): decisions
 - [docs/guidelines/](docs/guidelines/README.md): the icon guidelines, with figures
 - [docs/GLYPH-BRIEF.md](docs/GLYPH-BRIEF.md): the drawing rules
+- [docs/THEME-MARKS.md](docs/THEME-MARKS.md): the static-site theme marks and their web subset
+- [docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md): the web glyphs, catalogue Symbols for websites
 - [docs/COVERAGE.md](docs/COVERAGE.md) and [docs/COMPARISON.md](docs/COMPARISON.md): which names are answered
 - [docs/THIRD-PARTY-ICONS.md](docs/THIRD-PARTY-ICONS.md), [docs/PLATED-APPS.md](docs/PLATED-APPS.md) and [BRANDS.md](BRANDS.md): brands
 - [docs/DESIGN-DELTA.md](docs/DESIGN-DELTA.md): what is only here so far, and open decisions

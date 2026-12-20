@@ -99,6 +99,12 @@ status token, plus `-symbolic`). Pass `rtl=True` to also emit a mirrored
 `<name>-rtl`. Entry names never end in `-symbolic` or `-rtl`: the build
 adds those suffixes. `symbolic=False` turns the `-symbolic` twin off.
 
+## Theme marks
+
+The static-site themes' logos are glyphs too, held to every rule above.
+They are listed, with their hues and the web files made from them, in
+[THEME-MARKS.md](THEME-MARKS.md).
+
 ## Review
 
 Render and look, at full size AND at 16 px, before calling a glyph done:

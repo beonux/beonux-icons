@@ -43,7 +43,9 @@ beonux-icons writes SVG files and an `index.theme` per theme. In scope:
 - Every built SVG is parsed by `scripts/check_svgs.py`, which rejects
   script, event handlers, embedded documents, bitmaps, style sheets,
   animations, processing instructions, document type declarations,
-  foreign elements and external references. Its fuzz target
+  foreign elements and external references. The theme marks' web subset
+  (`--web`) may carry one style sheet, and only the exact
+  `prefers-color-scheme` colour rule the build writes. Its fuzz target
   (`fuzz/fuzz_check_svgs.py`) runs under ClusterFuzzLite and Atheris on
   pull requests that touch it, and `make check` replays its corpus.
 

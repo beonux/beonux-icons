@@ -196,6 +196,11 @@ def badge_out() -> tuple[str, ...]:
     return arrow(BX - 3, BY + 3, BX + 3, BY - 3, SB)
 
 
+def badge_in() -> tuple[str, ...]:
+    """An arrow entering the corner: import (badge_out reversed)."""
+    return arrow(BX + 3, BY - 3, BX - 3, BY + 3, SB)
+
+
 def badge_sync() -> tuple[str, ...]:
     return (*arrow(BX - 2, BY + 3.5, BX - 2, BY - 3.5, 2), *arrow(BX + 2, BY - 3.5, BX + 2, BY + 3.5, 2))
 

@@ -27,13 +27,18 @@ these are the repository's own, and win where they are stricter.
    `make build` and commit it with the generator change (`make
    themes-check` fails otherwise). `docs/COVERAGE.md` is generated and
    checked; `docs/sheets/` is generated and not committed.
-6. **Only the logo, the guideline figures and the web flags go to
-   cloudcdn.pro.** The README logo and the figures in `docs/guidelines/`
-   (`make guide-images`, named `guide-<topic>-<version>.png` and never
-   replaced) are served from there, and so are the world flags for the
-   web (`make flags`, `build/web/flags/`, generated and published by the
-   owner; [docs/FLAGS.md](docs/FLAGS.md)); the icons are served from
-   this repository.
+6. **Only the logo, the guideline figures and the web subset go to
+   cloudcdn.pro.** The README logo is served from there; so are the
+   figures in `docs/guidelines/` (`make guide-images`, named
+   `guide-<topic>-<version>.png` and never replaced), and the web subset
+   that `make web` exports to `build/web/`: the theme marks in
+   `ssg-themes/` (each mark's header logo and favicon;
+   [docs/THEME-MARKS.md](docs/THEME-MARKS.md)), the web glyphs in
+   `glyphs/` (catalogue Symbols in `currentColor`;
+   [docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md)) and the world flags in
+   `flags/` ([docs/FLAGS.md](docs/FLAGS.md)), SVG only, never a tile.
+   The web subset is generated, never committed, and published by the
+   owner. The icon themes are served from this repository.
 7. **One drawing per meaning.** A second name for an icon is an alias in the
    catalogue, never a second drawing.
 8. **Design System first.** The beonux Design Guidelines

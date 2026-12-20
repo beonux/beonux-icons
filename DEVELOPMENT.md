@@ -33,6 +33,7 @@ the network:
 | `make test` | the Design System conformance tests (`tests/test_icons.py`) |
 | `make coverage-check` | `docs/COVERAGE.md` is what the build answers |
 | `make inert` | every built SVG is inert: no script, handler, external reference or bitmap |
+| `make web-check` | the web subset (theme marks and web glyphs) exports, and every SVG in it is inert |
 | `make reproducible` | two builds give a byte-identical release archive |
 | `make audit` | pip-audit finds no advisory in the locked tree |
 | `make gtk` | real GTK 3 resolves the names and recolours symbolics (plain and status classes) |
@@ -51,6 +52,13 @@ the network:
 - valid SVG from every renderer; symbolics free of hard-coded colour and
   outlined with their status class;
 - tiers: tiles only in `apps` and `categories`, no drawing shipped twice;
+- theme marks (`tests/test_marks.py`): one per theme, one lower-case
+  word each, no name shared with the icon themes, the glyph rules, no two
+  alike, reuse by reference, and an inert, valid web subset;
+- web glyphs (`tests/test_web_glyphs.py`): each is exactly its catalogue
+  icon's Symbol, `currentColor`, inert and listed in docs/WEB-GLYPHS.md;
+  a Symbol and a theme mark with one meaning are one glyph object; the
+  Design System's listed names resolve;
 - coverage: every name in `data/required-beonux.json`, and every non-brand
   reference name, resolves;
 - the logo icons carry the brand kit's outline exactly, in beonux Black
@@ -69,8 +77,9 @@ found a bug there.
 
 ```sh
 make sheets     # SVG contact sheets, Porcelain and Dusk, in docs/sheets/
+make web        # theme marks in build/web/ssg-themes/, web glyphs in build/web/glyphs/
 make context    # the icons in a mock bar, dock, Settings sidebar and 16 px file list
-make flags      # the world flags for the web, in build/web/flags/ (docs/FLAGS.md)
+make flags      # only the world flags, in build/web/flags/ (make web exports them too)
 make install    # copy themes/ into ~/.local/share/icons
 make cache      # gtk-update-icon-cache for each theme
 ```
