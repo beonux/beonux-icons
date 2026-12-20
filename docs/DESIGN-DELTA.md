@@ -64,14 +64,16 @@ where its own masters break its rules.
   reach `tokens.json`.
 
 - **Flags.** Added 2026-12-20 at the owner's request, for language selectors
-  ([docs/FLAGS.md](FLAGS.md), [ADR 0006](adr/0006-world-flags.md)); awaiting the owner's
-  confirmation of the shape. The Design System has no flag shape: this generator uses a 4:3
-  rounded rectangle on the 24-unit grid (22 by 16.5 units at (1, 3.75), radius 1.5) with a
-  0.5-unit inner hairline in `#808080` at 40%, the same in Porcelain and Dusk, and files flags
-  in the International context (`intl/flag-<code>`). The Guidelines' "don't use flags to stand
-  for languages" (Writing inclusively) is kept by the usage rule in docs/FLAGS.md: the label is
+  ([docs/FLAGS.md](FLAGS.md), [ADR 0006](adr/0006-world-flags.md)). The Design System has
+  no flag shape. The owner decided on 2026-12-20 that every flag is a circle composed on the
+  golden ratio: a 22-unit circle at the centre of the 24-unit grid (the outer edge of a
+  stroked 20-unit circle keyline is 21.5), clipped, with a 0.5-unit inner rim in `#808080`
+  at 40%, the same in Porcelain and Dusk; every emblem sized R/phi^k (k = 1 to 4) and centred
+  on the centre or a golden position; no band narrower than R/phi^4. Flags are filed in the
+  International context (`intl/flag-<code>`). The Guidelines' "don't use flags to stand for
+  languages" (Writing inclusively) is kept by the usage rule in docs/FLAGS.md: the label is
   the language in its own name, and the flag is a decorative cue for a region only. The next
-  edition should carry the shape, the rim values and that rule.
+  edition should carry the shape, the golden ladder, the rim values and that rule.
 
 ## Places where the Design System's own masters break a rule
 

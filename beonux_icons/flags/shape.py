@@ -1,17 +1,19 @@
-"""One flag as an SVG: the field set in the beonux flag shape.
+"""One flag as an SVG: the field set in the round beonux flag.
 
-The shape (docs/adr/0006-flags.md): a 4:3 rounded rectangle on the
-24-unit grid, 22 by 16.5 units at (1, 3.75), corner radius 1.5, with a
-0.5-unit inner hairline in neutral grey at 40% so a white or black edge
-still reads on a white or a black surface. The field (32 by 24 units) is
-scaled into it and clipped to the corners.
+The shape (docs/adr/0006-world-flags.md, decided by the owner on
+2026-12-20): a circle of diameter 22 at the centre of the 24-unit grid,
+its field the circle's 22-unit square (``golden.py``), clipped to the
+circle, with a 0.5-unit inner rim in neutral grey at 40% so a white or
+a black edge still reads on a white or a black surface.
 """
 
 from __future__ import annotations
 
-from .draw import Parts, W, n
+from .draw import Parts, n
+from .golden import R
 
-X, Y, FW, FH, RADIUS = 1.0, 3.75, 22.0, 16.5, 1.5
+CX = CY = 12.0
+OFFSET = CX - R  # the field's top-left corner on the grid
 RIM, RIM_OPACITY, RIM_WIDTH = "#808080", 0.4, 0.5
 SVG_NS = 'xmlns="http://www.w3.org/2000/svg"'
 
@@ -21,10 +23,9 @@ def esc(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def frame(inset: float = 0) -> str:
-    """The flag shape's rectangle attributes, inset by `inset` units."""
-    r = RADIUS - inset
-    return f'x="{n(X + inset)}" y="{n(Y + inset)}" width="{n(FW - 2 * inset)}" height="{n(FH - 2 * inset)}" rx="{n(r)}"'
+def circle(inset: float = 0) -> str:
+    """The flag circle's attributes, inset by `inset` units."""
+    return f'cx="{n(CX)}" cy="{n(CY)}" r="{n(R - inset)}"'
 
 
 def render(code: str, title: str, parts: Parts, size: int = 24) -> str:
@@ -32,12 +33,12 @@ def render(code: str, title: str, parts: Parts, size: int = 24) -> str:
     cid = f"flag-{code}"
     body = "".join(parts)
     rim = (
-        f'<rect {frame(RIM_WIDTH / 2)} fill="none" stroke="{RIM}" '
+        f'<circle {circle(RIM_WIDTH / 2)} fill="none" stroke="{RIM}" '
         f'stroke-opacity="{RIM_OPACITY}" stroke-width="{n(RIM_WIDTH)}"/>'
     )
     return (
         f'<svg {SVG_NS} viewBox="0 0 24 24" width="{size}" height="{size}"><title>{esc(title)}</title>'
-        f'<defs><clipPath id="{cid}"><rect {frame()}/></clipPath></defs>'
-        f'<g clip-path="url(#{cid})"><g transform="translate({n(X)} {n(Y)}) scale({FW / W:g})">{body}</g></g>'
+        f'<defs><clipPath id="{cid}"><circle {circle()}/></clipPath></defs>'
+        f'<g clip-path="url(#{cid})"><g transform="translate({n(OFFSET)} {n(OFFSET)})">{body}</g></g>'
         f"{rim}</svg>"
     )
