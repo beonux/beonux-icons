@@ -102,6 +102,10 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Changed
 
+- Currency signs and punctuation marks may be drawn as glyphs when the
+  sign is the meaning, and a punctuation mark's head may be filled up to a
+  radius of 2.75 (owner decision 2026-12-20; [docs/GLYPH-BRIEF.md](docs/GLYPH-BRIEF.md),
+  [Symbols](docs/guidelines/symbols.md)).
 - AGENTS.md rule 6: the web subset (the theme marks and the web glyphs)
   goes to cloudcdn.pro with the README logo and the guideline figures.
 - AGENTS.md rules 4 and 6: the review PDF is the one committed binary,

@@ -47,7 +47,12 @@ strokes, 1.5 at 24 px, 1.25 px at 16 px). Never draw a tier by hand.
 
 - No text, letters, numbers or logos in any glyph. A file type is told
   apart by its metaphor and hue, never by an extension label.
-- `dot` is only for small dots (radius <= 1.4) and solid halves.
+- Currency signs and punctuation marks are symbols, not text, and may be
+  drawn when the sign is the meaning: `currency-gbp` draws the pound sign
+  and `quote` draws opening quotation marks. Letters and digits stay out.
+- `dot` is only for small dots (radius <= 1.4), solid halves, and the
+  filled heads of punctuation marks (radius <= 2.75), which keep marks
+  such as quotation marks from reading as digits.
 - No gradients inside glyphs, no second accent colour.
 - Metaphors are beonux's own. Do not trace or imitate another
   platform's icons (Adwaita, Breeze, Papirus, Mint-Y, SF Symbols,

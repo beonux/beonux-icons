@@ -69,16 +69,20 @@ where its own masters break its rules.
   sign itself, in two strokes beonux drew. The Design Guidelines' "no text,
   letters or numbers" (GLYPH-BRIEF.md, Content) does not name currency
   signs; this reads them as symbols, not text. Letters and digits stay out.
-  The next edition should say whether currency signs are allowed.
+  Owner decision 2026-12-20: currency signs are allowed. The rule is now in
+  [GLYPH-BRIEF.md](GLYPH-BRIEF.md) and [Symbols](guidelines/symbols.md);
+  the next edition of the Design Guidelines should carry it.
 - **Quotation marks as a glyph.** The academic site theme needs a quote
   (2026-12-20), so `quote` draws a pair of opening quotation marks,
   read as a symbol like the pound sign, not as text. Drawn as open loops
   they read as the digit 66, so each head is filled: a ring of radius 2
   over a dot of the small-dot radius (1.4), a solid head of radius 2.75,
   larger than the Symbols rule's small dots (Icons, "Symbols", p. 37),
-  so the pair carries its neighbours' weight. Open question for the
-  owner: the next edition should say whether punctuation is allowed and
-  how large a filled head may be.
+  so the pair carries its neighbours' weight. Owner decision 2026-12-20:
+  punctuation is allowed, and a punctuation mark's head may be filled up to
+  a radius of 2.75. The rule is now in [GLYPH-BRIEF.md](GLYPH-BRIEF.md) and
+  [Symbols](guidelines/symbols.md); the next edition of the Design
+  Guidelines should carry it.
 - **The agent Symbol's geometry.** `agent` was measured from the Symbols
   sheet render (p. 37), not taken from a Design System source file; replace
   it with the master when the Design System publishes one.
