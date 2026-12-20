@@ -21,8 +21,9 @@ site the owner runs, not only the static-site themes.
   on the 24-unit grid, stroke 1.5, round caps and joins, in
   `currentColor`, so it takes the colour of the text around it. No web
   file carries the squircle: it means "this opens an app", and a website
-  is not one. The drawing is the 24 px one, the hand-tuned `small=`
-  layout where a glyph has it.
+  is not one. `<name>.svg` is the full drawing at 24 px, so it keeps
+  its detail at 24 px and above; `16/<name>.svg` is the hand-tuned
+  `small=` layout (where a glyph has one) at 16 px, for 20 px and below.
 - **Tier A only** (p. 37, "Third-party icons"): beonux's own metaphors.
   Reference icon themes gave names only. Social and platform marks
   (GitHub, X, LinkedIn, Bluesky, Mastodon, YouTube) are never in this
@@ -41,7 +42,10 @@ to a visible label is decoration: give it `aria-hidden="true"`.
 
 ## The set
 
-`index.json` lists every glyph with its title, source icon and file.
+`index.json` lists every glyph with its title, source icon, file and
+16 px file (`file_16`). The glyphs move into the web icon family
+(`icons/`, [STYLES.md](STYLES.md)) as their solid, duotone and flat
+siblings are drawn; `glyphs/` keeps every name for v1.
 
 | Web name | Catalogue icon | Title |
 | :--- | :--- | :--- |
