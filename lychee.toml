@@ -10,6 +10,8 @@ exclude = [
   '^https://github\.com/sebastienrousseau/beonux-icons/(security/advisories/new|issues/new)',
   # Name a tag or release that exists only once that version is released.
   '^https://github\.com/sebastienrousseau/beonux-icons/(compare|releases/tag)/',
+  # The review document and its cover exist on cloudcdn.pro once the owner publishes them.
+  '^https://cloudcdn\.pro/beonux-icons/v1/(documents/beonux-icons-review|images/review-cover)-',
 ]
 
 exclude_path = [

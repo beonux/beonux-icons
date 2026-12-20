@@ -10,6 +10,9 @@ check that every built logo carries the kit's outline exactly (`tests/test_icons
 | `beonux-symbol-24-{black,white}.svg` | the same names at 24 px |
 | `beonux-symbol-16-{black,white}.svg` | the same names at 16 px |
 | `start-here-symbolic.svg` | `start-here-symbolic`, `distributor-logo-symbolic` (the kit's `distributor-logo-symbolic.svg` is the same file) |
+| `avatar-{black,white}-{circle,square}.svg` | the review document's logo page only (`make review`); no icon theme ships them |
+| `beonux-wordmark-{black,white}.svg` | the review document's logo page and cover only |
+| `favicon.svg` | the review document's logo table only |
 
 Black (`#14131A`) goes in `beonux`, white in `beonux-dark`. The symbol never sits on a tile.
 

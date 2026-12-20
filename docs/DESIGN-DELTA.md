@@ -38,6 +38,14 @@ where its own masters break its rules.
   switches between Porcelain and Dusk with `prefers-color-scheme`, as the
   brand's `favicon.svg` does. The Design System has no web-icon recipe for
   anything but the beonux logo; this one should be recorded there.
+- **Two hue families for the marks only.** Owner decisions 2026-12-20:
+  the security mark is red, `#E23B4E` to `#A81F33` (OKLCH hue about 20,
+  clear of coral at 34 and magenta at 356), and the portfolio mark is
+  antique gold, `#C89721` to `#946A0C` (hue about 84, darker and less
+  saturated than amber at 78). Neither is a Ceramic tile hue, so neither
+  is in `palette.CERAMIC` or bound by the 18-degree tile spacing; they
+  live in `marks.WEB_HUES`, walked to 4.5:1 like every mark ink. The
+  next edition should carry them if they become tile hues.
 - **Web glyphs.** Catalogue Symbols exported for websites in
   `currentColor`, no tile ([WEB-GLYPHS.md](WEB-GLYPHS.md)). The main file is
   the full drawing at 24 px, so it keeps its detail at 24 px and above; the
@@ -70,14 +78,16 @@ where its own masters break its rules.
   reach `tokens.json`.
 
 - **Flags.** Added 2026-12-20 at the owner's request, for language selectors
-  ([docs/FLAGS.md](FLAGS.md), [ADR 0006](adr/0006-world-flags.md)); awaiting the owner's
-  confirmation of the shape. The Design System has no flag shape: this generator uses a 4:3
-  rounded rectangle on the 24-unit grid (22 by 16.5 units at (1, 3.75), radius 1.5) with a
-  0.5-unit inner hairline in `#808080` at 40%, the same in Porcelain and Dusk, and files flags
-  in the International context (`intl/flag-<code>`). The Guidelines' "don't use flags to stand
-  for languages" (Writing inclusively) is kept by the usage rule in docs/FLAGS.md: the label is
+  ([docs/FLAGS.md](FLAGS.md), [ADR 0006](adr/0006-world-flags.md)). The Design System has
+  no flag shape. The owner decided on 2026-12-20 that every flag is a circle composed on the
+  golden ratio: a 22-unit circle at the centre of the 24-unit grid (the outer edge of a
+  stroked 20-unit circle keyline is 21.5), clipped, with a 0.5-unit inner rim in `#808080`
+  at 40%, the same in Porcelain and Dusk; every emblem sized R/phi^k (k = 1 to 4) and centred
+  on the centre or a golden position; no band narrower than R/phi^4. Flags are filed in the
+  International context (`intl/flag-<code>`). The Guidelines' "don't use flags to stand for
+  languages" (Writing inclusively) is kept by the usage rule in docs/FLAGS.md: the label is
   the language in its own name, and the flag is a decorative cue for a region only. The next
-  edition should carry the shape, the rim values and that rule.
+  edition should carry the shape, the golden ladder, the rim values and that rule.
 
 ## Places where the Design System's own masters break a rule
 

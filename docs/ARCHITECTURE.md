@@ -53,8 +53,9 @@ build; nothing persists between builds except the files written.
    (`beonux_icons/fit.py`), stroked and then outlined by picosvg
    (`beonux_icons/outline.py`) with the GTK status class on status parts.
 4. The base theme also gets the world flags (`beonux_icons/flags/`,
-   docs/FLAGS.md): each drawn from its construction sheet on a 4:3
-   field, written once to `scalable/intl/flag-<code>.svg`, with aliases
+   docs/FLAGS.md): each drawn from its construction sheet on the round
+   flag's square field and composed on the golden ladder
+   (`beonux_icons/flags/golden.py`), written once to `scalable/intl/flag-<code>.svg`, with aliases
    as symlinks. `make web` (or `make flags` alone) writes
    the same drawings for the web to `build/web/flags/`.
 5. Aliases become relative symlinks; `@2x` directories link to the next
@@ -76,14 +77,21 @@ knocked out with picosvg's path booleans.
 
 The tools (`tools/`) read the built themes: `coverage.py` writes
 `docs/COVERAGE.md`, `svgsheet.py` and `context.py` write review sheets,
-`gtk_check.py` loads the theme through real GTK 3.
+`gtk_check.py` loads the theme through real GTK 3. `review.py` and
+`review_art.py` (`make review`) turn the web subset and `brand/logo/` into
+the generated pages and drawings of the review document, which
+`docs/review/beonux-icons-review.tex` and its class `beonux-review.cls`
+set with LuaLaTeX ([docs/review/](review/README.md)).
 
 ## Trust boundaries
 
 The generator reads only this repository: its Python sources, `data/`
 and `brand/logo/`. `tools/context.py` also embeds two wallpaper files
-named on its command line, as base64, without parsing them. No code path
-reads input from the network or from another user. Its output is checked
+named on its command line, as base64, without parsing them. No other code path
+reads input from the network or from another user, except one in
+`make review`: `tools/review_art.py` downloads the Fold wallpaper for the
+review's cover from cloudcdn.pro and uses it only if its SHA-256 matches
+the pinned value; magick decodes it, and no Python code parses it. Its output is checked
 instead: every built SVG is parsed by `scripts/check_svgs.py` and rejected
 if it holds script, an event handler, an embedded document, a bitmap, a
 style sheet, an animation, a processing instruction, a document type

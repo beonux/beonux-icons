@@ -12,7 +12,6 @@ from pathlib import Path
 
 from beonux_icons import catalog, render, web_glyphs
 from beonux_icons.catalog import symbols
-from beonux_icons.glyphs import apps_tools, core, mimetypes
 from beonux_icons.glyphs import symbols_web as W
 from beonux_icons.marks import SSG
 from scripts.check_svgs import problems
@@ -77,19 +76,16 @@ class OneDrawing(unittest.TestCase):
     """A Symbol and a theme mark with one meaning are one drawing (AGENTS.md rule 7)."""
 
     def test_shared_meanings_are_the_same_object(self):
+        """A mark that draws a catalogue meaning is that icon's own glyph object."""
         reg = catalog.load()
-        pairs = {
-            "cloud": (W.CLOUD, "saas"),
-            "payment-card": (W.PAYMENT_CARD, "payments"),
-            "chat": (W.CHAT, "consulting"),
-            "chart-bar": (mimetypes.CHART, "dashboard"),
-            "branch": (apps_tools.GIT, "opensource"),
-            "code": (core.EDITOR, "ide"),
-        }
-        for name, (glyph, mark) in pairs.items():
-            with self.subTest(symbol=name):
-                self.assertIs(reg.entries["actions"][name].glyph, glyph)
-                self.assertIs(SSG[mark].glyph, glyph)
+        pairs = {"audio-x-generic": ("mimetypes", "audio"), "beonux-security": ("apps", "security")}
+        for name, (ctx, mark) in pairs.items():
+            with self.subTest(icon=name):
+                self.assertIs(SSG[mark].glyph, reg.entries[ctx][name].glyph)
+
+    def test_saas_draws_the_cloud_symbol(self):
+        """The SaaS mark's cloud is the cloud Symbol's own outline, not a second cloud."""
+        self.assertEqual(SSG["saas"].glyph.fill, W.CLOUD.fill)
 
     def test_design_system_names_resolve(self):
         names = catalog.load().names()

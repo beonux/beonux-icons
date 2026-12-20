@@ -37,6 +37,7 @@
 **The beonux-icons ecosystem**
 
 - [The beonux-icons ecosystem](#the-beonux-icons-ecosystem): the base theme, Dusk, accent presets, Mono and Tinted
+- [Review document](#review-document): every web mark on Porcelain and Dusk, as a PDF rebuilt from LaTeX
 
 **Library reference**
 
@@ -132,6 +133,26 @@ inherits from `beonux` and draws only what differs.
 <p align="center">
   <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-appearances-0.0.1.png" alt="Three app icons in six appearances: Default, Dark, Mono Light, Mono, Tinted Light and Tinted" width="100%" />
 </p>
+
+---
+
+## Review document
+
+The **beonux Icons Review** sets every mark the web uses on Porcelain and Dusk at the sizes it
+ships: the beonux logo from the brand kit, the 30 theme marks with their inks, the 55 web glyphs,
+the icon family in its four styles and the 257 round flags with their golden-ratio rules. It follows the format of the Build
+Workbook 0.0.2, and `make review` rebuilds it from LaTeX
+([docs/review/](docs/review/README.md)).
+
+<p align="center">
+  <a href="https://cloudcdn.pro/beonux-icons/v1/documents/beonux-icons-review-0.0.2.pdf">
+    <img src="https://cloudcdn.pro/beonux-icons/v1/images/review-cover-0.0.2.png" alt="The cover of the beonux Icons Review: the beonux symbol and the title Icons Review on the Dusk Fold wallpaper" width="100%" />
+  </a>
+</p>
+
+[Read the review (PDF, 26 pages)](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-icons-review-0.0.2.pdf),
+or the copy in this repository:
+[`docs/review/beonux-icons-review-0.0.2.pdf`](docs/review/beonux-icons-review-0.0.2.pdf).
 
 ---
 
@@ -317,6 +338,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [docs/GLYPH-BRIEF.md](docs/GLYPH-BRIEF.md): the drawing rules
 - [docs/THEME-MARKS.md](docs/THEME-MARKS.md): the static-site theme marks and their web subset
 - [docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md): the web glyphs, catalogue Symbols for websites
+- [docs/review/](docs/review/README.md): the beonux Icons Review, its LaTeX class and how to rebuild it
 - [docs/COVERAGE.md](docs/COVERAGE.md) and [docs/COMPARISON.md](docs/COMPARISON.md): which names are answered
 - [docs/THIRD-PARTY-ICONS.md](docs/THIRD-PARTY-ICONS.md), [docs/PLATED-APPS.md](docs/PLATED-APPS.md) and [BRANDS.md](BRANDS.md): brands
 - [docs/DESIGN-DELTA.md](docs/DESIGN-DELTA.md): what is only here so far, and open decisions
