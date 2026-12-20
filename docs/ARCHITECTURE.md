@@ -23,6 +23,10 @@ in an editor, so a rule changed once changes every icon it covers.
   names to a drawn one, possibly in another context (`places/...` to
   `apps/...`). Loading checks the contract: known kinds and contexts, no
   name twice, every alias resolves, no alias loop.
+- **Mark** (`beonux_icons/marks.py`): a static-site theme's logo: its
+  keyword, a glyph (a catalogue glyph by reference, or a new drawing from
+  `glyphs/marks_ssg.py`) and a hue family. Marks are not in the Registry:
+  no icon theme ships them.
 - **Variant** (`beonux_icons/build.py`): one theme: its name, which kinds
   it draws, its colour theme (Porcelain or Dusk), accent preset and
   appearance (Mono, Tinted). A variant draws only what differs from the
@@ -45,6 +49,12 @@ build; nothing persists between builds except the files written.
 4. Aliases become relative symlinks; `@2x` directories link to the next
    size up; `brand.install` adds the logo from `brand/logo/`.
 5. `index.theme` lists every directory with its size and type.
+
+Separately, `beonux_icons/web.py` (`make web`) renders every Mark into
+`build/web/ssg-themes/`: the Symbol as a header logo (adaptive, light,
+dark and `currentColor`), the Ceramic tile at 16 px as a favicon and at
+128 as an icon, and `index.json`. That folder is the web subset published
+to cloudcdn.pro ([THEME-MARKS.md](THEME-MARKS.md)).
 
 The tools (`tools/`) read the built themes: `coverage.py` writes
 `docs/COVERAGE.md`, `svgsheet.py` and `context.py` write review sheets,
