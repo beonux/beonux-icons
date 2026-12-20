@@ -5,7 +5,8 @@
 
 The review sets every beonux mark the web uses on Porcelain and Dusk, at
 the sizes it ships: the logo from the brand kit, the theme marks and their
-inks, the web glyphs, and the round flags with their golden-ratio rules.
+inks, the web glyphs, the web icon family in line, solid, duotone and
+flat, and the round flags with their golden-ratio rules.
 Its layout is the Build Workbook 0.0.2's: A4 landscape, Inter, an eyebrow
 with a teal pill, a bold title and a lede, Porcelain and Dusk panels side
 by side, a running footer, a contents page with dotted leaders, and a
@@ -24,17 +25,19 @@ make review
 ```
 
 `make review` runs `make web`, then `tools/review.py`, which reads the web
-subset in `build/web/` (`ssg-themes/`, `glyphs/` and `flags/` with their
-`index.json`) and the brand kit's files in `brand/logo/`, and writes into
+subset in `build/web/` (`ssg-themes/`, `glyphs/`, `icons/` and `flags/`
+with their `index.json`) and the brand kit's files in `brand/logo/`, and writes into
 `build/review/`:
 
 - `review-data.tex` (version, month, flag counts and the golden ladder
   from `beonux_icons/flags/golden.py`), `review-marks.tex`,
-  `review-glyphs.tex` and `review-flags.tex`;
+  `review-glyphs.tex`, `review-family.tex` and `review-flags.tex`;
 - every drawing as a one-page PDF (rsvg-convert), inked for its surface:
   a theme mark in its own Porcelain or Dusk ink from `index.json`, its
-  16 px rung the hand-tuned favicon drawing; a web glyph in the surface's
-  text-primary (`#2A2320`, `#F1F0F8`); a flag as it is, on both.
+  16 px rung the hand-tuned favicon drawing; a web glyph, and the icon
+  family's line, solid and duotone styles, in the surface's text-primary
+  (`#2A2320`, `#F1F0F8`), each 16 px rung its own 16 px file; a flat icon
+  and a flag as drawn, on both.
 
 LuaLaTeX then runs three times (contents and the cover overlay need the
 earlier passes) and the PDF is copied to

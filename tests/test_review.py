@@ -69,6 +69,23 @@ class Pages(unittest.TestCase):
         self.assertIn('stroke="#458102"', art.jobs["marks/m0-light"])
         self.assertIn('stroke="#86C23F"', art.jobs["marks/m0-dark-16"])
 
+    def test_family_inks_line_styles_and_keeps_flat_as_drawn(self) -> None:
+        flat = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#1CA971" d="M2 2H22"/></svg>'
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for style, svg in (("line", SYMBOL), ("flat", flat)):
+                (folder / style / "16").mkdir(parents=True)
+                (folder / style / "a.svg").write_text(svg, encoding="utf-8")
+                (folder / style / "16" / "a.svg").write_text(svg, encoding="utf-8")
+            files = {s: {"24": f"{s}/a.svg", "16": f"{s}/16/a.svg"} for s in ("line", "flat")}
+            icon = {"name": "a", "title": "A", "files": files}
+            art = review_art.Art(folder / "out")
+            for style in ("line", "flat"):
+                review.family_cell(art, folder, icon, (style, "dark"))
+        self.assertIn('stroke="#F1F0F8"', art.jobs["family/line/a-dark"])
+        self.assertIn('stroke="#F1F0F8"', art.jobs["family/line/a-dark-16"])
+        self.assertEqual(art.jobs["family/flat/a-dark"], flat)
+
     def test_data_counts_flags_and_quotes_the_golden_ladder(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             web = Path(tmp)

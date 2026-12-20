@@ -60,8 +60,9 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   index (`make flags` alone). The golden-ratio rules, usage for language
   selectors and every simplified emblem are in `docs/FLAGS.md`.
 - The beonux Icons Review, `docs/review/beonux-icons-review-0.0.2.pdf`:
-  the logo, the 30 theme marks and their inks, the 55 web glyphs and the
-  257 round flags on Porcelain and Dusk, in the Build Workbook 0.0.2's
+  the logo, the 30 theme marks and their inks, the 55 web glyphs, the
+  web icon family in its four styles and the 257 round flags on Porcelain
+  and Dusk, in the Build Workbook 0.0.2's
   format. `make review` rebuilds it, byte for byte, from the LuaLaTeX
   class `docs/review/beonux-review.cls`, the document
   `docs/review/beonux-icons-review.tex` and the pages `tools/review.py`

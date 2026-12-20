@@ -139,8 +139,8 @@ inherits from `beonux` and draws only what differs.
 ## Review document
 
 The **beonux Icons Review** sets every mark the web uses on Porcelain and Dusk at the sizes it
-ships: the beonux logo from the brand kit, the 30 theme marks with their inks, the 55 web glyphs
-and the 257 round flags with their golden-ratio rules. It follows the format of the Build
+ships: the beonux logo from the brand kit, the 30 theme marks with their inks, the 55 web glyphs,
+the icon family in its four styles and the 257 round flags with their golden-ratio rules. It follows the format of the Build
 Workbook 0.0.2, and `make review` rebuilds it from LaTeX
 ([docs/review/](docs/review/README.md)).
 
@@ -150,7 +150,7 @@ Workbook 0.0.2, and `make review` rebuilds it from LaTeX
   </a>
 </p>
 
-[Read the review (PDF, 22 pages)](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-icons-review-0.0.2.pdf),
+[Read the review (PDF, 26 pages)](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-icons-review-0.0.2.pdf),
 or the copy in this repository:
 [`docs/review/beonux-icons-review-0.0.2.pdf`](docs/review/beonux-icons-review-0.0.2.pdf).
 

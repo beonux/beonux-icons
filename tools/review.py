@@ -2,21 +2,23 @@
 
 Usage: python3 -m tools.review <web-dir> <out-dir> --version 0.0.2 [--epoch N] [--fold FILE]
 
-`<web-dir>` is what `make web` writes (``ssg-themes/``, ``glyphs/`` and
-``flags/``, each with ``index.json``). This writes into `<out-dir>`:
+`<web-dir>` is what `make web` writes (``ssg-themes/``, ``glyphs/``,
+``icons/`` and ``flags/``, each with ``index.json``). This writes into `<out-dir>`:
 
 - ``review-data.tex``: the version, the date and the flag numbers;
-- ``review-marks.tex``, ``review-glyphs.tex`` and ``review-flags.tex``:
+- ``review-marks.tex``, ``review-glyphs.tex``, ``review-family.tex`` and
+  ``review-flags.tex``:
   the specimen pages, one ``\\reviewpage`` and ``\\panelpair`` each;
-- ``brand/``, ``marks/``, ``glyphs/`` and ``flags/``: every drawing as a
+- ``brand/``, ``marks/``, ``glyphs/``, ``family/`` and ``flags/``: every drawing as a
   PDF page, inked per surface (`tools.review_art`);
 - ``review-fold.png``: the cover wallpaper, when it can be verified.
 
 `docs/review/beonux-icons-review.tex` holds the prose and inputs these;
 `make review` runs both and LuaLaTeX. A mark is inked as the web subset
 inks it: its Porcelain ink on Porcelain and its Dusk ink on Dusk, its
-16 px rung the hand-tuned favicon drawing. A web glyph takes the
-surface's text-primary. A flag is the same drawing on both surfaces.
+16 px rung the hand-tuned favicon drawing. A web glyph, and the icon
+family's line, solid and duotone styles, take the surface's text-primary;
+flat keeps its hue's two inks. A flag is the same drawing on both surfaces.
 """
 
 from __future__ import annotations
@@ -140,9 +142,13 @@ def inks_page(marks: list[dict]) -> str:
 
 
 def glyph_cell(art: Art, folder: Path, glyph: dict, surface: str) -> str:
-    """One web glyph on one surface: 32 px, then 16 and 24."""
-    name = art.add(f"glyphs/{glyph['name']}-{surface}", inked(read(folder / glyph["file"]), GLYPH_INK[surface]))
-    return spec("spec", "8.6mm", img(name, 32), ladder((name, 16), (name, 24)), (glyph["title"], glyph["name"]))
+    """One web glyph on one surface: 32 px, then 16 (its 16 px file, where it has one) and 24."""
+    ink = GLYPH_INK[surface]
+    name = art.add(f"glyphs/{glyph['name']}-{surface}", inked(read(folder / glyph["file"]), ink))
+    small = art.add(
+        f"glyphs/{glyph['name']}-{surface}-16", inked(read(folder / glyph.get("file_16", glyph["file"])), ink)
+    )
+    return spec("spec", "8.6mm", img(name, 32), ladder((small, 16), (name, 24)), (glyph["title"], glyph["name"]))
 
 
 def glyph_pages(art: Art, web: Path) -> str:
@@ -157,6 +163,37 @@ def glyph_pages(art: Art, web: Path) -> str:
             page(f"Web glyphs {i} of {len(parts)}", "\\glyphslede", ("Web", "Glyphs", "UI")),
             pair(5, cells, "2.4mm"),
         ]
+    return "".join(out)
+
+
+def family_cell(art: Art, folder: Path, icon: dict, place: tuple[str, str]) -> str:
+    """One meaning of the icon family in one style on one surface: 32 px, then 16 and 24.
+
+    Line, solid and duotone draw in ``currentColor`` and take the surface's
+    text-primary; flat carries its hue's two inks and is the same file on both.
+    """
+    style, surface = place
+    files = icon["files"][style]
+    key = f"family/{style}/{icon['name']}-{surface}"
+    big = art.add(key, inked(read(folder / files["24"]), GLYPH_INK[surface]))
+    small = art.add(f"{key}-16", inked(read(folder / files["16"]), GLYPH_INK[surface]))
+    return spec("specxs", "8.6mm", img(big, 32), ladder((small, 16), (big, 24)), (icon["title"], icon["name"]))
+
+
+def family_pages(art: Art, web: Path) -> str:
+    """The web icon family: one page per style, twenty-four meanings each."""
+    folder = web / "icons"
+    index = json.loads(read(folder / "index.json"))
+    out = []
+    for style in index["styles"]:
+        parts = chunks(index["icons"], 24)
+        for i, part in enumerate(parts, 1):
+            cells = {s: [family_cell(art, folder, icon, (style, s)) for icon in part] for s in SURFACES}
+            more = f" {i} of {len(parts)}" if len(parts) > 1 else ""
+            head = page(
+                f"Icon family: {style.capitalize()}{more}", f"\\familylede{style}", ("Web", "Icon family", style)
+            )
+            out += [head, pair(6, cells, "2mm")]
     return "".join(out)
 
 
@@ -213,6 +250,7 @@ def main() -> None:
     files = {
         "review-marks.tex": mark_pages(art, args.web),
         "review-glyphs.tex": glyph_pages(art, args.web),
+        "review-family.tex": family_pages(art, args.web),
         "review-flags.tex": flag_pages(art, args.web),
     }
     pages = STATIC_PAGES + sum(text.count("\\reviewpage{") for text in files.values())
