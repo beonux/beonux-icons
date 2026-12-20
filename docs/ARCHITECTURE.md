@@ -53,8 +53,9 @@ build; nothing persists between builds except the files written.
    (`beonux_icons/fit.py`), stroked and then outlined by picosvg
    (`beonux_icons/outline.py`) with the GTK status class on status parts.
 4. The base theme also gets the world flags (`beonux_icons/flags/`,
-   docs/FLAGS.md): each drawn from its construction sheet on a 4:3
-   field, written once to `scalable/intl/flag-<code>.svg`, with aliases
+   docs/FLAGS.md): each drawn from its construction sheet on the round
+   flag's square field and composed on the golden ladder
+   (`beonux_icons/flags/golden.py`), written once to `scalable/intl/flag-<code>.svg`, with aliases
    as symlinks. `make web` (or `make flags` alone) writes
    the same drawings for the web to `build/web/flags/`.
 5. Aliases become relative symlinks; `@2x` directories link to the next

@@ -23,16 +23,20 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   check, warning, home, eye and eye off.
 - `python3 -m tools.family_sheet` writes a live-SVG review page of a
   batch on Porcelain and Dusk.
-
-- Theme marks: a logo for each of the 37 static-site themes, one beonux
-  glyph each, 23 of them reused from the catalogue and 14 newly drawn
-  (`beonux_icons/marks.py`, [docs/THEME-MARKS.md](docs/THEME-MARKS.md)).
+- Theme marks: a logo for each of the 30 static-site themes, one beonux
+  glyph each that says what the theme is for, since each theme's sample
+  brand is its own name: 28 newly drawn (a waveform is reused for audio
+  and the Security shield for security), each with a hand-tuned 16 px
+  drawing where it needs one (`beonux_icons/marks.py`,
+  [docs/THEME-MARKS.md](docs/THEME-MARKS.md)). Two hue families exist
+  only for the marks: red (security) and antique gold (portfolio).
 - `make web` exports their web subset to `build/web/ssg-themes/`: a
   header logo (adaptive, light, dark and `currentColor`), and a 16 px
   favicon and a 128 px icon in the mark's hue, plain glyphs with no tile,
   per mark, with `index.json`. `make web-check`,
   part of `make check`, holds it to the inert-SVG rule.
-- `python3 -m tools.sheet marks` renders the marks for review.
+- `python3 -m tools.sheet marks` renders the marks for review, as
+  Symbols with no tile.
 - Symbols for apps and websites, drawn by beonux: menu, heart, cart,
   payment card, bar and line charts, code, cloud, chat, flag, language,
   branch, commit, merge, pull request, fork, document import (the pair
@@ -40,8 +44,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   `checkbox-checked`'s frame), process completed and agent, with the
   names each answers in the reference themes as aliases; v0.0.2's
   export, keyboard brightness and send-to drawings take the reference
-  names too. The cloud, card and conversation are the saas,
-  payments and consulting marks' drawings too.
+  names too. The SaaS mark draws the cloud Symbol's own outline.
 - The Design System's `agent` now resolves, as do `close`, `rss`,
   `map-marker`, `dark-mode`, `light-mode` and `chevron-*`.
 - `make web` also exports 55 web glyphs to `build/web/glyphs/` (the full
@@ -50,11 +53,12 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   ([docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md)).
 - The world flags: every ISO 3166-1 country and territory (249 codes,
   234 drawings and 15 aliases) and the EU, the UN, England, Scotland,
-  Wales, Catalonia, the Basque Country and Galicia, in one 4:3 beonux
-  flag shape with a hairline rim, as `flag-<code>` in the International
+  Wales, Catalonia, the Basque Country and Galicia, each a circle
+  composed on the golden ratio with a hairline rim (the owner's decision
+  of 2026-12-20, ADR 0006), as `flag-<code>` in the International
   context of `beonux`. `make web` exports them to `build/web/flags/` with an
-  index (`make flags` alone). Usage for language selectors and every simplified emblem are in
-  `docs/FLAGS.md`; the shape awaits the owner's confirmation (ADR 0006).
+  index (`make flags` alone). The golden-ratio rules, usage for language
+  selectors and every simplified emblem are in `docs/FLAGS.md`.
 
 ### Changed
 

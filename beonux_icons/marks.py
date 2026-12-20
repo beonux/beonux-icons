@@ -15,14 +15,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .glyphs import apps_system as S
-from .glyphs import apps_tools as T
-from .glyphs import categories as C
+from . import palette
 from .glyphs import core
-from .glyphs import devices as D
 from .glyphs import marks_ssg as N
-from .glyphs import mimetypes as M
-from .glyphs import symbols_web as W
+from .glyphs import mimetypes_media as MM
 from .glyphs.base import Glyph
 
 PREFIX = "ssg-"
@@ -54,54 +50,65 @@ class Mark:
 
 
 # Accessible names that are not the keyword capitalised.
-TITLES = {"ai": "AI", "api": "API", "cli": "CLI", "ide": "IDE", "saas": "SaaS"}
+TITLES = {"ai": "AI", "cli": "CLI", "ide": "IDE", "saas": "SaaS"}
+
+# Hue families only the marks use, as (top, bottom) like palette.CERAMIC.
+# Security is red and portfolio antique gold (owner decisions, 2026-12-20);
+# neither is a Ceramic tile hue, so they live here and not in the palette
+# (docs/DESIGN-DELTA.md).
+WEB_HUES = {
+    "red": ("#E23B4E", "#A81F33"),
+    "gold": ("#C89721", "#946A0C"),
+}
+
+
+def hue_stops(hue: str) -> tuple[str, str]:
+    """(top, bottom) of a mark's hue: a web-only family or a Ceramic one."""
+    if hue in WEB_HUES:
+        return WEB_HUES[hue]
+    top, bottom, _ = palette.ceramic(hue)
+    return top, bottom
 
 
 def _m(keyword: str, glyph: Glyph, hue: str, meaning: str, reuses: str = "") -> Mark:
     return Mark(keyword, glyph, hue, TITLES.get(keyword, keyword.capitalize()), meaning, reuses)
 
 
-# Order: the themes gallery's order. Hues follow the Hue table of
-# docs/GLYPH-BRIEF.md; money and sport have no row there (see the docs).
+# Order: the themes gallery's order (alphabetical). Neighbours never share a
+# hue. Hues follow the Hue table of docs/GLYPH-BRIEF.md where it has a row;
+# money, sport and the web-only families are set out in docs/THEME-MARKS.md.
 SSG: dict[str, Mark] = {
     m.keyword: m
     for m in (
-        _m("manual", T.BOOK_OPEN, "blue", "an open book", "apps/gnome-books"),
-        _m("cli", core.TERMINAL, "neutral-dark", "a prompt", "apps/kitty"),
-        _m("library", N.LIBRARY, "blue", "books on a shelf, one leaning"),
-        _m("cryptography", T.KEY, "green", "a key", "apps/gnupg"),
-        _m("science", C.SCIENCE, "lime", "a flask", "categories/applications-science"),
-        _m("opensource", T.GIT, "violet", "a branch that forks and joins", "apps/gitg"),
-        _m("ide", core.EDITOR, "violet", "angle brackets with a bar", "apps/helix"),
-        _m("app", core.APPS, "coral", "a 2 x 2 grid of apps", "apps/beonux-apps"),
-        _m("security", core.SECURITY, "green", "a shield and a check", "apps/beonux-security"),
-        _m("platform", N.PLATFORM, "neutral-mid", "three modules stacked on a base"),
-        _m("api", S.PLUG, "teal", "a plug", "apps/extensions"),
-        _m("ai", N.AI, "violet", "two sparkles"),
-        _m("docs", N.DOCS, "blue", "a page with index tabs"),
-        _m("specification", N.SPECIFICATION, "violet", "a sheet with a set-square"),
-        _m("generator", N.GENERATOR, "amber", "a bolt"),
-        _m("saas", W.CLOUD, "teal", "a cloud", "actions/cloud"),
-        _m("fintech", N.FINTECH, "teal", "a wallet"),
-        _m("payments", W.PAYMENT_CARD, "amber", "a card", "actions/payment-card"),
-        _m("banking", N.BANKING, "green", "a bank: pediment and columns"),
-        _m("accounting", T.CALCULATOR, "lime", "a calculator", "apps/accessories-calculator"),
-        _m("data", M.DATABASE, "teal", "a database cylinder", "mimetypes/x-office-database"),
-        _m("dashboard", M.CHART, "neutral-dark", "a bar chart", "mimetypes/x-office-chart"),
-        _m("audio", D.AUDIO_HEADPHONES, "purple", "headphones", "devices/audio-headphones"),
-        _m("consulting", W.CHAT, "blue", "two speech bubbles", "actions/chat"),
-        _m("investment", N.INVESTMENT, "amber", "a rising line with an arrow"),
-        _m("advisor", N.ADVISOR, "neutral-dark", "a compass"),
-        _m("agency", C.OFFICE, "magenta", "a briefcase", "categories/applications-office"),
-        _m("portfolio", T.PHOTO_STACK, "magenta", "a stack of pictures", "apps/gnome-photos"),
-        _m("academic", C.EDUCATION, "lime", "a mortarboard", "categories/applications-education"),
-        _m("research", N.RESEARCH, "lime", "a lens over a rising line"),
-        _m("blog", N.BLOG, "magenta", "a pencil writing a line"),
-        _m("font", T.FONT, "magenta", "a type cursor", "apps/font-viewer"),
-        _m("planner", T.CALENDAR, "amber", "a calendar", "apps/calendar"),
-        _m("gym", N.GYM, "green", "a dumbbell"),
-        _m("cycling", N.CYCLING, "teal", "a bicycle"),
-        _m("product", S.PACKAGE, "coral", "a box", "apps/system-software-package-manager"),
-        _m("ecommerce", T.STORE_BAG, "coral", "a shopping bag", "apps/system-software-install"),
+        _m("academic", N.ACADEMIC, "lime", "a mortarboard over an open book"),
+        _m("accounting", N.ACCOUNTING, "green", "a column of figures with a double-ruled total"),
+        _m("advisor", N.ADVISOR, "neutral-dark", "a signpost pointing two ways"),
+        _m("ai", N.AI, "violet", "a processor die with a sparkle"),
+        _m("app", N.APP, "coral", "a phone with a grid of apps"),
+        _m("audio", MM.AUDIO, "purple", "a sound waveform", "mimetypes/audio-x-generic"),
+        _m("banking", N.BANKING, "blue", "a bank: pediment, four columns, two steps"),
+        _m("blog", N.BLOG, "magenta", "a quill over the line it writes"),
+        _m("cli", N.CLI, "teal", "a terminal window with a prompt and a cursor"),
+        _m("club", N.CLUB, "coral", "a club roundel with a star"),
+        _m("consulting", N.CONSULTING, "blue", "an expert with a speech bubble"),
+        _m("dashboard", N.DASHBOARD, "neutral-dark", "a console of panels: sidebar, trend and bars"),
+        _m("data", N.DATA, "teal", "a scatter of points on axes"),
+        _m("docs", N.DOCS, "blue", "an open manual with a search lens"),
+        _m("ecommerce", N.ECOMMERCE, "coral", "a shopfront with an awning"),
+        _m("font", N.FONT, "magenta", "an em square with its guides and a text cursor"),
+        _m("generator", N.GENERATOR, "amber", "a stack of pages struck by a bolt"),
+        _m("ide", N.IDE, "violet", "an editor window with a gutter and indented code"),
+        _m("investment", N.INVESTMENT, "green", "three rising candlesticks"),
+        _m("opensource", N.OPENSOURCE, "violet", "code brackets round a heart"),
+        _m("payments", N.PAYMENTS, "amber", "a card with contactless waves"),
+        _m("planner", N.PLANNER, "blue", "a calendar with a day ticked off"),
+        _m("platform", N.PLATFORM, "neutral-mid", "a hub with four services plugged in"),
+        _m("portfolio", N.PORTFOLIO, "gold", "a gallery wall with a starred frame"),
+        _m("product", N.PRODUCT, "coral", "a rocket at launch"),
+        _m("research", N.RESEARCH, "lime", "a microscope"),
+        _m("saas", N.SAAS, "teal", "a cloud with a renewal loop"),
+        _m("science", N.SCIENCE, "lime", "an atom"),
+        _m("security", core.SECURITY, "red", "a shield and a check", "apps/beonux-security"),
+        _m("specification", N.SPECIFICATION, "violet", "a sheet with its dimension lines"),
     )
 }
