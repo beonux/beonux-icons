@@ -27,6 +27,7 @@ from pathlib import Path
 
 from . import brand, catalog, palette, render
 from .catalog.spec import Icon
+from .flags import theme as flag_theme
 from .outline import outline
 
 FULL_SIZES = (("scalable", 128), ("32", 32), ("24", 24), ("16", 16))
@@ -40,6 +41,7 @@ CONTEXT_LABEL = {
     "devices": "Devices",
     "emblems": "Emblems",
     "emotes": "Emotes",
+    "intl": "International",
     "mimetypes": "MimeTypes",
     "places": "Places",
     "status": "Status",
@@ -251,6 +253,7 @@ def _section(folder: str, ctx: str) -> str:
     lines = [f"[{folder}/{ctx}]", f"Context={label}"]
     if base in {"scalable", "symbolic"}:
         size, low = ("128", "33") if base == "scalable" else ("16", "8")
+        low = "8" if ctx == flag_theme.CONTEXT else low  # flags have no pixel sizes: scalable serves 16 px up
         lines += [f"Size={size}", f"MinSize={low}", "MaxSize=512", "Type=Scalable"]
     else:
         lines += [f"Size={base}", "Type=Fixed"]
@@ -300,6 +303,9 @@ def build_variant(out: Path, reg: catalog.Registry, v: Variant) -> dict[str, int
     root.mkdir(parents=True)
     files = _write_drawings(root, reg, v)
     links = 0
+    if v.name == BASE:
+        drawn, linked = flag_theme.install(root)
+        files, links = files + drawn, links + linked
     for path in brand.install(root, v.name, FULL_SIZES, tuple(f for f, _ in SYMBOLIC_SIZES)):
         files, links = (files, links + 1) if path.is_symlink() else (files + 1, links)
     for ctx, table in reg.aliases.items():  # after every context exists: aliases may cross contexts
