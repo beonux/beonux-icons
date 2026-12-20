@@ -1,4 +1,4 @@
-"""World flags in the beonux flag shape (docs/FLAGS.md, docs/adr/0006-flags.md).
+"""World flags in the round beonux flag (docs/FLAGS.md, docs/adr/0006-world-flags.md).
 
 ``FLAGS`` maps a code to the function drawing its field; ``SAME_AS`` maps
 a territory whose only flag in law is its sovereign's to that code (one
