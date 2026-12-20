@@ -14,9 +14,9 @@ authors = [{ name = "Sebastien Rousseau", email = "sebastienrousseau@users.norep
 dependencies = ["picosvg==0.23.0"]
 
 [project.urls]
-Homepage = "https://github.com/sebastienrousseau/beonux-icons"
-Changelog = "https://github.com/sebastienrousseau/beonux-icons/blob/main/CHANGELOG.md"
-Issues = "https://github.com/sebastienrousseau/beonux-icons/issues"
+Homepage = "https://github.com/beonux/beonux-icons"
+Changelog = "https://github.com/beonux/beonux-icons/blob/main/CHANGELOG.md"
+Issues = "https://github.com/beonux/beonux-icons/issues"
 
 # Approved by name on 2026-12-18 (AGENTS.md section 11), as used in the
 # standards repository: docs/DEPENDENCIES.md gives each one's reason.

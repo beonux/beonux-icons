@@ -161,3 +161,7 @@ install: ## Copy the committed themes into $(PREFIX)
 
 clean: ## Remove build output and review sheets (themes/ is committed)
 	rm -rf $(BUILD) docs/sheets
+
+.PHONY: bench
+bench:
+	@bash scripts/bench.sh

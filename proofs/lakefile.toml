@@ -1,0 +1,6 @@
+name = "beonuxiconsproofs"
+version = "0.0.1"
+defaultTargets = ["BeonuxIconsProofs"]
+
+[[lean_lib]]
+name = "BeonuxIconsProofs"

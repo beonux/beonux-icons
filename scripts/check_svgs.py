@@ -62,27 +62,33 @@ class _Scan:
         self.style: list[str] | None = None  # text of the open <style>, when allowed
 
     def text(self, data: str) -> None:
+        """Function `text`."""
         if self.style is not None:
             self.style.append(data)
 
     def end(self, name: str) -> None:
+        """Function `end`."""
         if self.style is not None and name == f"{SVG_NS} style":
             if not SCHEME_RULE.fullmatch("".join(self.style)):
                 self.flag("style sheet")
             self.style = None
 
     def flag(self, name: str) -> None:
+        """Function `flag`."""
         if name not in self.found:
             self.found.append(name)
 
     def doctype(self, *_: object) -> None:
+        """Function `doctype`."""
         self.flag("document type declaration")
         raise _Doctype
 
     def instruction(self, *_: object) -> None:
+        """Function `instruction`."""
         self.flag("processing instruction")  # <?xml-stylesheet?> fetches a style sheet
 
     def element(self, name: str, attrs: dict[str, str]) -> None:
+        """Function `element`."""
         ns, _, local = name.rpartition(" ")
         if ns != SVG_NS:
             self.flag("foreign element")
@@ -94,6 +100,7 @@ class _Scan:
             self.attribute(key, value)
 
     def attribute(self, key: str, value: str) -> None:
+        """Function `attribute`."""
         ns, _, local = key.rpartition(" ")
         if ns not in ("", XLINK_NS):
             self.flag("foreign attribute")
