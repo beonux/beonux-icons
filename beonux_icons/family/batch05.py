@@ -74,6 +74,7 @@ SCALE = Meaning(
 # --- performance and speaking ------------------------------------------------------------------
 _DIAL = F.GAUGE_DIAL + "Z"
 _NEEDLE = F.GAUGE_NEEDLE
+_FACE = "M5.97 18A6.8 6.8 0 1 1 18.03 18Z"  # inside the rim, down to 1 unit below the needle's hub
 GAUGE = Meaning(
     "gauge",
     "Gauge",
@@ -82,7 +83,9 @@ GAUGE = Meaning(
     "amber",
     solid=fill(body=_DIAL, line=_DIAL, cut=_NEEDLE),
     duotone=duo("M5.34 17A7 7 0 1 1 18.66 17Z"),
-    flat=fill(body=_DIAL, soft=_DIAL, detail=circ(12, 16, 1.75), line=_NEEDLE),
+    # flat: the face in the deep stop under a top-stop rim, the needle knocked out of it, so
+    # the needle reads at 3:1 on Porcelain and 5.5:1 on Dusk (a deep needle on amber is 1.7:1)
+    flat=fill(soft=F.GAUGE_DIAL, detail=_FACE, cut=_NEEDLE),
     aliases=("speedometer", "performance", "speed", "meter", "dial"),
 )
 

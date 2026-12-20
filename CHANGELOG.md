@@ -47,7 +47,8 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   `books`, `library` and `read`.
 - The microphone Symbol stays symmetric when fitted at 24 px: its axis
   stem no longer skews the capsule and cradle half a pixel to the right
-  (status `microphone`, `microphone-in-use`, `gnome-sound-recorder`).
+  (status `microphone`, `microphone-in-use`, `gnome-sound-recorder` and
+  the three `microphone-sensitivity` levels).
 - `python3 -m tools.family_sheet` writes a live-SVG review page of one
   or more batches on Porcelain and Dusk, each meaning's 16 px file also magnified 4x,
   pixel for pixel.

@@ -18,6 +18,7 @@ GRID = 24
 TOLERANCE = 0.01  # px
 VISIBLE_STEM = 1.0  # grid units: a straight run this long reads as a stem
 FITTED_SIZES = (16, 24)
+HELD = ("microphone", "microphone-in-use", *(f"microphone-sensitivity-{v}" for v in ("low", "medium", "high")))
 POINT = re.compile(r"(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)")
 
 
@@ -86,16 +87,18 @@ class PixelFit(unittest.TestCase):
         xs = [i / 10 for i in range(GRID * 10 + 1)]
         self.assertEqual([fx(x) for x in xs], sorted(fx(x) for x in xs))
 
-    def test_held_glyph_stays_symmetric(self):
+    def test_held_glyphs_stay_symmetric(self):
         # the microphone at 24 px: its axis stem would skew the capsule and cradle
-        mic = catalog.load().entries["status"]["microphone"].symbolic_glyph
-        self.assertTrue(mic.held)
-        fx, _ = fit.fields(mic, 24)
-        for d in mic.fill + mic.line:
-            for x, _y in fit.points(d):
-                with self.subTest(x=x):
-                    self.assertAlmostEqual(fx(x) - GRID / 2, GRID / 2 - fx(GRID - x), places=4)
-        self.assertEqual(fx(GRID / 2), GRID / 2)
+        status = catalog.load().entries["status"]
+        for name in HELD:
+            glyph = status[name].symbolic_glyph
+            self.assertTrue(glyph.held, name)
+            fx, _ = fit.fields(glyph, 24)
+            for d in glyph.fill + glyph.line + glyph.dot:
+                for x, _y in fit.points(d):
+                    with self.subTest(icon=name, x=x):
+                        self.assertAlmostEqual(fx(x) - GRID / 2, GRID / 2 - fx(GRID - x), places=4)
+            self.assertEqual(fx(GRID / 2), GRID / 2)
 
     def test_unheld_axis_stem_still_snaps(self):
         mic = catalog.load().entries["status"]["microphone"].symbolic_glyph

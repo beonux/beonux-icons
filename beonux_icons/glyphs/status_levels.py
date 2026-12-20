@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import math
 
-from .base import Glyph, arc, circ, g, merge, rect
+from .base import Glyph, arc, circ, g, held, merge, rect
 from .core import SYM
 from .status_geom import dashed, dashes, split, xglyph
 from .status_marks import badge, slash
@@ -141,7 +141,7 @@ def microphone(level: str) -> Glyph:
     if level == "muted":
         return slash(_MIC)
     h = _MIC_FILL[level]
-    return merge(_MIC, g(dot=rect(10.9, 11.6 - h, 2.2, h, 1.1)))
+    return held(merge(_MIC, g(dot=rect(10.9, 11.6 - h, 2.2, h, 1.1))))  # symmetric at 24 px, as the microphone
 
 
 # --- animations -------------------------------------------------------------

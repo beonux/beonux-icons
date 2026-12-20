@@ -27,6 +27,7 @@ from .glyphs.base import Glyph, _n
 
 GRID = 24
 FITTED = (16, 24)  # px: Symbols drawn at these sizes are fitted
+HELD = 24  # px: a held glyph is fitted symmetric at this size (_held)
 STRAIGHT = 1e-6  # grid units: a segment this close to an axis is straight
 MIN_STEM = 0.5  # grid units: shorter straight runs (a flattened curve's steps) are not stems
 Anchors = tuple[tuple[float, float], ...]
@@ -75,18 +76,16 @@ def _axis(paths: tuple[str, ...]) -> float | None:
 
 
 def _held(anchors: Anchors, axis: float | None) -> Anchors:
-    """Hold a stem on a symmetric drawing's axis where it is the only anchor that
-    moves and others stay put either side: snapping it would skew every curve
-    between them to one side (a microphone's capsule and cradle), so the drawing
-    keeps its symmetry and that one stem is left unfitted. A lone axis stem
-    still snaps, as the whole drawing then shifts with it, unskewed. Applied only
-    to glyphs hand-tuned with ``held``: elsewhere a crisp stem wins."""
+    """Anchors of a symmetric drawing hand-tuned with ``held``: the left half as
+    fitted, the right half its mirror and the axis unmoved. Snapping alone would
+    pull a stem on the axis half a pixel right and skew every curve around it (a
+    microphone's capsule and cradle); held, the drawing stays exactly symmetric
+    and only the axis stem is left unfitted. Elsewhere a crisp stem wins."""
     if axis is None:
         return anchors
-    moved = [v for v, f in anchors if abs(f - v) > STRAIGHT]
-    if len(moved) != 1 or len(anchors) == 1 or abs(moved[0] - axis) > STRAIGHT:
-        return anchors
-    return tuple((v, v) for v, _ in anchors)
+    left = [(v, f) for v, f in anchors if v < axis - STRAIGHT]
+    right = [(2 * axis - v, 2 * axis - f) for v, f in left]
+    return tuple(sorted([*left, (axis, axis), *right]))
 
 
 def _snap(v: float, scale: float, centre: bool) -> float:
@@ -133,7 +132,7 @@ def fields(glyph: Glyph, size: int) -> tuple[Field, Field]:
     cx, cy = _stems(glyph.fill + glyph.line)
     ex, ey = _stems(glyph.dot)
     xs = _anchors(cx, ex, scale)
-    if glyph.held:
+    if glyph.held and size == HELD:
         xs = _held(xs, _axis(glyph.fill + glyph.line + glyph.dot))
     return _field(xs), _field(_anchors(cy, ey, scale))
 
