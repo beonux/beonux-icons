@@ -15,7 +15,8 @@ model.
 | [uv](https://docs.astral.sh/uv/) | current | the locked environment (`uv.lock`) |
 | Node.js | 24 | `npx markdownlint-cli2` in `make lint` |
 | GTK 3 with PyGObject (system Python) | distro | `make gtk` only |
-| `rsvg-convert`, `magick` | distro | `make demo` and the private PNG review sheets only |
+| `rsvg-convert`, `magick` | distro | `make demo`, `make review` and the private PNG review sheets only |
+| LuaLaTeX (TeX Live) with `fontspec`, `tcolorbox`, `tikz`, `inter` and `jetbrainsmono-otf`; `pdftoppm` (poppler) | TeX Live 2026 | `make review` only ([docs/review/](docs/review/README.md)) |
 | lychee | current | `make linkcheck` only |
 
 `uv` installs everything else from `uv.lock`; each dependency and its
@@ -59,6 +60,9 @@ the network:
   icon's Symbol, `currentColor`, inert and listed in docs/WEB-GLYPHS.md;
   a Symbol and a theme mark with one meaning are one glyph object; the
   Design System's listed names resolve;
+- the review document (`tests/test_review.py`): marks inked per
+  surface, brand files filled without their style sheet, LaTeX escaping,
+  paging, and the flag numbers it quotes;
 - coverage: every name in `data/required-beonux.json`, and every non-brand
   reference name, resolves;
 - the logo icons carry the brand kit's outline exactly, in beonux Black
@@ -80,6 +84,7 @@ make sheets     # SVG contact sheets, Porcelain and Dusk, in docs/sheets/
 make web        # theme marks in build/web/ssg-themes/, web glyphs in build/web/glyphs/
 make context    # the icons in a mock bar, dock, Settings sidebar and 16 px file list
 make flags      # only the world flags, in build/web/flags/ (make web exports them too)
+make review     # the beonux Icons Review PDF in docs/review/, rebuilt from LaTeX (commit it)
 make install    # copy themes/ into ~/.local/share/icons
 make cache      # gtk-update-icon-cache for each theme
 ```

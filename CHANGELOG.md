@@ -46,11 +46,23 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   context of `beonux`. `make web` exports them to `build/web/flags/` with an
   index (`make flags` alone). The golden-ratio rules, usage for language
   selectors and every simplified emblem are in `docs/FLAGS.md`.
+- The beonux Icons Review, `docs/review/beonux-icons-review-0.0.2.pdf`:
+  the logo, the 30 theme marks and their inks, the 55 web glyphs and the
+  257 round flags on Porcelain and Dusk, in the Build Workbook 0.0.2's
+  format. `make review` rebuilds it, byte for byte, from the LuaLaTeX
+  class `docs/review/beonux-review.cls`, the document
+  `docs/review/beonux-icons-review.tex` and the pages `tools/review.py`
+  generates from `make web`; the cover's Fold wallpaper is fetched and
+  checked against a pinned SHA-256 ([docs/review/](docs/review/README.md)).
+- `brand/logo/` also holds the brand kit's avatars, wordmarks and
+  favicon, unchanged, for the review's logo page.
 
 ### Changed
 
 - AGENTS.md rule 6: the web subset (the theme marks and the web glyphs)
   goes to cloudcdn.pro with the README logo and the guideline figures.
+- AGENTS.md rules 4 and 6: the review PDF is the one committed binary,
+  and it goes to cloudcdn.pro with its cover image.
 - `scripts/check_svgs.py --web` (`make web-check`) allows the web
   subset's one style sheet, the exact `prefers-color-scheme` colour rule,
   and nothing else; the icon themes still allow none.

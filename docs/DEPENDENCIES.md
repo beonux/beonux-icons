@@ -31,6 +31,17 @@ Outside `uv.lock`, also approved on 2026-12-18: **markdownlint-cli2**
 (0.24.2, run with `npx` in `make lint`) and **lychee** (the link check,
 `make linkcheck` and CI).
 
+## Build-time system tools (never shipped)
+
+`make review` builds the review document ([docs/review/](review/README.md))
+with tools from the distribution, called as programs, never imported:
+**LuaLaTeX** from TeX Live (with `fontspec`, `tcolorbox`, `tikz`, and
+TeX Live's `inter` and `jetbrainsmono-otf` fonts), **rsvg-convert** (already
+used by `make guide-images` and `make demo`), **magick** (already used by
+`make demo`) and **pdftoppm** from poppler. No Python package is added; the
+generator uses the standard library. Neither `make check` nor CI runs
+`make review`.
+
 ## CI system packages
 
 Ubuntu's **libxml2-dev** and **libxslt1-dev**, installed only in the

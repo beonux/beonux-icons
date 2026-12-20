@@ -23,7 +23,7 @@ EPOCH   := $(shell git log -1 --format=%ct 2>/dev/null || echo 0)
 TAR     ?= $(shell command -v gtar 2>/dev/null || echo tar)
 
 .PHONY: help check all lint fmt test build themes-check coverage coverage-check inert web web-check reproducible dist sbom audit gtk linkcheck \
-        sheets guide-images context demo flags cache install clean
+        sheets guide-images context demo flags review cache install clean
 
 help: ## List the tasks
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -111,6 +111,29 @@ flags: ## Export only the world flags and their index to $(WEB)/flags/ (make web
 	rm -rf $(WEB)/flags
 	$(PY) -m beonux_icons.flags.web --out $(WEB)/flags
 	$(PY) scripts/check_svgs.py $(WEB)/flags
+
+REVIEW     := $(BUILD)/review
+REVIEW_PDF := docs/review/beonux-icons-review-$(VERSION).pdf
+LUALATEX   ?= lualatex
+# A local copy of the cover's Fold wallpaper, for an offline build; checked by SHA-256 like the download.
+FOLD       ?=
+# The review is dated by the commit that last changed pyproject.toml (the version), not by HEAD,
+# so committing the PDF does not change what make review builds.
+REVIEW_EPOCH := $(shell git log -1 --format=%ct -- pyproject.toml 2>/dev/null || echo 0)
+
+review: web ## The beonux Icons Review PDF in docs/review/ (LuaLaTeX, rsvg-convert, magick, pdftoppm)
+	rm -rf $(REVIEW)
+	$(PY) -m tools.review $(WEB) $(REVIEW) --version $(VERSION) --epoch $(REVIEW_EPOCH) $(if $(FOLD),--fold $(FOLD))
+	cd $(REVIEW) && for pass in 1 2 3; do \
+	  SOURCE_DATE_EPOCH=$(REVIEW_EPOCH) FORCE_SOURCE_DATE=1 TEXINPUTS=$(CURDIR)/docs/review//: \
+	  $(LUALATEX) -interaction=nonstopmode -halt-on-error -jobname=review \
+	    $(CURDIR)/docs/review/beonux-icons-review.tex > /dev/null \
+	  || { tail -n 30 review.log; exit 1; }; \
+	done
+	! grep -E "Missing character|Overfull" $(REVIEW)/review.log || { echo "review: fix the overflow or missing glyph above"; exit 1; }
+	cp $(REVIEW)/review.pdf $(REVIEW_PDF)
+	pdftoppm -png -r 192 -f 1 -l 1 -singlefile $(REVIEW_PDF) $(REVIEW)/review-cover-$(VERSION)
+	@echo "review: $(REVIEW_PDF) ($$(pdfinfo $(REVIEW_PDF) | sed -n 's/^Pages: *//p') pages); cover $(REVIEW)/review-cover-$(VERSION).png"
 
 sheets: ## SVG contact sheets, Porcelain and Dusk, in docs/sheets/
 	$(PY) -m tools.svgsheet docs/sheets/contact-sheet.svg --theme light
