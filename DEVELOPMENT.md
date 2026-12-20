@@ -70,6 +70,7 @@ found a bug there.
 ```sh
 make sheets     # SVG contact sheets, Porcelain and Dusk, in docs/sheets/
 make context    # the icons in a mock bar, dock, Settings sidebar and 16 px file list
+make flags      # the world flags for the web, in build/web/flags/ (docs/FLAGS.md)
 make install    # copy themes/ into ~/.local/share/icons
 make cache      # gtk-update-icon-cache for each theme
 ```

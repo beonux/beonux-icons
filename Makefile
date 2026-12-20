@@ -23,7 +23,7 @@ EPOCH   := $(shell git log -1 --format=%ct 2>/dev/null || echo 0)
 TAR     ?= $(shell command -v gtar 2>/dev/null || echo tar)
 
 .PHONY: help check all lint fmt test build themes-check coverage coverage-check inert reproducible dist sbom audit gtk linkcheck \
-        sheets guide-images context demo cache install clean
+        sheets guide-images context demo flags cache install clean
 
 help: ## List the tasks
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -97,6 +97,11 @@ REMAP := --remap 'https://github.com/sebastienrousseau/beonux-icons/blob/main/(.
 
 linkcheck: ## Check every link in the Markdown (network; config in lychee.toml)
 	lychee $(REMAP) '*.md' 'docs/**/*.md' 'brand/*.md'
+
+flags: ## Export the world flags (SVG only) and their index to $(BUILD)/web/flags/ for cloudcdn.pro
+	rm -rf $(BUILD)/web/flags
+	$(PY) -m beonux_icons.flags.web --out $(BUILD)/web/flags
+	$(PY) scripts/check_svgs.py $(BUILD)/web/flags
 
 sheets: ## SVG contact sheets, Porcelain and Dusk, in docs/sheets/
 	$(PY) -m tools.svgsheet docs/sheets/contact-sheet.svg --theme light
