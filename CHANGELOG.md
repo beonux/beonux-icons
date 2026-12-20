@@ -20,6 +20,11 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   part of `make check`, holds it to the inert-SVG rule.
 - `python3 -m tools.sheet marks` renders the marks for review.
 
+### Changed
+
+- AGENTS.md rule 6: the theme marks' web subset goes to cloudcdn.pro
+  with the README logo.
+
 ## [0.0.1] - 2026-12-18
 
 ### Added

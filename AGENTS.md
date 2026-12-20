@@ -26,8 +26,12 @@ these are the repository's own, and win where they are stricter.
    `make build` and commit it with the generator change (`make
    themes-check` fails otherwise). `docs/COVERAGE.md` is generated and
    checked; `docs/sheets/` is generated and not committed.
-6. **Only the logo goes to cloudcdn.pro.** The README logo is served from
-   there; the icons are served from this repository.
+6. **Only the logo and the web subset go to cloudcdn.pro.** The README
+   logo is served from there, and so is the theme marks' web subset that
+   `make web` exports to `build/web/ssg-themes/` (each mark's header logo
+   and favicon, SVG only; [docs/THEME-MARKS.md](docs/THEME-MARKS.md)).
+   The web subset is generated, never committed, and published by the
+   owner. The icon themes are served from this repository.
 7. **One drawing per meaning.** A second name for an icon is an alias in the
    catalogue, never a second drawing.
 8. **Design System first.** A rule here that differs from the Design
