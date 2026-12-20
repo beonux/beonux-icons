@@ -50,4 +50,6 @@ max-complexity = 10
 # Glyph tables are path data: long literal lines and many magic numbers by nature.
 "beonux_icons/glyphs/**" = ["E501", "PLR2004", "D1"]
 "beonux_icons/catalog/**" = ["E501", "D1"]
+# Flag tables are construction data: coordinates and colours from each flag's sheet.
+"beonux_icons/flags/table_*.py" = ["E501", "PLR2004"]
 "tests/**" = ["S101", "PLR2004", "D1"]
