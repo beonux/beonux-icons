@@ -22,15 +22,15 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 - `python3 -m tools.sheet marks` renders the marks for review.
 - Symbols for apps and websites, drawn by beonux: menu, heart, cart,
   payment card, bar and line charts, code, cloud, chat, flag, language,
-  branch, commit, merge, pull request, fork, document export and import,
-  send to, the checkbox and radio set, process completed, keyboard
-  brightness and agent, with the names each answers in the reference
-  themes as aliases. The cloud, card and conversation are the saas,
+  branch, commit, merge, pull request, fork, document import (the pair
+  of v0.0.2's document export), the checkbox and radio set (in
+  `checkbox-checked`'s frame), process completed and agent, with the
+  names each answers in the reference themes as aliases; v0.0.2's
+  export, keyboard brightness and send-to drawings take the reference
+  names too. The cloud, card and conversation are the saas,
   payments and consulting marks' drawings too.
-- The Design System's `send-to`, `checkbox-checked`, `document-export`,
-  `keyboard-brightness`, `caps-lock` and `agent` now resolve, as do
-  `close`, `rss`, `map-marker`, `dark-mode`, `light-mode` and
-  `chevron-*`.
+- The Design System's `agent` now resolves, as do `close`, `rss`,
+  `map-marker`, `dark-mode`, `light-mode` and `chevron-*`.
 - `make web` also exports 55 web glyphs to `build/web/glyphs/`:
   catalogue Symbols in `currentColor`, no tile, with `index.json`
   ([docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md)).
@@ -38,9 +38,52 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 ### Changed
 
 - AGENTS.md rule 6: the web subset (the theme marks and the web glyphs)
-  goes to cloudcdn.pro with the README logo.
+  goes to cloudcdn.pro with the README logo and the guideline figures.
+- `scripts/check_svgs.py --web` (`make web-check`) allows the web
+  subset's one style sheet, the exact `prefers-color-scheme` colour rule,
+  and nothing else; the icon themes still allow none.
 
-## [0.0.1] - 2026-12-18
+## [0.0.2] - 2026-12-19
+
+### Changed
+
+- **Breaking:** the themes take the Design Guidelines' names: `beonux`, `beonux-dark`,
+  `beonux-mono`, `beonux-tinted`, `beonux-<preset>` and each one's
+  `-dark` twin, in lower case. `Beonux-Mono` and `Beonux-Tinted` (Dusk)
+  are now `beonux-mono-dark` and `beonux-tinted-dark`. Choose the theme
+  again after updating.
+- Every theme falls back through Papirus, Adwaita and hicolor.
+- The beonux Design Guidelines 0.0.4 and Build Workbook 0.0.2, served
+  from cloudcdn.pro, are the source for every icon rule (`AGENTS.md`,
+  `README.md`, `docs/DESIGN-DELTA.md`); the Ceramic ink that differs from
+  the guide is recorded there as the owner's decision.
+
+### Added
+
+- Every name in the Design Guidelines' Icon name reference: the beonux
+  apps' IDs (`org.beonux.Files` and nine more), `caps-lock` and
+  `send-to` as aliases, and three new Symbols: `document-export`,
+  `keyboard-brightness` and `checkbox-checked`. 726 drawings and 1,377
+  aliases now answer 4,386 names.
+- Fuzzing: `fuzz/fuzz_check_svgs.py` fuzzes the inert-SVG check under
+  ClusterFuzzLite and Atheris on pull requests that touch it, and
+  `make check` replays its seed corpus (`fuzz/corpus/check_svgs/`).
+- The README shows the icons in use: a 20-second demo of someone using
+  beonux, from the launcher through Files, Terminal and Settings on the
+  niri strip to the control centre and the overview, in Dusk then
+  Porcelain (`make demo` renders it from the built themes with
+  `tools/demo.py`), and twelve guideline figures, each with a headline
+  and the reason behind it.
+
+### Fixed
+
+- The inert-SVG check (`scripts/check_svgs.py`) parses each file instead
+  of searching it, so it now rejects a namespace-prefixed `<s:script>`,
+  an entity that expands to markup, an animation that sets `href`, a
+  style sheet, an `<?xml-stylesheet?>` instruction and HTML elements,
+  which the old patterns let through. No built icon contained any.
+
+## [0.0.1] - 2026-12-19
 
 ### Added
 
@@ -49,23 +92,50 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   `Mono`, `Mono-Light`, `Tinted` and `Tinted-Light` appearances.
 - 723 drawings in the Design System's tiers: Ceramic app tiles, Settings
   badges, plate-less devices, folders, file sheets with a hue band,
-  emblems, full-colour status art and Symbols. 1,368 aliases make them
-  answer 4,358 names.
+  emblems, full-colour status art and Symbols. 1,365 aliases make them
+  answer 4,352 names.
 - Symbols shipped as filled outlines that GTK recolours, with the
   `success`, `warning` and `error` classes on status parts, and
   mirrored `-rtl` twins for directional icons.
 - Hand-tuned 16 and 24 px layouts: larger app glyphs, devices as Symbols,
   a keyline on file sheets.
+- Pixel fitting for Symbols at 16 and 24 px: every straight stroke sits
+  on a pixel centre, so a minus, an arrow or a window control renders
+  as one dark line instead of two grey ones.
+- A light rim in Dusk for tiles too dark to show their edge there: the
+  Terminal tile, the Appearance badge and the Mono and Tinted tiles.
+- Ceramic glyphs that hold 3:1 against the whole tile: amber and lime
+  take the dark `#2A303C` ink, and green and teal are a little deeper.
+- The beonux icon guidelines ([docs/guidelines/](docs/guidelines/README.md)):
+  principles, colour, Dark Mode, accessibility, right to left, each icon
+  type, sizes and naming, with figures drawn from the build
+  (`make guide-images`) and served from cloudcdn.pro.
+- An Apple HIG audit of the set ([docs/HIG-AUDIT.md](docs/HIG-AUDIT.md)),
+  with what it measured, what it fixed and what needs a decision.
 - The beonux logo as `start-here` and `distributor-logo`, from the
   brand kit 0.0.1, unchanged.
 - Conformance tests for the Design System: geometry, contrast, glyph
   rules, tiers, coverage, the logo.
 - Review tools: SVG contact sheets, in-context mock-ups, a real GTK 3
   check, and the coverage report.
+- The build gives the same bytes on x86-64 Linux and macOS: dashes are
+  cut at exact arc lengths (so every dash is the same length), the
+  knock-out simplifier breaks ties the same way everywhere, and each
+  symbolic outline lists its contours in a fixed order.
+- No two names in a context that differ only in case, so every theme
+  checks out on macOS and Windows: `org.gnome.ghex`, `thunar` and
+  `terminal` give way to `org.gnome.GHex`, `Thunar` and `Terminal`.
+- `Inherits=` names each parent once in the Mono Light and Tinted Light
+  themes.
 - The repository standards: one gate (`make check`), complexity and
   dependency baselines, an inert-SVG check, reproducible release
-  archives, CI, release and Scorecard workflows, and the governance and
-  security documents.
+  archives (packed with GNU tar, and failing if tar fails), CI, release
+  and Scorecard workflows, and the governance and security documents.
+- CodeQL static analysis of the Python and the workflows, on every pull
+  request, every push to `main` and weekly.
+- `SECURITY.md` records the Scorecard checks no code change can satisfy,
+  and why fuzzing does not apply.
 
-[Unreleased]: https://github.com/sebastienrousseau/beonux-icons/compare/v0.0.1...HEAD
+[Unreleased]: https://github.com/sebastienrousseau/beonux-icons/compare/v0.0.2...HEAD
+[0.0.2]: https://github.com/sebastienrousseau/beonux-icons/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/sebastienrousseau/beonux-icons/releases/tag/v0.0.1

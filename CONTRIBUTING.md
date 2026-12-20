@@ -11,8 +11,8 @@ accepted only when the owner has agreed to them first in an issue.
 
 ## Reporting a problem
 
-Open an issue with the icon name, the size, the theme (`Beonux`,
-`Beonux-Dark`, ...) and, if you can, a screenshot of where it looks wrong.
+Open an issue with the icon name, the size, the theme (`beonux`,
+`beonux-dark`, ...) and, if you can, a screenshot of where it looks wrong.
 Security problems go through [SECURITY.md](SECURITY.md), never an issue.
 
 ## Proposing a change

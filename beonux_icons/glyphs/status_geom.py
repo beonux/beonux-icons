@@ -15,6 +15,7 @@ and every core master emits those.
 
 from __future__ import annotations
 
+import bisect
 import itertools
 import math
 import re
@@ -23,6 +24,7 @@ from collections.abc import Callable, Iterable
 from .base import Glyph, _n
 
 Pt = tuple[float, float]
+TIE = 1e-9  # grid units: distances closer than this are equal (trig noise is ~1e-15)
 _TOKEN = re.compile(r"[MLHVCAZ]|-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?")
 _ARITY = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "A": 7, "Z": 0}
 
@@ -193,13 +195,18 @@ def flatten(d: str, step: float = 0.12) -> list[tuple[list[Pt], bool]]:
 
 
 def _simplify(pts: list[Pt], tol: float = 0.015) -> list[Pt]:
-    """Ramer-Douglas-Peucker: drop points the eye cannot see."""
+    """Ramer-Douglas-Peucker: drop points the eye cannot see.
+
+    Of points equally far from the chord (a symmetric arc has pairs), the
+    first is kept; ``TIE`` absorbs the last digit of the platform's
+    trigonometry, so every platform keeps the same one.
+    """
     if len(pts) < 3:
         return pts
     far, idx = 0.0, 0
     for i in range(1, len(pts) - 1):
         dist = seg_dist(pts[i], pts[0], pts[-1])
-        if dist > far:
+        if dist > far + TIE:
             far, idx = dist, i
     if far <= tol:
         return [pts[0], pts[-1]]
@@ -327,8 +334,20 @@ def knock(base: Glyph, over: Iterable[str], pad: float = 2.5) -> Glyph:
     return Glyph(tuple(fill), tuple(line), tuple(dot))
 
 
+def _at(pts: list[Pt], lens: list[float], s: float) -> Pt:
+    """The point at arc length ``s`` along a flattened path."""
+    i = min(max(bisect.bisect_left(lens, s), 1), len(lens) - 1)
+    span = lens[i] - lens[i - 1]
+    return _lerp(pts[i - 1], pts[i], (s - lens[i - 1]) / span if span else 0.0)
+
+
 def dashed(d: str, n: int, gap: float = 3.0) -> tuple[str, ...]:
-    """Any path as about n dashes of equal length (flattened)."""
+    """Any path as about n dashes of equal length (flattened).
+
+    Each dash starts and ends exactly at its arc length, so every dash is
+    the same length and the result does not depend on the last digit of
+    the platform's trigonometry.
+    """
     out: list[str] = []
     for pts, _ in flatten(d):
         lens = [0.0]
@@ -337,7 +356,7 @@ def dashed(d: str, n: int, gap: float = 3.0) -> tuple[str, ...]:
         unit = lens[-1] / n
         for i in range(n):
             lo, hi = i * unit + gap / 2, (i + 1) * unit - gap / 2
-            seg = [p for p, s in zip(pts, lens, strict=True) if lo <= s <= hi]
-            if len(seg) > 1:
-                out.append(_poly(seg))
+            if hi > lo:
+                inner = [p for p, s in zip(pts, lens, strict=True) if lo < s < hi]
+                out.append(_poly([_at(pts, lens, lo), *inner, _at(pts, lens, hi)]))
     return tuple(out)

@@ -135,7 +135,7 @@ class Web(unittest.TestCase):
             for name, svg in web.files(mark).items():
                 with self.subTest(file=name):
                     self.assertTrue(ET.fromstring(svg).tag.endswith("svg"))  # noqa: S314 - SVG this test made
-                    self.assertEqual(problems(svg), [])
+                    self.assertEqual(problems(svg, scheme=True), [])
 
     def test_logos_take_the_text_colour(self):
         mark = SSG["security"]

@@ -59,6 +59,11 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
+      # lxml (through picosvg) has no wheel for the pre-release Python yet, so
+      # it builds from source against these headers. Approved by the owner
+      # on 2026-12-19 (docs/DEPENDENCIES.md).
+      - if: matrix.prerelease
+        run: sudo apt-get update -q && sudo apt-get install -y -q libxml2-dev libxslt1-dev
       - run: make test
 
   build:

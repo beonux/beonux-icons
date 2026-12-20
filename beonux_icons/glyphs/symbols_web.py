@@ -14,16 +14,16 @@ Metaphors are beonux's own. Reference icon themes gave names only.
 
 from dataclasses import replace
 
-from .actions_kit import arrow, flip, head
+from .actions_kit import PAGE_CUT, badge_in, flip, head
 from .base import circ, g, poly, rect
 
 # --- menus and controls --------------------------------------------------------
 # Menu: three equal bars, the landscape keyline (view-list has bullets).
 OPEN_MENU = g(line=("M4.5 6.5H19.5", "M4.5 12H19.5", "M4.5 17.5H19.5"))
 
-# Checkbox and radio: the selection-mode box (checked) is the one checked
-# box; these share its frame and the one dash.
-_BOX = rect(4.5, 4.5, 15, 15, 3)
+# Checkbox and radio: actions/checkbox-checked is the one checked box;
+# these share its frame and the one dash.
+_BOX = rect(4.5, 4.5, 15, 15, 3.5)
 _DASH = "M8.5 12H15.5"
 CHECKBOX = g(fill=_BOX)
 CHECKBOX_MIXED = g(fill=_BOX, line=_DASH)
@@ -98,37 +98,12 @@ PULL_REQUEST = g(
     line=("M6.5 7.5V16.5", "M17.5 7.5C17.5 11.5 14.5 13.5 9.5 13.5", head(9.5, 13.5, 180, 2.5)),
 )
 
-# --- documents: the page with an opening in its side -----------------------------------
-# Export: an arrow leaves the page through its right side.
-DOCUMENT_EXPORT = g(
-    line=(
-        "M15.5 10V7.5L11.5 3.5H6.5A2 2 0 0 0 4.5 5.5V18.5A2 2 0 0 0 6.5 20.5H13.5A2 2 0 0 0 15.5 18.5V16",
-        poly(11.5, 3.5, 11.5, 7.5, 15.5, 7.5),
-        *arrow(9, 13, 20.5, 13),
-    )
-)
-# Import: an arrow enters the page through its left side.
-DOCUMENT_IMPORT = g(
-    line=(
-        "M8.5 10V5.5A2 2 0 0 1 10.5 3.5H15.5L19.5 7.5V18.5A2 2 0 0 1 17.5 20.5H10.5A2 2 0 0 1 8.5 18.5V16",
-        poly(15.5, 3.5, 15.5, 7.5, 19.5, 7.5),
-        *arrow(3.5, 13, 15, 13),
-    )
-)
-# Send to: an arrow lifts out of a box and goes on, to another app or device.
-SEND_TO = g(
-    fill=rect(3.5, 11.5, 9, 9, 2),
-    line=("M8 11.5V11A4.5 4.5 0 0 1 12.5 6.5H20", head(20, 6.5, 0)),
-)
+# --- documents --------------------------------------------------------------------------
+# Import: the opened page with an arrow entering its corner, the pair of
+# actions/document-export (an arrow leaving it), which beonux already draws.
+DOCUMENT_IMPORT = g(line=(*PAGE_CUT, *badge_in()))
 
 # --- status ----------------------------------------------------------------------------------
-# Keyboard brightness: the keyboard, a key row and the space bar, lit from above.
-KEYBOARD_BRIGHTNESS = g(
-    fill=rect(3.5, 11, 17, 9, 2.2),
-    line=("M9 17H15", "M12 3.5V6M6.2 5.2L7.6 7.2M17.8 5.2L16.4 7.2"),
-    dot=tuple(circ(x, 14, 0.8) for x in (7, 10, 14, 17)),
-    small=g(fill=rect(3.5, 11, 17, 9, 2.2), line=("M8.5 15.5H15.5", "M12 3.5V6.5M6 5.5L7.5 7.5M18 5.5L16.5 7.5")),
-)
 # Agent: the Design System's agent Symbol (Symbols sheet, p. 37): a small
 # prompt and the dot that says it is waiting. Measured from the sheet.
 AGENT = g(line=(poly(5.5, 11, 9, 14.25, 5.5, 17.5), "M11.5 17.5H15.5"), dot=circ(18.5, 9, 0.9))

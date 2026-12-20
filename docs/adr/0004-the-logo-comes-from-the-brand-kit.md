@@ -16,8 +16,8 @@ and 16 px, plus a symbolic icon.
 
 `brand/logo/` holds unchanged copies of the kit's files (kit 0.0.1).
 `beonux_icons/brand.py` only frames them in a square canvas, picks the
-kit's drawing for the size, and uses beonux Black in `Beonux` and beonux
-White in `Beonux-Dark`. The symbolic icons are the kit's file, byte for
+kit's drawing for the size, and uses beonux Black in `beonux` and beonux
+White in `beonux-dark`. The symbolic icons are the kit's file, byte for
 byte. A test checks that every built logo carries the kit's outline.
 
 ## Consequences

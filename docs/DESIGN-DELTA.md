@@ -1,5 +1,11 @@
 # Design delta: this generator and the Design System
 
+The sources are the [beonux Design Guidelines 0.0.4](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-design-guidelines-0.0.4.pdf) (Icons, Icon theme, Token reference, the
+Icon name reference) and the [beonux Build Workbook 0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf) (Build the icon themes). Checked
+against them on 2026-12-19: the tile, sheen, rim, glyph, glaze and shadow numbers, the hand-tuned 16, 24
+and 32 px sizes, the Symbol strokes, the build checks, the theme names and fallbacks, and every name in
+the Icon name reference (`tests/test_guide_names.py`). What still differs is listed below.
+
 The beonux Design System's Iconography section now records the tiers, recipes and
 tokens this generator uses (updated 2026-12-18: tiers, Settings badges, devices, documents,
 emblems, outlined Symbols with GTK status classes, third-party icons; tokens
@@ -11,12 +17,19 @@ where its own masters break its rules.
 
 - **Accent preset folders.** `palette.folder_colours()` derives folder colours for each
   `accent-preset-*` in OKLCH (hue rotated, chroma scaled, lightness offsets kept). The Design
-  System states the rule; the derived values are not tokens. `Beonux-<Preset>` themes change only
+  System states the rule; the derived values are not tokens. `beonux-<preset>` themes change only
   the folders, each with a `-Dark` twin.
 - **Symbols also answer their plain name.** `edit-copy` is the `edit-copy` Symbol in
   `text-primary`, for GTK 3 toolbars that ask for non-symbolic names.
 - **No "info" colour.** Information and question dialogs use `text-primary`.
 - **Open folder.** Used for `folder-open` and `folder-drag-accept`.
+- **Pixel fitting.** Symbols at 16 and 24 px move each straight stroke by up to half a pixel
+  onto a pixel centre (`beonux_icons/fit.py`). The stroke weights stay the Design System's.
+- **Dusk light rim.** A tile, Mono tile or Settings badge whose base reads below 1.5:1 on the
+  Dusk card gets a rim that is light all round (white 34%, 14%, 18%) in place of the
+  light-to-dark rim, because its shadow and dark lower edge vanish on a dark surface. Today
+  that is the Terminal tile (1.04:1), the Appearance badge and the Mono and Tinted tiles
+  (1.30:1). `palette.SILHOUETTE` and `render.DUSK_RIM`; the values must reach `tokens.json`.
 - **Theme marks on the web.** The static-site themes' logos
   ([THEME-MARKS.md](THEME-MARKS.md)) apply the Icons rules to a website:
   no tile, because the squircle means "this opens an app". The header logo
@@ -33,10 +46,14 @@ where its own masters break its rules.
   sheet render (p. 37), not taken from a Design System source file; replace
   it with the master when the Design System publishes one.
 
-## Open decisions for the owner
-
-- **Logo.** `start-here` and the About and greeter marks need the beonux logo. The Design
-  System says not to draw a placeholder, so `start-here` is left to fall back.
+- **Ceramic ink.** Owner decision 2026-12-19, kept against the Design Guidelines 0.0.4: every
+  Ceramic glyph reaches 3:1 on both stops of its tile, as the guide's own Accessibility rule asks
+  of symbols. The guide's hue map gives every tile but Settings a white glyph, with green
+  `#2DB37A` to `#157A4E` and teal `#1FB5C4` to `#0E7F8C`; white on amber is about 2:1. The next
+  edition should carry these values. Amber and lime keep their hues and take the `#2A303C` ink; green becomes
+  `#1CA971` to `#007146` and teal `#00A2B1` to `#006D7A` (OKLCH lightness -0.03 and -0.06),
+  with white ink. `palette.CERAMIC`, held by `tests/test_ceramic_ink.py`; the values must
+  reach `tokens.json`.
 
 ## Places where the Design System's own masters break a rule
 

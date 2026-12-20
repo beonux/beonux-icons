@@ -64,9 +64,14 @@ the network:
 - the logo icons carry the brand kit's outline exactly, in beonux Black
   and White only.
 
-There is no fuzz target: the generator reads only this repository's own
-sources and data, never input it does not control (see
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
+The generator reads only this repository's own sources and data (see
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)); the one parser of input it
+did not write is the inert-SVG check, `scripts/check_svgs.py`, which reads
+every built SVG. Its fuzz target, `fuzz/fuzz_check_svgs.py`, runs under
+ClusterFuzzLite with Atheris on pull requests that touch it
+(`.clusterfuzzlite/`). `make check` replays `fuzz/corpus/check_svgs/`
+through the same property without a fuzzer; add every input that once
+found a bug there.
 
 ## Looking at the icons
 

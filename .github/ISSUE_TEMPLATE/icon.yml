@@ -22,7 +22,7 @@ body:
     id: theme
     attributes:
       label: Theme
-      options: [Beonux, Beonux-Dark, an accent preset, Mono or Tinted]
+      options: [beonux, beonux-dark, an accent preset, Mono or Tinted]
     validations:
       required: true
   - type: input

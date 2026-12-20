@@ -206,4 +206,10 @@ KEYS = {
     "keyboard-caps-lock-off": g(fill=CAPS),
     "keyboard-num-lock": g(dot=(*KEYPAD, LIT)),
     "keyboard-num-lock-off": g(dot=KEYPAD),
+    # the keyboard backlight: the keyboard with three rays above it
+    "keyboard-brightness": g(
+        fill=rect(3.5, 11, 17, 9.5, 2),
+        line=("M8.5 17.5H15.5", "M12 3.5V6.5", "M6 5.1L7.6 7.6", "M18 5.1L16.4 7.6"),
+        dot=tuple(circ(x, 14.25, 0.9) for x in (7.5, 10.5, 13.5, 16.5)),
+    ),
 }

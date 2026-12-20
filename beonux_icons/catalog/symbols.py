@@ -1,12 +1,12 @@
 """Symbols for apps and websites: menus, commerce, charts, version control.
 
 The first batch of meanings the reference themes draw and beonux did not
-(the gap audit's P1 list), and the Design System's own names that were
-missing: ``send-to``, ``checkbox-checked`` and ``document-export``
-(Actions), ``keyboard-brightness`` and ``caps-lock`` (Status) and the
-``agent`` Symbol. Where beonux already drew the meaning, the entry points
-at that glyph (AGENTS.md rule 7): ``chart-bar`` is the chart document's
-mark, ``code`` the Editor's brackets, ``branch`` the gitg graph.
+(the gap audit's P1 list), and the Design System's ``agent`` Symbol.
+Where beonux already drew the meaning, the entry points at that glyph
+(AGENTS.md rule 7): ``chart-bar`` is the chart document's mark, ``code``
+the Editor's brackets, ``branch`` the gitg graph. ``document-export``,
+``keyboard-brightness``, ``checkbox-checked`` and ``send-to`` are the
+actions catalogue's (v0.0.2); this file only adds names they answer.
 
 Every name a meaning answers in the reference themes is an alias here
 (names only). Folder and colour-named variants are left for the folder
@@ -38,9 +38,7 @@ _ACTIONS: dict[str, tuple] = {
     "merge": (W.MERGE, "Merge", False),
     "pull-request": (W.PULL_REQUEST, "Pull request", False),
     "fork": (W.FORK, "Fork", False),
-    "document-export": (W.DOCUMENT_EXPORT, "Export", True),
     "document-import": (W.DOCUMENT_IMPORT, "Import", True),
-    "send-to": (W.SEND_TO, "Send to", True),
     "checkbox": (W.CHECKBOX, "Checkbox", False),
     "checkbox-mixed": (W.CHECKBOX_MIXED, "Checkbox, mixed", False),
     "radio": (W.RADIO, "Option", False),
@@ -52,7 +50,6 @@ ENTRIES: dict[str, dict[str, Icon]] = {
     "actions": {name: symbol(glyph, title, rtl=rtl) for name, (glyph, title, rtl) in _ACTIONS.items()},
     "status": {
         "process-completed": status(W.PROCESS_COMPLETED, "status-ok", "Completed"),
-        "keyboard-brightness": symbol(W.KEYBOARD_BRIGHTNESS, "Keyboard brightness"),
         "agent": symbol(W.AGENT, "Agent"),
     },
 }
@@ -79,7 +76,6 @@ _ANSWERS = {
         fork: activity-fork state-fork
         document-export: export document-export-table
         document-import: import albumfolder-importdir albumfolder-importimages
-        selection-mode: checkbox-checked
         checkbox-mixed: check-mixed
         radio: ornament-dot-unchecked choice-round
         radio-checked: ornament-dot-checked
@@ -89,13 +85,12 @@ _ANSWERS = {
         pan-end: chevron-right
         window-close: close cross dialog-close tab-close
         mark-location: map-marker
+        keyboard-brightness: input-keyboard-brightness notification-keyboard-brightness keyboard-brightness-high
+            keyboard-brightness-medium
     """,
     "status": """
         process-completed: check-round-outline checked-completed task-complete test-pass answer-correct state-ok
             data-success
-        keyboard-brightness: input-keyboard-brightness notification-keyboard-brightness keyboard-brightness-high
-            keyboard-brightness-medium
-        actions/keyboard-caps-lock: caps-lock
         weather-clear-night: dark-mode
         weather-clear: light-mode
     """,

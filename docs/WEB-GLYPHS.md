@@ -58,7 +58,7 @@ to a visible label is decoration: give it `aria-hidden="true"`.
 | `chevron-right` | `actions/pan-end` | Chevron right |
 | `external-link` | `actions/external-link` | External link |
 | `checkbox` | `actions/checkbox` | Checkbox |
-| `checkbox-checked` | `actions/selection-mode` | Checkbox checked |
+| `checkbox-checked` | `actions/checkbox-checked` | Checkbox checked |
 | `checkbox-mixed` | `actions/checkbox-mixed` | Checkbox mixed |
 | `radio` | `actions/radio` | Radio |
 | `radio-checked` | `actions/radio-checked` | Radio checked |
@@ -69,7 +69,7 @@ to a visible label is decoration: give it `aria-hidden="true"`.
 | `language` | `actions/language` | Language |
 | `copy` | `actions/edit-copy` | Copy |
 | `share` | `actions/share` | Share |
-| `send-to` | `actions/send-to` | Send to |
+| `send-to` | `actions/document-send` | Send to |
 | `download` | `actions/document-save` | Download |
 | `upload` | `actions/upload` | Upload |
 | `export` | `actions/document-export` | Export |

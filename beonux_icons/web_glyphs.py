@@ -39,7 +39,7 @@ GLYPHS: dict[str, str] = {
     "chevron-right": "actions/pan-end",
     "external-link": "actions/external-link",
     "checkbox": "actions/checkbox",
-    "checkbox-checked": "actions/selection-mode",
+    "checkbox-checked": "actions/checkbox-checked",
     "checkbox-mixed": "actions/checkbox-mixed",
     "radio": "actions/radio",
     "radio-checked": "actions/radio-checked",
@@ -51,7 +51,7 @@ GLYPHS: dict[str, str] = {
     # actions
     "copy": "actions/edit-copy",
     "share": "actions/share",
-    "send-to": "actions/send-to",
+    "send-to": "actions/document-send",
     "download": "actions/document-save",
     "upload": "actions/upload",
     "export": "actions/document-export",
