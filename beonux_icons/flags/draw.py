@@ -1,10 +1,10 @@
 """Flag drawing primitives on the flag field.
 
-Every flag is drawn on one field, ``W`` by ``H`` (32 by 24, the beonux
-4:3 flag shape), from the facts of its construction sheet: stripe
-ratios, cross and saltire widths, star sizes and positions, each scaled
-from the official proportions to the 4:3 field (stripes and bands
-stretch; stars, discs and emblems keep their shape). Each primitive
+Every flag is drawn on one field, ``W`` by ``H`` (22 by 22 grid units,
+the square of the round flag), from the facts of its construction sheet:
+stripe ratios, cross and saltire widths, colours, recomposed for the
+circle on the golden ladder of ``golden.py`` (stripes and bands fill the
+square; stars, discs and emblems keep their shape). Each primitive
 returns a list of SVG elements in field units; a flag is their sum.
 """
 
@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import math
 
-W, H = 32.0, 24.0
+from .golden import MIN_BAND, SECTION, D
+
+W = H = D
 Parts = list[str]
 
 
@@ -64,9 +66,20 @@ def ellipse(c: str, cx: float, cy: float, rx: float, ry: float) -> Parts:
 
 
 def _weights(count: int, weights: tuple[float, ...] | None) -> list[float]:
+    """Each stripe's share of the diameter; a stripe thinner than MIN_BAND is widened to it, the rest shrink to fit.
+
+    Equal stripes too many for the floor (Malaysia's 14) stay equal.
+    """
     ws = list(weights) if weights else [1.0] * count
     total = sum(ws)
-    return [w / total for w in ws]
+    shares = [w / total for w in ws]
+    floor = MIN_BAND / D
+    thin = [s < floor for s in shares]
+    if any(thin) and not all(thin):
+        rest = sum(s for s, t in zip(shares, thin, strict=True) if not t)
+        spare = 1 - floor * sum(thin)
+        shares = [floor if t else s * spare / rest for s, t in zip(shares, thin, strict=True)]
+    return shares
 
 
 def hs(*colours: str, w: tuple[float, ...] | None = None) -> Parts:
@@ -96,11 +109,11 @@ def cross(c: str, x: float, t: float, y: float = H / 2, tv: float | None = None)
 def nordic(field_c: str, *crosses: tuple[str, float]) -> Parts:
     """A Nordic cross flag: (colour, width in field units) from outer to inner.
 
-    The upright sits at 3/8 of the width, the bar on the middle.
+    The upright sits on the golden section of the diameter, the bar on the middle.
     """
     out = field(field_c)
     for c, t in crosses:
-        out += cross(c, W * 0.375, t)
+        out += cross(c, SECTION, t)
     return out
 
 
@@ -180,3 +193,9 @@ def turn(parts: Parts, deg: float, cx: float, cy: float) -> Parts:
 def mirror(parts: Parts) -> Parts:
     """Parts mirrored left to right across the field."""
     return [f'<g transform="translate({n(W)} 0) scale(-1 1)">{"".join(parts)}</g>']
+
+
+def recentre(parts: Parts, cx: float, cy: float, radius: float) -> Parts:
+    """Parts drawn around (cx, cy) within `radius`, moved into an emblem's 20-unit box (golden.place)."""
+    s = 10 / radius
+    return [f'<g transform="scale({s:.4g}) translate({n(-cx)} {n(-cy)})">{"".join(parts)}</g>']

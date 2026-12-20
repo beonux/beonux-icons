@@ -1,22 +1,24 @@
-"""Flags T to Z, and the flags that are not countries (docs/FLAGS.md)."""
+"""Flags T to Z, and the flags that are not countries, composed in the circle (docs/FLAGS.md)."""
 
 from __future__ import annotations
 
 import math
 
 from . import emblems as e
-from .common import FLY_X, FLY_Y, blue_ensign, canton, union
+from .common import blue_ensign, union
 from .draw import (
     H,
     W,
     band,
     box,
+    canton,
     crescent,
     disc,
     field,
     hoist_triangle,
     hs,
     poly,
+    recentre,
     ring,
     saltire,
     star,
@@ -24,85 +26,88 @@ from .draw import (
     sun,
     vs,
 )
+from .golden import SECTION, C, g, place, r
 
 WH, BK = "#FFFFFF", "#000000"
+U = 20  # an emblem's box: drawn centred on (0, 0), 20 units across (golden.place)
 
 
 def _tc():
-    badge = e.shield("#FFD100", FLY_X, FLY_Y + 0.6, 9.4) + disc("#F4A6B7", FLY_X - 1.2, FLY_Y - 1.6, 1.2)
-    badge += box("#E86B1F", FLY_X + 0.6, FLY_Y - 2.8, 1.2, 2.8) + box("#3A8E3A", FLY_X - 0.3, FLY_Y + 0.8, 0.8, 3.4)
-    return blue_ensign(badge)
+    badge = e.shield("#FFD100", 0, 0, U) + disc("#F4A6B7", -3.2, -3.4, 2.4)
+    badge += box("#E86B1F", 1.8, -6.4, 2.6, 6.2) + box("#3A8E3A", -1.0, 0.6, 2.0, 6.6)
+    badge += box("#3A8E3A", -3.4, 1.8, 2.4, 1.4) + box("#3A8E3A", 1.0, 2.8, 2.4, 1.4)
+    return blue_ensign(place(badge, 2, 0, 2))
 
 
 def _tf():
-    blue = "#002395"
-    out = field(blue) + box(WH, 0, 0, W * 0.42, H * 0.42) + canton(vs("#002395", WH, "#ED2939"), 0.5, 0.5, 0.375)
+    blue, red = "#002395", "#ED2939"
+    out = field(blue) + box(WH, 0, 0, C, C) + canton(vs(blue, WH, red), 0, 0, (C - 1.2) / W)
+    arc = []
     for i in range(5):
         a = math.radians(200 + i * 35)
-        out += star(WH, W * 0.68 + 5.4 * math.cos(a), H * 0.55 + 5.4 * math.sin(a), 1.0)
-    return out
+        arc += star(WH, 8 * math.cos(a), 2 + 8 * math.sin(a), 1.9)
+    return out + place(arc, 2, 1, 2)
 
 
 def _tg():
     green, yel = "#006A4E", "#FFCE00"
-    out = hs(green, yel, green, yel, green)
-    return out + box("#D21034", 0, 0, H * 0.6, H * 0.6) + star(WH, H * 0.3, H * 0.3, 3.2)
+    out = hs(green, yel, green, yel, green) + box("#D21034", 0, 0, H * 0.6, H * 0.6)
+    return out + place(star(WH, 0, 0, 10), -2, -2, 2)
 
 
 def _tj():
     gold = "#F8C300"
-    out = hs("#CC0000", WH, "#006600", w=(2, 3, 2)) + e.crown(gold, W / 2, H / 2 + 0.6, 3)
+    emblem = e.crown(gold, 0, 2.6, 9)
     for i in range(7):
-        a = math.radians(200 + i * 23.3)
-        out += star(gold, W / 2 + 3.6 * math.cos(a), H / 2 + 1 + 3.6 * math.sin(a), 0.6)
-    return out
+        a = math.radians(198 + i * 24)
+        emblem += star(gold, 7.4 * math.cos(a), 3 + 7.4 * math.sin(a), 1.4)
+    return hs("#CC0000", WH, "#006600", w=(2, 3, 2)) + place(emblem, 0, 0, 2)
 
 
 def _tk():
     blue, yel = "#00247D", "#FED100"
-    out = field(blue) + e.southern_cross(WH, W * 0.16, H * 0.42, H * 0.7, k=5, small=False)
-    hull = f"M{W * 0.3} {H * 0.72}Q{W * 0.62} {H * 0.88} {W * 0.92} {H * 0.6}L{W * 0.86} {H * 0.74}Q{W * 0.6} {H * 0.96} {W * 0.3} {H * 0.72}Z"
-    return [*out, f'<path fill="{yel}" d="{hull}"/>']
+    out = field(blue) + place(e.southern_cross(WH, 0, 0, 24, k=5, small=False), -1, -1, 1)
+    hull = [f'<path fill="{yel}" d="M-10 2.4Q0 8.4 10 -0.2L8.4 4Q0 11 -10 2.4Z"/>']
+    return out + place(hull, 1, 1, 1)
 
 
 def _tl():
     red, yel = "#DC241F", "#FFC726"
-    out = field(red) + hoist_triangle(yel, W / 2) + hoist_triangle(BK, W / 3)
-    return out + star(WH, W * 0.11, H / 2, 2.8, rot=-30)
+    out = field(red) + hoist_triangle(yel, g(1)) + hoist_triangle(BK, SECTION)
+    return out + place(star(WH, 0, 0, 10), -3, 0, 3, turn=-30)
 
 
 def _tm():
-    green, red = "#00843D", "#D22630"
-    out = field(green) + box(red, W * 0.12, 0, W * 0.18, H)
+    green, red, gold = "#00843D", "#D22630", "#F2A900"
+    out = field(green) + box(red, g(-3), 0, r(2), H)
+    mid = g(-3) + r(2) / 2
     for i in range(5):
-        y = H * (i + 0.5) / 5
-        out += poly("#F2A900", (W * 0.21, y - 1.6), (W * 0.27, y), (W * 0.21, y + 1.6), (W * 0.15, y))
-    out += crescent(WH, W * 0.42, H * 0.25, 2.8, 1.0, 2.4)
-    return out + [
-        s
-        for dx, dy in ((2.8, -2), (4.2, -0.6), (4.2, 1.2), (2.8, 2.4), (5.6, 0.3))
-        for s in star(WH, W * 0.42 + dx, H * 0.25 + dy, 0.6)
-    ]
+        y = 3.4 + i * 3.8
+        out += poly(gold, (mid, y - 1.6), (mid + 1.4, y), (mid, y + 1.6), (mid - 1.4, y))
+    emblem = crescent(WH, -4, 0, 7.4, 2.6, 6.2)
+    for dx, dy in ((2.4, -5), (5.4, -3), (6.6, 0.2), (5.4, 3.4), (2.4, 5.4)):
+        emblem += star(WH, dx, dy, 1.6)
+    return out + place(emblem, 1, -2, 2)
 
 
 def _tn():
     red = "#E70013"
-    out = field(red) + disc(WH, W / 2, H / 2, 6) + crescent(red, W / 2 - 0.4, H / 2, 4.4, 1.2, 3.6)
-    return out + star(red, W / 2 + 1.4, H / 2, 2.4, rot=-18)
+    emblem = disc(WH, 0, 0, 10) + crescent(red, -0.8, 0, 7.4, 2.0, 6.0) + star(red, 2.4, 0, 4.0, rot=-18)
+    return field(red) + place(emblem, 0, 0, 1)
 
 
 def _tr():
-    out = field("#E30A17") + crescent(WH, W / 3, H / 2, H / 4, H / 16, H / 5)
-    return out + star(WH, W / 3 + 0.36 * H, H / 2, H / 8, rot=-90)
-
-
-def _tt():
-    return field("#DA1A35") + band(WH, 0, 0, W, H, 8.4) + band(BK, 0, 0, W, H, 6.2)
+    G = 27.2  # the flag height in the emblem's units, from the construction sheet
+    x0 = -0.1175 * G
+    emblem = crescent(WH, x0, 0, 0.25 * G, 0.0625 * G, 0.2 * G)
+    emblem += star(WH, x0 + 0.36 * G, 0, 0.125 * G, rot=-90)
+    return field("#E30A17") + place(emblem, -1, 0, 1)
 
 
 def _tv():
     sky, yel = "#009FCA", "#FFCE00"
     out = field(sky) + canton(union())
+    stars: list[str] = []
     for x, y in (
         (18.2, 19.6),
         (20.4, 17.2),
@@ -114,186 +119,161 @@ def _tv():
         (29.2, 4.4),
         (30.0, 8.2),
     ):
-        out += star(yel, x, y, 1.15)
-    return out
+        stars += star(yel, x, y, 1.6)
+    return out + place(recentre(stars, 24.2, 12.6, 9.8), 1, 0, 1)
 
 
 def _tw():
     blue = "#000095"
-    out = field("#FE0000") + box(blue, 0, 0, W / 2, H / 2) + sun(WH, W / 4, H / 4, 2.4, 12, 4.4)
-    return out + ring(blue, W / 4, H / 4, 2.25, 0.4)
+    emblem = sun(WH, 0, 0, 5.2, 12, 9.4) + ring(blue, 0, 0, 5.0, 0.9)
+    return field("#FE0000") + box(blue, 0, 0, C, C) + place(emblem, -2, -2, 2)
 
 
 def _tz():
     green, blue, yel = "#1EB53A", "#00A3DD", "#FCD116"
     out = poly(green, (0, 0), (W, 0), (0, H)) + poly(blue, (W, 0), (W, H), (0, H))
-    return out + band(yel, 0, H, W, 0, 7.4) + band(BK, 0, H, W, 0, 5.2)
+    return out + band(yel, 0, H, W, 0, 6.8) + band(BK, 0, H, W, 0, 4.8)
 
 
 def _ug():
-    out = hs(BK, "#FCDC04", "#D90000", BK, "#FCDC04", "#D90000") + disc(WH, W / 2, H / 2, 5)
-    body = poly(
-        "#9CA69C",
-        (W / 2 - 2.4, H / 2 + 0.6),
-        (W / 2 + 0.6, H / 2 - 3),
-        (W / 2 + 2.2, H / 2 - 2.4),
-        (W / 2 + 1, H / 2 + 1.4),
-    )
-    legs = box(BK, W / 2 - 0.6, H / 2 + 1, 0.4, 3) + box(BK, W / 2 + 0.4, H / 2 + 1, 0.4, 3)
-    return (
-        out
-        + body
-        + legs
-        + disc("#D90000", W / 2 + 1.4, H / 2 - 3.2, 0.6)
-        + disc("#FCDC04", W / 2 + 1.0, H / 2 - 3.9, 0.6)
-    )
+    crane = disc(WH, 0, 0, 10) + poly("#9CA69C", (-6, 3), (0.4, -3.4), (4.2, -2.6), (2, 3.6))
+    crane += band("#9CA69C", 0.8, -2.6, 2.4, -6.8, 1.6) + disc("#9CA69C", 2.6, -7.2, 1.5)
+    crane += disc("#FCDC04", 1.4, -8.6, 1.2) + disc("#D90000", 3.6, -6.2, 0.8)
+    crane += poly("#9CA69C", (3.8, -7.8), (6.2, -7.2), (3.8, -6.6))
+    crane += box(BK, -1.2, 2.8, 0.9, 6.0) + box(BK, 0.8, 2.8, 0.9, 6.0)
+    return hs(BK, "#FCDC04", "#D90000", BK, "#FCDC04", "#D90000") + place(crane, 0, 0, 2)
 
 
 def _us():
     red, blue = "#B22234", "#3C3B6E"
     out = hs(*([red, WH] * 6 + [red]))
-    cw, ch = W * 0.4, H * 7 / 13
-    out += box(blue, 0, 0, cw, ch)
-    for row in range(9):
-        cols = 6 if row % 2 == 0 else 5
+    ch = H * 7 / 13
+    out += box(blue, 0, 0, C, ch)
+    for row in range(5):
+        cols = 4 if row % 2 == 0 else 3
         for col in range(cols):
-            x = cw * (col * 2 + 1 + (row % 2)) / 12
-            out += star(WH, x, ch * (row + 1) / 10, 0.48)
+            x = C * (col * 2 + 1 + (row % 2)) / 8
+            y = ch * (row + 0.75) / 5.5
+            if math.hypot(x - C, y - C) + 1.0 <= 10.2:
+                out += star(WH, x, y, 0.85)
     return out
 
 
 def _uy():
     blue = "#0038A8"
-    out = hs(*([WH, blue] * 4 + [WH]))
     s = H * 5 / 9
-    return out + box(WH, 0, 0, s, s) + sun("#FCD116", s / 2, s / 2, 2.0, 16, 4.2)
+    out = hs(*([WH, blue] * 4 + [WH])) + box(WH, 0, 0, s, s)
+    return out + place(sun("#FCD116", 0, 0, 4.8, 16, 10), -2, -2, 2)
 
 
 def _uz():
     blue, red, green = "#0099B5", "#CE1126", "#1EB53A"
-    out = hs(blue, red, WH, red, green, w=(31, 1, 30, 1, 31)) + crescent(WH, 5.4, 4.0, 2.8, 1.0, 2.4)
+    out = hs(blue, red, WH, red, green, w=(31, 1, 30, 1, 31))
+    emblem = crescent(WH, -5.6, 0, 4.4, 1.5, 3.7)
     for i, row in enumerate((3, 4, 5)):
         for j in range(row):
-            out += star(WH, 13.0 - j * 1.6, 2.2 + i * 1.6, 0.55)
-    return out
+            emblem += star(WH, 9.0 - j * 2.6, -3.0 + i * 3.0, 1.2)
+    return out + place(emblem, 0, -3, 2)
 
 
 def _va():
     yel, gold, silver = "#FFE000", "#D4A017", "#B4B4B4"
-    cx, cy = W * 0.75, H * 0.58
-    out = (
-        vs(yel, WH)
-        + band(gold, cx - 4, cy + 4, cx + 4, cy - 4, 1.0)
-        + band(silver, cx - 4, cy - 4, cx + 4, cy + 4, 1.0)
-    )
-    out += poly(
-        silver, (cx - 2.2, cy - 3), (cx + 2.2, cy - 3), (cx + 1.6, cy - 7.4), (cx, cy - 8.6), (cx - 1.6, cy - 7.4)
-    )
-    return out + box(gold, cx - 2, cy - 5.6, 4, 0.6) + box(gold, cx - 1.8, cy - 4.2, 3.6, 0.6)
+    emblem = band(gold, -7.6, 9.4, 7.6, -2.6, 2.8) + band(silver, -7.6, -2.6, 7.6, 9.4, 2.8)
+    emblem += poly(silver, (-4.6, -0.8), (4.6, -0.8), (3.6, -8), (0, -10), (-3.6, -8))
+    emblem += box(gold, -4.2, -6.4, 8.4, 1.4) + box(gold, -4.4, -3.6, 8.8, 1.4)
+    return vs(yel, WH) + place(emblem, 2, 0, 2)
 
 
 def _vc():
-    out = vs("#0072C6", "#FCD116", "#009E60", w=(1, 2, 1))
-    for dx, dy in ((-2.6, -2.2), (2.6, -2.2), (0, 2.6)):
-        out += poly(
-            "#009E60",
-            (W / 2 + dx, H / 2 + dy - 3),
-            (W / 2 + dx + 1.8, H / 2 + dy),
-            (W / 2 + dx, H / 2 + dy + 3),
-            (W / 2 + dx - 1.8, H / 2 + dy),
-        )
-    return out
+    green = "#009E60"
+    emblem: list[str] = []
+    for dx, dy in ((-4.4, -3.8), (4.4, -3.8), (0, 4.0)):
+        emblem += poly(green, (dx, dy - 5.6), (dx + 3.2, dy), (dx, dy + 5.6), (dx - 3.2, dy))
+    return vs("#0072C6", "#FCD116", green, w=(1, 2, 1)) + place(emblem, 0, 0, 2)
 
 
 def _ve():
-    out = hs("#FFCC00", "#00247D", "#CF142B")
+    arc: list[str] = []
     for i in range(8):
-        a = math.radians(180 + 12 + i * (156 / 7))
-        out += star(WH, W / 2 + 5 * math.cos(a), H * 0.62 + 5 * math.sin(a), 0.9)
-    return out
+        a = math.radians(200 + i * 20)
+        arc += star(WH, 9 * math.cos(a), 6 + 9 * math.sin(a), 1.5)
+    return hs("#FFCC00", "#00247D", "#CF142B") + place(arc, 0, 0, 1)
 
 
 def _vg():
-    badge = (
-        e.shield("#00A650", FLY_X, FLY_Y + 0.6, 9.4)
-        + box(WH, FLY_X - 0.6, FLY_Y - 2.8, 1.2, 5)
-        + disc(WH, FLY_X, FLY_Y - 3.4, 0.8)
-    )
-    return blue_ensign(
-        badge + [d for dx in (-2.4, 2.4) for dy in (-2, 0, 2) for d in disc("#F2C200", FLY_X + dx, FLY_Y + dy, 0.45)]
-    )
+    badge = e.shield("#00A650", 0, 0, U) + box(WH, -1.2, -4.6, 2.4, 9.4) + disc(WH, 0, -6.2, 1.8)
+    badge += [d for dx in (-4.8, 4.8) for dy in (-3.6, 0, 3.6) for d in disc("#F2C200", dx, dy, 1.0)]
+    return blue_ensign(place(badge, 2, 0, 2))
 
 
 def _vi():
-    out = field(WH) + e.eagle("#F2C200", W / 2, H / 2, 12)
-    return out + e.shield("#002868", W / 2, H / 2 + 0.6, 4.4) + box("#BF0A30", W / 2 - 1.76, H / 2, 3.52, 2.4)
+    emblem = e.eagle("#F2C200", 0, 0, U) + e.shield("#BF0A30", 0, 1.6, 8.4)
+    emblem += box(WH, -1.0, -1.6, 0.9, 7.2) + box(WH, 1.1, -1.6, 0.9, 6.8) + box("#002868", -3.36, -2.6, 6.72, 2.6)
+    return field(WH) + place(emblem, 0, 0, 1)
 
 
 def _vu():
     red, green, yel = "#D21034", "#009543", "#FDCE12"
+    pall = f"M-1 -1L{C} {C}L-1 {H + 1}M{C} {C}H{W + 1}"
     out = hs(red, green)
-    out += [
-        f'<path fill="none" stroke="{yel}" stroke-width="5" stroke-linejoin="miter" d="M0 0L{W * 0.4} {H / 2}L0 {H}M{W * 0.4} {H / 2}H{W}"/>'
-    ]
-    out += [
-        f'<path fill="none" stroke="{BK}" stroke-width="3.4" stroke-linejoin="miter" d="M-1 -1L{W * 0.4} {H / 2}L-1 {H + 1}M{W * 0.4} {H / 2}H{W}"/>'
-    ]
-    out += poly(BK, (0, 2.2), (W * 0.33, H / 2), (0, H - 2.2))
-    return out + ring(yel, W * 0.12, H / 2, 2.4, 0.8) + band(yel, W * 0.08, H / 2 + 1.4, W * 0.17, H / 2 - 1.4, 0.6)
+    out.append(f'<path fill="none" stroke="{yel}" stroke-width="4.6" stroke-linejoin="miter" d="{pall}"/>')
+    out.append(f'<path fill="none" stroke="{BK}" stroke-width="3.2" stroke-linejoin="miter" d="{pall}"/>')
+    out += poly(BK, (0, 1.6), (C - 1.6, C), (0, H - 1.6))
+    tusk = [f'<path fill="none" stroke="{yel}" stroke-width="2.6" stroke-linecap="round" d="M5.4 -6A8 8 0 1 0 7.4 3"/>']
+    tusk += band(green, -3.6, 3.6, 3.6, -3.6, 1.6) + band(green, -3.6, -3.6, 3.6, 3.6, 1.6)
+    return out + place(tusk, -3, 0, 3)
 
 
 def _ws():
     blue = "#002B7F"
-    out = field("#CE1126") + box(blue, 0, 0, W / 2, H / 2)
-    for x, y, r in ((8, 2.2, 1.2), (5, 5.4, 1.1), (11, 4.6, 1.1), (8, 9.4, 1.3), (9.6, 6.6, 0.6)):
-        out += star(WH, x, y, r)
-    return out
+    stars: list[str] = []
+    for x, y, s in ((8, 2.2, 1.4), (5, 5.4, 1.3), (11, 4.6, 1.3), (8, 9.4, 1.5), (9.6, 6.6, 0.8)):
+        stars += star(WH, x, y, s)
+    return field("#CE1126") + box(blue, 0, 0, C, C) + place(recentre(stars, 8, 5.8, 5.2), -2, -2, 2)
 
 
 def _za():
     red, blue, green, yel = "#E03C31", "#001489", "#007749", "#FFB81C"
-    xc = W * 0.4
-    pall = f"M-2 -1.5L{xc} {H / 2}L-2 {H + 1.5}M{xc} {H / 2}H{W + 1}"
+    xc = SECTION
+    pall = f"M-2 -2L{xc} {C}L-2 {H + 2}M{xc} {C}H{W + 1}"
     out = hs(red, blue)
-    out += [f'<path fill="none" stroke="{WH}" stroke-width="8" stroke-linejoin="miter" d="{pall}"/>']
-    out += [f'<path fill="none" stroke="{green}" stroke-width="4.8" stroke-linejoin="miter" d="{pall}"/>']
-    return (
-        out + poly(yel, (0, 3.0), (W * 0.31, H / 2), (0, H - 3.0)) + poly(BK, (0, 4.8), (W * 0.25, H / 2), (0, H - 4.8))
-    )
+    out.append(f'<path fill="none" stroke="{WH}" stroke-width="7.2" stroke-linejoin="miter" d="{pall}"/>')
+    out.append(f'<path fill="none" stroke="{green}" stroke-width="4.4" stroke-linejoin="miter" d="{pall}"/>')
+    return out + poly(yel, (0, 2.6), (xc - 2.9, C), (0, H - 2.6)) + poly(BK, (0, 4.4), (xc - 5.0, C), (0, H - 4.4))
 
 
 def _zm():
-    green = "#198A00"
-    out = field(green) + vs("#DE2010", BK, "#EF7D00") + []
-    out = field(green) + box("#DE2010", W * 0.75, H * 0.375, W / 12, H * 0.625)
-    out += box(BK, W * 0.75 + W / 12, H * 0.375, W / 12, H * 0.625) + box(
-        "#EF7D00", W * 0.75 + W / 6, H * 0.375, W / 12, H * 0.625
-    )
-    return out + e.eagle("#EF7D00", W * 0.875, H * 0.2, 5.2)
+    out = field("#198A00")
+    for i, c in enumerate(("#DE2010", BK, "#EF7D00")):
+        out += box(c, g(2) - 3.3 + i * 2.2, C, 2.2, H)
+    return out + place(e.eagle("#EF7D00", 0, 0, U), 2, -2, 2)
 
 
 def _zw():
     green, yel, red = "#319208", "#FFD200", "#DE2010"
     out = hs(green, yel, red, BK, red, yel, green)
-    out += poly(BK, (0, 0), (W * 0.48, H / 2), (0, H)) + poly(WH, (0, 0.9), (W * 0.45, H / 2), (0, H - 0.9))
-    return out + star(red, W * 0.15, H / 2, 3.4) + e.eagle(yel, W * 0.15, H / 2, 3.8)
+    out += poly(BK, (0, -1), (C, C), (0, H + 1)) + poly(WH, (0, 0.6), (C - 1.6, C), (0, H - 0.6))
+    return out + place(star(red, 0, 0, 10) + e.eagle(yel, 0, 0.6, 9), -3, 0, 3)
 
 
 def _un():
-    blue = "#009EDB"
-    cx, cy = W / 2, H / 2
-    out = field(blue) + e.wreath(WH, cx, cy, 6.2, 1.1) + ring(WH, cx, cy, 4.2, 0.55) + ring(WH, cx, cy, 2.4, 0.5)
-    out += box(WH, cx - 0.25, cy - 4.4, 0.5, 8.8) + box(WH, cx - 4.4, cy - 0.25, 8.8, 0.5)
-    return out + band(WH, cx - 3, cy - 3, cx + 3, cy + 3, 0.45) + band(WH, cx - 3, cy + 3, cx + 3, cy - 3, 0.45)
+    emblem = e.wreath(WH, 0, 0, 8.8, 1.8) + ring(WH, 0, 0, 5.6, 1.1) + ring(WH, 0, 0, 2.4, 1.1)
+    emblem += box(WH, -0.55, -6.2, 1.1, 12.4) + box(WH, -6.2, -0.55, 12.4, 1.1)
+    return field("#009EDB") + place(emblem, 0, 0, 1)
 
 
 def _gb_wls():
-    return hs(WH, "#00B140") + e.dragon("#D30731", W / 2, H / 2 + 0.6, 17)
+    return hs(WH, "#00B140") + place(e.dragon("#D30731", 0, 0, U), 0, 0, 1)
 
 
 def _es_pv():
     green = "#009B48"
-    return field("#D52B1E") + saltire(green, 3.0) + box(WH, W / 2 - 1.5, 0, 3.0, H) + box(WH, 0, H / 2 - 1.5, W, 3.0)
+    return field("#D52B1E") + saltire(green, 3.0) + box(WH, C - 1.5, 0, 3.0, H) + box(WH, 0, C - 1.5, W, 3.0)
+
+
+def _to():
+    cross = box("#C10000", -3, -9, 6, 18) + box("#C10000", -9, -3, 18, 6)
+    return field("#C10000") + box(WH, 0, 0, C, C) + place(cross, -2, -2, 2)
 
 
 FLAGS = {
@@ -307,14 +287,9 @@ FLAGS = {
     "tl": _tl,
     "tm": _tm,
     "tn": _tn,
-    "to": lambda: (
-        field("#C10000")
-        + box(WH, 0, 0, W * 0.42, H / 2)
-        + box("#C10000", W * 0.21 - 1.1, 1.2, 2.2, 9.6)
-        + box("#C10000", W * 0.21 - 4.2, 4.9, 8.4, 2.2)
-    ),
+    "to": _to,
     "tr": _tr,
-    "tt": _tt,
+    "tt": lambda: field("#DA1A35") + band(WH, 0, 0, W, H, 8.0) + band(BK, 0, 0, W, H, 5.8),
     "tv": _tv,
     "tw": _tw,
     "tz": _tz,
@@ -328,16 +303,16 @@ FLAGS = {
     "ve": _ve,
     "vg": _vg,
     "vi": _vi,
-    "vn": lambda: field("#DA251D") + star("#FFFF00", W / 2, H / 2, 7.2),
+    "vn": lambda: field("#DA251D") + place(star("#FFFF00", 0, 0, 10), 0, 0, 1),
     "vu": _vu,
     "ws": _ws,
     "ye": lambda: hs("#CE1126", WH, BK),
     "za": _za,
     "zm": _zm,
     "zw": _zw,
-    "eu": lambda: field("#003399") + stars_ring("#FFCC00", W / 2, H / 2, H / 3, 12, H / 18 * 1.05),
+    "eu": lambda: field("#003399") + place(stars_ring("#FFCC00", 0, 0, 8.4, 12, 1.6), 0, 0, 1),
     "un": _un,
-    "gb-eng": lambda: field(WH) + box("#CE1124", W / 2 - H / 10, 0, H / 5, H) + box("#CE1124", 0, H * 0.4, W, H / 5),
+    "gb-eng": lambda: field(WH) + box("#CE1124", C - 2.2, 0, 4.4, H) + box("#CE1124", 0, C - 2.2, W, 4.4),
     "gb-sct": lambda: field("#005EB8") + saltire(WH, H / 5),
     "gb-wls": _gb_wls,
     "es-ct": lambda: hs(*(["#FCDD09", "#DA121A"] * 4 + ["#FCDD09"])),
