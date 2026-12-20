@@ -47,9 +47,23 @@ where its own masters break its rules.
   live in `marks.WEB_HUES`, walked to 4.5:1 like every mark ink. The
   next edition should carry them if they become tile hues.
 - **Web glyphs.** Catalogue Symbols exported for websites in
-  `currentColor`, the 24 px drawing, no tile ([WEB-GLYPHS.md](WEB-GLYPHS.md)).
-  The Design System's Symbols rules cover them; the export is not recorded
-  there yet.
+  `currentColor`, no tile ([WEB-GLYPHS.md](WEB-GLYPHS.md)). The main file is
+  the full drawing at 24 px, so it keeps its detail at 24 px and above; the
+  hand-tuned small drawing ships only in the 16 px file, for 20 px and below.
+  On the desktop the small drawing still serves 24 px (p. 35, "Sizes"); a web
+  file is scaled by the page, so it cannot rely on it. The Design System's
+  Symbols rules cover them; the export is not recorded there yet.
+- **The web icon family: solid, duotone and flat.** Owner decision
+  2026-12-20 ([ADR 0007](adr/0007-web-family-styles.md),
+  [STYLES.md](STYLES.md)). The Design System defines only the line Symbol
+  (p. 37: no fills but small dots and solid halves). Each meaning of the web
+  family also has a hand-drawn solid (filled, 2-unit knock-outs), duotone (the
+  line over a tone in `currentColor` at 0.3) and flat (the hue's two Ceramic
+  stops, walked to 3:1 on one card each; no outline, plate or gradient). This
+  is an owner-granted exception to "one drawing per meaning" (p. 35): the
+  three are siblings of the one line drawing, held to its silhouette and
+  metaphor, not second drawings. The next edition should carry the four
+  recipes, the tone opacity and the flat inks.
 - **The agent Symbol's geometry.** `agent` was measured from the Symbols
   sheet render (p. 37), not taken from a Design System source file; replace
   it with the master when the Design System publishes one.

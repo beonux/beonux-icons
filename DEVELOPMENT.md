@@ -57,12 +57,17 @@ the network:
   word each, no name shared with the icon themes, the glyph rules, no two
   alike, reuse by reference, and an inert, valid web subset;
 - web glyphs (`tests/test_web_glyphs.py`): each is exactly its catalogue
-  icon's Symbol, `currentColor`, inert and listed in docs/WEB-GLYPHS.md;
+  icon's Symbol (the full drawing at 24 px, the hand-tuned one at 16),
+  `currentColor`, inert and listed in docs/WEB-GLYPHS.md;
   a Symbol and a theme mark with one meaning are one glyph object; the
   Design System's listed names resolve;
 - the review document (`tests/test_review.py`): marks inked per
   surface, brand files filled without their style sheet, LaTeX escaping,
   paging, and the flag numbers it quotes;
+- the web icon family (`tests/test_family.py`): every meaning in all
+  four styles and both sizes, the line style its catalogue Symbol, the
+  siblings on its silhouette, no specks, inks by style, no two meanings
+  alike, and listed in docs/STYLES.md (its build checks);
 - coverage: every name in `data/required-beonux.json`, and every non-brand
   reference name, resolves;
 - the logo icons carry the brand kit's outline exactly, in beonux Black
@@ -81,7 +86,8 @@ found a bug there.
 
 ```sh
 make sheets     # SVG contact sheets, Porcelain and Dusk, in docs/sheets/
-make web        # theme marks in build/web/ssg-themes/, web glyphs in build/web/glyphs/
+make web        # theme marks, web glyphs and the icon family (build/web/icons/) in build/web/
+uv run python -m tools.family_sheet /tmp/family.html  # live-SVG review page of the newest family batch
 make context    # the icons in a mock bar, dock, Settings sidebar and 16 px file list
 make flags      # only the world flags, in build/web/flags/ (make web exports them too)
 make review     # the beonux Icons Review PDF in docs/review/, rebuilt from LaTeX (commit it)

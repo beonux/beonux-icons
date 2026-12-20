@@ -135,3 +135,12 @@ def fitted(glyph: Glyph, size: int) -> Glyph:
         return tuple(_apply(d, fx, fy) for d in paths)
 
     return Glyph(move(glyph.fill), move(glyph.line), move(glyph.dot))
+
+
+def carried(glyph: Glyph, size: int, paths: tuple[str, ...]) -> tuple[str, ...]:
+    """`paths` moved with `glyph` as it is fitted at `size` px (a duotone's tone
+    follows the strokes it sits under); unchanged where `glyph` is not fitted."""
+    if size not in FITTED or not any(_stems(glyph.fill + glyph.line) + _stems(glyph.dot)):
+        return paths
+    fx, fy = fields(glyph, size)
+    return tuple(_apply(d, fx, fy) for d in paths)

@@ -27,6 +27,11 @@ in an editor, so a rule changed once changes every icon it covers.
   keyword, a glyph (a catalogue glyph by reference, or a new drawing from
   `glyphs/marks_ssg.py`) and a hue family. Marks are not in the Registry:
   no icon theme ships them.
+- **Meaning** (`beonux_icons/family/model.py`): one meaning of the web
+  icon family: its web name, the catalogue icon whose Symbol is its line
+  style, a flat hue, and its hand-drawn solid and flat (`Fill`: bodies,
+  strokes and knock-outs) and duotone (`Duotone`: a tone) siblings
+  ([STYLES.md](STYLES.md)). Not in the Registry: the family is web only.
 - **Variant** (`beonux_icons/build.py`): one theme: its name, which kinds
   it draws, its colour theme (Porcelain or Dusk), accent preset and
   appearance (Mono, Tinted). A variant draws only what differs from the
@@ -64,7 +69,11 @@ favicon and at 128 as an icon (no tile), and `index.json`. That folder is the we
 to cloudcdn.pro ([THEME-MARKS.md](THEME-MARKS.md)), with
 `build/web/glyphs/`, which `beonux_icons/web_glyphs.py` fills with the
 `-symbolic` drawing of each catalogue icon a website uses, in
-`currentColor` ([WEB-GLYPHS.md](WEB-GLYPHS.md)).
+`currentColor` ([WEB-GLYPHS.md](WEB-GLYPHS.md)), and `build/web/icons/`,
+which `beonux_icons/family/web.py` fills with every family meaning in
+line, solid, duotone and flat at 24 and 16 px, a sprite per style and
+`index.json` ([STYLES.md](STYLES.md)). The filled styles are united and
+knocked out with picosvg's path booleans.
 
 The tools (`tools/`) read the built themes: `coverage.py` writes
 `docs/COVERAGE.md`, `svgsheet.py` and `context.py` write review sheets,

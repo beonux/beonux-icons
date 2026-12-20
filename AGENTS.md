@@ -40,12 +40,17 @@ these are the repository's own, and win where they are stricter.
    `ssg-themes/` (each mark's header logo and favicon;
    [docs/THEME-MARKS.md](docs/THEME-MARKS.md)), the web glyphs in
    `glyphs/` (catalogue Symbols in `currentColor`;
-   [docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md)) and the world flags in
+   [docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md)), the web icon family in
+   `icons/` (line, solid, duotone and flat; [docs/STYLES.md](docs/STYLES.md))
+   and the world flags in
    `flags/` ([docs/FLAGS.md](docs/FLAGS.md)), SVG only, never a tile.
    The web subset is generated, never committed, and published by the
    owner. The icon themes are served from this repository.
 7. **One drawing per meaning.** A second name for an icon is an alias in the
-   catalogue, never a second drawing.
+   catalogue, never a second drawing. The one exception, the owner's
+   ([ADR 0007](docs/adr/0007-web-family-styles.md)): a web family meaning's
+   solid, duotone and flat styles are hand-drawn siblings of its line
+   drawing, held to its silhouette and metaphor.
 8. **Design System first.** The beonux Design Guidelines
    ([0.0.4](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-design-guidelines-0.0.4.pdf)) and the
    Build Workbook ([0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf))

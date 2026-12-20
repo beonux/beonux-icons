@@ -6,9 +6,11 @@ site's glyph and the desktop's are one drawing (AGENTS.md rule 7): there
 is no web-only artwork. ``beonux_icons.web`` writes them to
 ``<out>/glyphs/`` for cloudcdn.pro (AGENTS.md rule 6).
 
-The drawing is the 24 px one (the hand-tuned ``small=`` where a glyph has
-it), stroked 1.5 grid units: what a Symbol is at text and control sizes
-(Design Guidelines 0.0.4, Icons, "Symbols", p. 37). Social and platform
+``<name>.svg`` is the full drawing at 24 px, stroked 1.5 grid units, so
+it keeps its detail at 24 px and above; ``16/<name>.svg`` is the 16 px
+file, the hand-tuned ``small=`` drawing where a glyph has one, stroked
+1.25 px, for 20 px and below (Design Guidelines 0.0.4, Icons, "Sizes"
+and "Symbols", p. 35 and 37). Social and platform
 marks are never here: sites use their owners' assets, unmodified.
 """
 
@@ -17,11 +19,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import catalog, render
+from . import catalog
 from .catalog.spec import Icon
+from .family.render import line
 
 FOLDER = "glyphs"
 SIZE = 24
+SMALL = 16  # px: the hand-tuned drawing, in <FOLDER>/16/
 
 # web name: catalogue icon. Grouped as docs/WEB-GLYPHS.md lists them.
 GLYPHS: dict[str, str] = {
@@ -105,19 +109,22 @@ def source(ref: str, reg: catalog.Registry | None = None) -> Icon:
     return reg.entries[ctx][name]
 
 
-def svg(name: str, reg: catalog.Registry | None = None) -> str:
-    """One web glyph: the icon's Symbol in currentColor."""
+def svg(name: str, reg: catalog.Registry | None = None, size: int = SIZE) -> str:
+    """One web glyph: the icon's Symbol in currentColor, the full drawing at
+    24 px, the hand-tuned small one at 16."""
     icon = source(GLYPHS[name], reg)
-    return render.symbolic(icon.symbolic_glyph, SIZE, title(name))
+    return line(icon.symbolic_glyph, size, title(name))
 
 
 def export(root: Path) -> int:
     """Write every web glyph and ``index.json`` under ``root``; return the SVG count."""
     reg = catalog.load()
-    root.mkdir(parents=True, exist_ok=True)
+    (root / str(SMALL)).mkdir(parents=True, exist_ok=True)
     index = []
     for name, ref in GLYPHS.items():
         (root / f"{name}.svg").write_text(svg(name, reg), encoding="utf-8")
-        index.append({"name": name, "title": title(name), "source": ref, "file": f"{name}.svg"})
+        (root / str(SMALL) / f"{name}.svg").write_text(svg(name, reg, SMALL), encoding="utf-8")
+        small = f"{SMALL}/{name}.svg"
+        index.append({"name": name, "title": title(name), "source": ref, "file": f"{name}.svg", "file_16": small})
     (root / "index.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
-    return len(GLYPHS)
+    return 2 * len(GLYPHS)

@@ -17,6 +17,7 @@ drawing.
 from ..glyphs import apps_tools as T
 from ..glyphs import core
 from ..glyphs import mimetypes as M
+from ..glyphs import symbols_family as F
 from ..glyphs import symbols_web as W
 from .spec import Icon, status, symbol
 
@@ -44,6 +45,23 @@ _ACTIONS: dict[str, tuple] = {
     "radio": (W.RADIO, "Option", False),
     "radio-checked": (W.RADIO_CHECKED, "Option, chosen", False),
     "radio-mixed": (W.RADIO_MIXED, "Option, mixed", False),
+    # the web family's first batch (beonux_icons.family.batch01): its P0 meanings
+    "activity": (F.ACTIVITY, "Activity", False),
+    "arrow-left-right": (F.ARROW_LEFT_RIGHT, "Transfer", False),
+    "audio-lines": (F.AUDIO_LINES, "Audio", False),
+    "banknote": (F.BANKNOTE, "Banknote", False),
+    "feather": (F.FEATHER, "Feather", False),
+    "files": (F.FILES, "Files", False),
+    "lightbulb": (F.LIGHTBULB, "Idea", False),
+    "list-checks": (F.LIST_CHECKS, "Checklist", False),
+    "monitor-smartphone": (F.MONITOR_SMARTPHONE, "Responsive", False),
+    "search-check": (F.SEARCH_CHECK, "Verified search", False),
+    "store": (F.STORE, "Store", False),
+    "building": (F.BUILDING, "Organisation", False),
+    "thumbs-up": (F.THUMBS_UP, "Helpful", False),
+    "thumbs-down": (F.THUMBS_DOWN, "Not helpful", False),
+    "wrench": (F.WRENCH, "Configure", False),
+    "helmet": (F.HELMET, "Helmet", False),
 }
 
 ENTRIES: dict[str, dict[str, Icon]] = {
