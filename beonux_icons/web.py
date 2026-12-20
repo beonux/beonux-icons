@@ -2,7 +2,8 @@
 
 Usage: python3 -m beonux_icons.web [--out build/web]
 
-Writes ``<out>/ssg-themes/`` and ``<out>/glyphs/``, published to
+Writes ``<out>/ssg-themes/``, ``<out>/glyphs/`` and ``<out>/flags/`` (the
+world flags, docs/FLAGS.md), published to
 cloudcdn.pro (AGENTS.md rule 6). The marks, per keyword:
 
   <keyword>.svg            header logo: the Symbol in text-primary, Porcelain
@@ -35,9 +36,12 @@ import json
 from pathlib import Path
 
 from . import palette, render, web_glyphs
+from .flags import web as flags_web
+from .flags.names import NAMES
 from .marks import SSG, Mark
 
 FOLDER = "ssg-themes"
+FLAGS_FOLDER = "flags"
 LOGO_SIZE = 32  # header size: the full drawing (24 px and below use the small one), stroke 1.5 grid units
 FAVICON_SIZE = 16  # a tab: the hand-tuned 16 px drawing, stroke 1.25 px
 ICON_SIZE = 128  # the full drawing
@@ -126,7 +130,8 @@ def _export_marks(out: Path) -> int:
 
 def export(out: Path) -> int:
     """Write the web subset under ``out``; return the number of SVG files."""
-    return _export_marks(out) + web_glyphs.export(out / web_glyphs.FOLDER)
+    marks = _export_marks(out)
+    return marks + web_glyphs.export(out / web_glyphs.FOLDER) + flags_web.export(out / FLAGS_FOLDER)
 
 
 def main() -> None:
@@ -135,7 +140,10 @@ def main() -> None:
     ap.add_argument("--out", default="build/web")
     args = ap.parse_args()
     count = export(Path(args.out))
-    print(f"{FOLDER}: {len(SSG)} marks; {web_glyphs.FOLDER}: {len(web_glyphs.GLYPHS)} glyphs; {count} SVG files")
+    print(
+        f"{FOLDER}: {len(SSG)} marks; {web_glyphs.FOLDER}: {len(web_glyphs.GLYPHS)} glyphs; "
+        f"{FLAGS_FOLDER}: {len(NAMES)} flags; {count} SVG files"
+    )
 
 
 if __name__ == "__main__":

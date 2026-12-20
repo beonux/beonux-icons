@@ -23,7 +23,7 @@ EPOCH   := $(shell git log -1 --format=%ct 2>/dev/null || echo 0)
 TAR     ?= $(shell command -v gtar 2>/dev/null || echo tar)
 
 .PHONY: help check all lint fmt test build themes-check coverage coverage-check inert web web-check reproducible dist sbom audit gtk linkcheck \
-        sheets guide-images context demo cache install clean
+        sheets guide-images context demo flags cache install clean
 
 help: ## List the tasks
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -68,7 +68,7 @@ inert: ## Every built SVG is inert: no script, handler, external reference or bi
 
 WEB := $(BUILD)/web
 
-web: ## Export the web subset (theme marks and web glyphs, SVG only) to $(WEB)/ for cloudcdn.pro
+web: ## Export the web subset (theme marks, web glyphs and world flags, SVG only) to $(WEB)/ for cloudcdn.pro
 	rm -rf $(WEB)
 	$(PY) -m beonux_icons.web --out $(WEB)
 
@@ -106,6 +106,11 @@ REMAP := --remap 'https://github.com/sebastienrousseau/beonux-icons/blob/main/(.
 
 linkcheck: ## Check every link in the Markdown (network; config in lychee.toml)
 	lychee $(REMAP) '*.md' 'docs/**/*.md' 'brand/*.md'
+
+flags: ## Export only the world flags and their index to $(WEB)/flags/ (make web exports them too)
+	rm -rf $(WEB)/flags
+	$(PY) -m beonux_icons.flags.web --out $(WEB)/flags
+	$(PY) scripts/check_svgs.py $(WEB)/flags
 
 sheets: ## SVG contact sheets, Porcelain and Dusk, in docs/sheets/
 	$(PY) -m tools.svgsheet docs/sheets/contact-sheet.svg --theme light

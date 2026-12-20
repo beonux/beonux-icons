@@ -33,9 +33,10 @@ these are the repository's own, and win where they are stricter.
    `guide-<topic>-<version>.png` and never replaced), and the web subset
    that `make web` exports to `build/web/`: the theme marks in
    `ssg-themes/` (each mark's header logo and favicon;
-   [docs/THEME-MARKS.md](docs/THEME-MARKS.md)) and the web glyphs in
+   [docs/THEME-MARKS.md](docs/THEME-MARKS.md)), the web glyphs in
    `glyphs/` (catalogue Symbols in `currentColor`;
-   [docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md)), SVG only, never a tile.
+   [docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md)) and the world flags in
+   `flags/` ([docs/FLAGS.md](docs/FLAGS.md)), SVG only, never a tile.
    The web subset is generated, never committed, and published by the
    owner. The icon themes are served from this repository.
 7. **One drawing per meaning.** A second name for an icon is an alias in the

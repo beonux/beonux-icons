@@ -34,6 +34,13 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 - `make web` also exports 55 web glyphs to `build/web/glyphs/`:
   catalogue Symbols in `currentColor`, no tile, with `index.json`
   ([docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md)).
+- The world flags: every ISO 3166-1 country and territory (249 codes,
+  234 drawings and 15 aliases) and the EU, the UN, England, Scotland,
+  Wales, Catalonia, the Basque Country and Galicia, in one 4:3 beonux
+  flag shape with a hairline rim, as `flag-<code>` in the International
+  context of `beonux`. `make web` exports them to `build/web/flags/` with an
+  index (`make flags` alone). Usage for language selectors and every simplified emblem are in
+  `docs/FLAGS.md`; the shape awaits the owner's confirmation (ADR 0006).
 
 ### Changed
 

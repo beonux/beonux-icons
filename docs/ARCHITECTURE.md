@@ -47,9 +47,14 @@ build; nothing persists between builds except the files written.
    also as `-symbolic`, fitted to the pixel grid at 16 and 24 px
    (`beonux_icons/fit.py`), stroked and then outlined by picosvg
    (`beonux_icons/outline.py`) with the GTK status class on status parts.
-4. Aliases become relative symlinks; `@2x` directories link to the next
+4. The base theme also gets the world flags (`beonux_icons/flags/`,
+   docs/FLAGS.md): each drawn from its construction sheet on a 4:3
+   field, written once to `scalable/intl/flag-<code>.svg`, with aliases
+   as symlinks. `make web` (or `make flags` alone) writes
+   the same drawings for the web to `build/web/flags/`.
+5. Aliases become relative symlinks; `@2x` directories link to the next
    size up; `brand.install` adds the logo from `brand/logo/`.
-5. `index.theme` lists every directory with its size and type.
+6. `index.theme` lists every directory with its size and type.
 
 Separately, `beonux_icons/web.py` (`make web`) renders every Mark into
 `build/web/ssg-themes/`: the Symbol as a header logo (adaptive, light,

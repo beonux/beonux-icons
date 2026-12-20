@@ -79,6 +79,7 @@ found a bug there.
 make sheets     # SVG contact sheets, Porcelain and Dusk, in docs/sheets/
 make web        # theme marks in build/web/ssg-themes/, web glyphs in build/web/glyphs/
 make context    # the icons in a mock bar, dock, Settings sidebar and 16 px file list
+make flags      # only the world flags, in build/web/flags/ (make web exports them too)
 make install    # copy themes/ into ~/.local/share/icons
 make cache      # gtk-update-icon-cache for each theme
 ```
