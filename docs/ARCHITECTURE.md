@@ -52,8 +52,8 @@ build; nothing persists between builds except the files written.
 
 Separately, `beonux_icons/web.py` (`make web`) renders every Mark into
 `build/web/ssg-themes/`: the Symbol as a header logo (adaptive, light,
-dark and `currentColor`), the Ceramic tile at 16 px as a favicon and at
-128 as an icon, and `index.json`. That folder is the web subset published
+dark and `currentColor`), the plain glyph in its hue at 16 px as a
+favicon and at 128 as an icon (no tile), and `index.json`. That folder is the web subset published
 to cloudcdn.pro ([THEME-MARKS.md](THEME-MARKS.md)).
 
 The tools (`tools/`) read the built themes: `coverage.py` writes

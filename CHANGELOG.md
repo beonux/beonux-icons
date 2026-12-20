@@ -12,11 +12,12 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 ### Added
 
 - Theme marks: a logo for each of the 37 static-site themes, one beonux
-  glyph each, 21 of them reused from the catalogue and 16 newly drawn
+  glyph each, 20 of them reused from the catalogue and 17 newly drawn
   (`beonux_icons/marks.py`, [docs/THEME-MARKS.md](docs/THEME-MARKS.md)).
 - `make web` exports their web subset to `build/web/ssg-themes/`: a
-  header logo (adaptive, light, dark and `currentColor`), a 16 px Ceramic
-  favicon and a 128 px icon per mark, with `index.json`. `make web-check`,
+  header logo (adaptive, light, dark and `currentColor`), and a 16 px
+  favicon and a 128 px icon in the mark's hue, plain glyphs with no tile,
+  per mark, with `index.json`. `make web-check`,
   part of `make check`, holds it to the inert-SVG rule.
 - `python3 -m tools.sheet marks` renders the marks for review.
 

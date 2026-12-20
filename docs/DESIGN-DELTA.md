@@ -19,11 +19,12 @@ where its own masters break its rules.
 - **Open folder.** Used for `folder-open` and `folder-drag-accept`.
 - **Theme marks on the web.** The static-site themes' logos
   ([THEME-MARKS.md](THEME-MARKS.md)) apply the Icons rules to a website:
-  the header logo is the Symbol in `text-primary`, switching between
-  Porcelain and Dusk with `prefers-color-scheme` as the brand's
-  `favicon.svg` does; the favicon is the Ceramic tile at its 16 px layout.
-  The Design System has no web-icon recipe for anything but the beonux
-  logo; this one should be recorded there.
+  no tile, because the squircle means "this opens an app". The header logo
+  is the Symbol in `text-primary`; the favicon and icon are the plain
+  glyph in the mark's hue, walked to 4.5:1 on each theme's card. Each
+  switches between Porcelain and Dusk with `prefers-color-scheme`, as the
+  brand's `favicon.svg` does. The Design System has no web-icon recipe for
+  anything but the beonux logo; this one should be recorded there.
 
 ## Open decisions for the owner
 
