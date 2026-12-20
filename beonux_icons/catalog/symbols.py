@@ -1,0 +1,120 @@
+"""Symbols for apps and websites: menus, commerce, charts, version control.
+
+The first batch of meanings the reference themes draw and beonux did not
+(the gap audit's P1 list), and the Design System's own names that were
+missing: ``send-to``, ``checkbox-checked`` and ``document-export``
+(Actions), ``keyboard-brightness`` and ``caps-lock`` (Status) and the
+``agent`` Symbol. Where beonux already drew the meaning, the entry points
+at that glyph (AGENTS.md rule 7): ``chart-bar`` is the chart document's
+mark, ``code`` the Editor's brackets, ``branch`` the gitg graph.
+
+Every name a meaning answers in the reference themes is an alias here
+(names only). Folder and colour-named variants are left for the folder
+work, and names that mean something narrower are left for their own
+drawing.
+"""
+
+from ..glyphs import apps_tools as T
+from ..glyphs import core
+from ..glyphs import mimetypes as M
+from ..glyphs import symbols_web as W
+from .spec import Icon, status, symbol
+
+_ACTIONS: dict[str, tuple] = {
+    # name: (glyph, title, rtl)
+    "open-menu": (W.OPEN_MENU, "Menu", False),
+    "heart": (W.HEART, "Like", False),
+    "cart": (W.CART, "Cart", False),
+    "payment-card": (W.PAYMENT_CARD, "Payment Card", False),
+    "chart-bar": (M.CHART, "Bar Chart", False),
+    "chart-line": (W.CHART_LINE, "Line Chart", False),
+    "code": (core.EDITOR, "Code", False),
+    "cloud": (W.CLOUD, "Cloud", False),
+    "chat": (W.CHAT, "Chat", False),
+    "flag": (W.FLAG, "Flag", False),
+    "language": (W.LANGUAGE, "Language", False),
+    "branch": (T.GIT, "Branch", False),
+    "commit": (W.COMMIT, "Commit", False),
+    "merge": (W.MERGE, "Merge", False),
+    "pull-request": (W.PULL_REQUEST, "Pull Request", False),
+    "fork": (W.FORK, "Fork", False),
+    "document-export": (W.DOCUMENT_EXPORT, "Export", True),
+    "document-import": (W.DOCUMENT_IMPORT, "Import", True),
+    "send-to": (W.SEND_TO, "Send To", True),
+    "checkbox": (W.CHECKBOX, "Checkbox", False),
+    "checkbox-mixed": (W.CHECKBOX_MIXED, "Checkbox, Mixed", False),
+    "radio": (W.RADIO, "Option", False),
+    "radio-checked": (W.RADIO_CHECKED, "Option, Chosen", False),
+    "radio-mixed": (W.RADIO_MIXED, "Option, Mixed", False),
+}
+
+ENTRIES: dict[str, dict[str, Icon]] = {
+    "actions": {name: symbol(glyph, title, rtl=rtl) for name, (glyph, title, rtl) in _ACTIONS.items()},
+    "status": {
+        "process-completed": status(W.PROCESS_COMPLETED, "status-ok", "Completed"),
+        "keyboard-brightness": symbol(W.KEYBOARD_BRIGHTNESS, "Keyboard Brightness"),
+        "agent": symbol(W.AGENT, "Agent"),
+    },
+}
+
+# canonical: the names it also answers (reference themes, names only)
+_ANSWERS = {
+    "actions": """
+        open-menu: menu application-menu hamburger-menu show-menu misc-menu ui-menu canvasmenu
+        cart: shopping-cart
+        payment-card: credit-card account-types-credit-card view-financial-account-credit-card
+        chart-bar: bar histogram view-statistics view-media-chart office-chart-bar office-chart-bar-percentage
+            office-chart-bar-stacked view-object-histogram-linear view-object-histogram-logarithmic
+        chart-line: office-chart-line office-chart-line-forecast office-chart-line-percentage office-chart-line-stacked
+        code: format-text-code code-block verbatim stock_text-monospaced completion-snippet
+        cloud: cloudstatus
+        chat: chat-message-new internet-chat messaging sms view-conversation-balloon im-irc im-local-xmpp
+            applications-chat-panel tray-new-im
+        flag: edit-flag emblem-flag flag-filled flag-outline-thick flag-outline-thin milestone
+        language: languages language-chooser set-language translate translations system-component-language
+        branch: vcs-branch
+        commit: vcs-commit svn-commit
+        merge: vcs-merge
+        pull-request: vcs-merge-request
+        fork: activity-fork state-fork
+        document-export: export document-export-table
+        document-import: import albumfolder-importdir albumfolder-importimages
+        selection-mode: checkbox-checked
+        checkbox-mixed: check-mixed
+        radio: ornament-dot-unchecked choice-round
+        radio-checked: ornament-dot-checked
+        pan-up: chevron-up
+        pan-down: chevron-down
+        pan-start: chevron-left
+        pan-end: chevron-right
+        window-close: close cross dialog-close tab-close
+        mark-location: map-marker
+    """,
+    "status": """
+        process-completed: check-round-outline checked-completed task-complete test-pass answer-correct state-ok
+            data-success
+        keyboard-brightness: input-keyboard-brightness notification-keyboard-brightness keyboard-brightness-high
+            keyboard-brightness-medium
+        actions/keyboard-caps-lock: caps-lock
+        weather-clear-night: dark-mode
+        weather-clear: light-mode
+    """,
+    "mimetypes": """
+        internet-feed: rss feed
+    """,
+}
+
+
+def _parse(text: str) -> dict[str, str]:
+    """``target: alias alias`` lines (continued by indentation) -> {alias: target}."""
+    out: dict[str, str] = {}
+    target = ""
+    for raw in text.strip().splitlines():
+        line = raw.strip()
+        if ":" in line.split()[0]:
+            target, line = line.split(":", 1)
+        out.update(dict.fromkeys(line.split(), target))
+    return out
+
+
+ALIASES: dict[str, dict[str, str]] = {ctx: _parse(text) for ctx, text in _ANSWERS.items()}

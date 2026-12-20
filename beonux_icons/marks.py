@@ -22,6 +22,7 @@ from .glyphs import core
 from .glyphs import devices as D
 from .glyphs import marks_ssg as N
 from .glyphs import mimetypes as M
+from .glyphs import symbols_web as W
 from .glyphs.base import Glyph
 
 PREFIX = "ssg-"
@@ -80,15 +81,15 @@ SSG: dict[str, Mark] = {
         _m("docs", T.DEV_BOOK, "blue", "a book with code brackets", "apps/devhelp"),
         _m("specification", N.SPECIFICATION, "violet", "a sheet with a set-square"),
         _m("generator", N.GENERATOR, "amber", "a bolt"),
-        _m("saas", N.SAAS, "teal", "a cloud"),
+        _m("saas", W.CLOUD, "teal", "a cloud", "actions/cloud"),
         _m("fintech", N.FINTECH, "teal", "a wallet"),
-        _m("payments", N.PAYMENTS, "amber", "a card"),
+        _m("payments", W.PAYMENT_CARD, "amber", "a card", "actions/payment-card"),
         _m("banking", N.BANKING, "green", "a bank: pediment and columns"),
         _m("accounting", T.CALCULATOR, "lime", "a calculator", "apps/accessories-calculator"),
         _m("data", M.DATABASE, "teal", "a database cylinder", "mimetypes/x-office-database"),
         _m("dashboard", M.CHART, "neutral-dark", "a bar chart", "mimetypes/x-office-chart"),
         _m("audio", D.AUDIO_HEADPHONES, "purple", "headphones", "devices/audio-headphones"),
-        _m("consulting", N.CONSULTING, "blue", "two speech bubbles"),
+        _m("consulting", W.CHAT, "blue", "two speech bubbles", "actions/chat"),
         _m("investment", N.INVESTMENT, "amber", "a rising line with an arrow"),
         _m("advisor", N.ADVISOR, "neutral-dark", "a compass"),
         _m("agency", C.OFFICE, "magenta", "a briefcase", "categories/applications-office"),

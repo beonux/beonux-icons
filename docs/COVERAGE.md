@@ -9,16 +9,16 @@ drawn: their own artwork goes on the plate (`docs/PLATED-APPS.md`, `docs/THIRD-P
 | --- | ---: | ---: | ---: |
 | actions | 44 | 44 | 0 |
 | animations | 47 | 47 | 0 |
-| apps | 2257 | 671 | 1586 |
+| apps | 2257 | 672 | 1585 |
 | categories | 61 | 61 | 0 |
 | devices | 71 | 71 | 0 |
 | legacy | 272 | 272 | 0 |
 | mimetypes | 201 | 201 | 0 |
 | places | 58 | 58 | 0 |
 | status | 140 | 140 | 0 |
-| **all** | **3151** | **1565** | **1586** |
+| **all** | **3151** | **1566** | **1585** |
 
-The theme answers **4358** icon names in all.
+The theme answers **4618** icon names in all.
 
 ## beonux's own names
 
@@ -32,3 +32,5 @@ The theme answers **4358** icon names in all.
 | places | 7 | none |
 | devices | 10 | none |
 | brand (brand/logo, never redrawn) | 4 | none |
+| Design System lists (Iconography, p. 218-220, Symbols sheet) | 6 | none |
+| web glyphs | 33 | none |
