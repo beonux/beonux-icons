@@ -143,7 +143,7 @@ PLACE_ALIASES = flip(
         "user-trash": "emptytrash trashcan_empty gnome-stock-trash",
         "user-trash-full": "trashcan_full",
         "apps/yazi": (
-            "system-file-manager Thunar thunar athena file-manager kfm nautilus nautilus-actions-config-tool nemo "
+            "system-file-manager Thunar athena file-manager kfm nautilus nautilus-actions-config-tool nemo "
             "org.xfce.filemanager org.xfce.thunar redhat-filemanager xfce-filemanager org.gnome.Nautilus org.kde.dolphin "
             "dolphin caja pcmanfm"
         ),

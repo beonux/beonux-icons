@@ -27,4 +27,4 @@ own icon on a plate ([THIRD-PARTY-ICONS.md](THIRD-PARTY-ICONS.md)).
 
 Beyond the reference, beonux-icons answers the names beonux itself needs
 (privacy indicators, niri actions, modern file types and devices,
-`data/required-beonux.json`), 4,358 names in all in `Beonux`.
+`data/required-beonux.json`), 4,386 names in all in `beonux`.

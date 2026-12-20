@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved
+
+# Fuzzing: ClusterFuzzLite builds the Atheris targets in fuzz/ and fuzzes
+# the code a pull request changes for five minutes. make check replays the
+# committed corpus on every change without a fuzzer.
+name: ClusterFuzzLite
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "scripts/check_svgs.py"
+      - "fuzz/**"
+      - ".clusterfuzzlite/**"
+      - ".github/workflows/cflite.yml"
+  workflow_dispatch:
+
+permissions: read-all
+
+concurrency:
+  group: cflite-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fuzz:
+    name: Fuzz (code change)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Build fuzzers
+        uses: google/clusterfuzzlite/actions/build_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
+        with:
+          language: python
+          sanitizer: address
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run fuzzers
+        uses: google/clusterfuzzlite/actions/run_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          fuzz-seconds: 300
+          mode: code-change
+          sanitizer: address

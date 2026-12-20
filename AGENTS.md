@@ -20,22 +20,31 @@ these are the repository's own, and win where they are stricter.
 3. **Never redraw the beonux logo.** `brand/logo/` holds the brand kit's
    files unchanged; replace them from the kit, never edit them.
 4. **SVG only.** Every icon the build writes is an SVG. PNG renders are for
-   private review and are never committed or shipped.
+   review and are never committed or shipped in a theme; the guideline
+   figures are published only to cloudcdn.pro (rule 6).
 5. **Change the generator, never the output.** `themes/` is generated and
    committed, because the OS pulls icon updates from this repository: run
    `make build` and commit it with the generator change (`make
    themes-check` fails otherwise). `docs/COVERAGE.md` is generated and
    checked; `docs/sheets/` is generated and not committed.
-6. **Only the logo and the web subset go to cloudcdn.pro.** The README
-   logo is served from there, and so is the theme marks' web subset that
-   `make web` exports to `build/web/ssg-themes/` (each mark's header logo
-   and favicon, SVG only; [docs/THEME-MARKS.md](docs/THEME-MARKS.md)).
-   The web subset is generated, never committed, and published by the
-   owner. The icon themes are served from this repository.
+6. **Only the logo, the guideline figures and the web subset go to
+   cloudcdn.pro.** The README logo is served from there; so are the
+   figures in `docs/guidelines/` (`make guide-images`, named
+   `guide-<topic>-<version>.png` and never replaced), and the theme
+   marks' web subset that `make web` exports to `build/web/ssg-themes/`
+   (each mark's header logo and favicon, SVG only;
+   [docs/THEME-MARKS.md](docs/THEME-MARKS.md)). The web subset is
+   generated, never committed, and published by the owner. The icon
+   themes are served from this repository.
 7. **One drawing per meaning.** A second name for an icon is an alias in the
    catalogue, never a second drawing.
-8. **Design System first.** A rule here that differs from the Design
-   System's Iconography is a change to both, made together.
+8. **Design System first.** The beonux Design Guidelines
+   ([0.0.4](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-design-guidelines-0.0.4.pdf)) and the
+   Build Workbook ([0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf))
+   define every icon and visual; a newer edition supersedes them. A rule
+   here that differs from them is recorded in
+   [docs/DESIGN-DELTA.md](docs/DESIGN-DELTA.md) with the owner's
+   decision, as the change the next edition should carry.
 9. **Complexity ceilings** per function: cyclomatic 10, cognitive 15,
    Halstead difficulty 30, 60 lines (500 per file), checked by
    `scripts/check_complexity.py` against an empty baseline.

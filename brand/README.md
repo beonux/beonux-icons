@@ -11,7 +11,7 @@ check that every built logo carries the kit's outline exactly (`tests/test_icons
 | `beonux-symbol-16-{black,white}.svg` | the same names at 16 px |
 | `start-here-symbolic.svg` | `start-here-symbolic`, `distributor-logo-symbolic` (the kit's `distributor-logo-symbolic.svg` is the same file) |
 
-Black (`#14131A`) goes in `Beonux`, white in `Beonux-Dark`. The symbol never sits on a tile.
+Black (`#14131A`) goes in `beonux`, white in `beonux-dark`. The symbol never sits on a tile.
 
 The beonux name and symbol are trademarks of Sebastien Rousseau, governed by `../TRADEMARK.md`.
 Like the rest of this repository they are copyright, all rights reserved (`../LICENSE`).

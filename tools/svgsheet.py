@@ -25,9 +25,9 @@ ID = re.compile(r'id="([^"]+)"')
 
 
 def _variants(theme: str) -> list[build.Variant]:
-    """The variant chain a theme resolves through (Beonux-Dark, then Beonux)."""
+    """The variant chain a theme resolves through (beonux-dark, then beonux)."""
     by_name = {v.name: v for v in build.variants()}
-    return [by_name["Beonux-Dark"], by_name["Beonux"]] if theme == "dark" else [by_name["Beonux"]]
+    return [by_name["beonux-dark"], by_name["beonux"]] if theme == "dark" else [by_name["beonux"]]
 
 
 def _full(icon: Icon, size: int, theme: str) -> str:

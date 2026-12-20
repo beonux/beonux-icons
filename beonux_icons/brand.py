@@ -6,7 +6,7 @@ square icon canvas and picks the kit's drawing for the size:
 
 - the master for 32 px and up, the heavier 24 drawing at 24 px, the heaviest
   16 drawing at 16 px (the kit's own size rules);
-- beonux Black in `Beonux`, beonux White in `Beonux-Dark`: the symbol never
+- beonux Black in `beonux`, beonux White in `beonux-dark`: the symbol never
   sits on a tile (only the kit's avatars put it on a background);
 - `-symbolic` is the kit's `start-here-symbolic.svg`, byte for byte.
 """
@@ -21,7 +21,7 @@ LOGO = Path(__file__).resolve().parent.parent / "brand" / "logo"
 VIEWBOX = re.compile(r'viewBox="([^"]+)"')
 PATH = re.compile(r'<path fill="(#[0-9A-F]{6})" d="([^"]+)"')
 NAMES = {"places": ("start-here",), "apps": ("distributor-logo",)}
-COLOUR = {"Beonux": "black", "Beonux-Dark": "white"}
+COLOUR = {"beonux": "black", "beonux-dark": "white"}
 # Symbol height as a share of the canvas: the kit's 16 px icon fills 94%;
 # from 32 px the symbol matches the app tiles' 108/128.
 HEIGHT = {16: 0.94, 24: 0.94, 32: 0.84, 128: 0.84}
@@ -53,7 +53,7 @@ def install(root: Path, theme: str, sizes: tuple[tuple[str, int], ...], symbolic
         return
     first, *others = [(ctx, n) for ctx, group in NAMES.items() for n in group]
     jobs = [(folder, px, "") for folder, px in sizes]
-    if theme == "Beonux":
+    if theme == "beonux":
         jobs += [(folder, 0, "-symbolic") for folder in symbolic]
     for folder, px, tail in jobs:
         home = root / folder / first[0] / f"{first[1]}{tail}.svg"
