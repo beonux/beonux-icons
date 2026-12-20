@@ -36,11 +36,12 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   ([docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md)).
 - The world flags: every ISO 3166-1 country and territory (249 codes,
   234 drawings and 15 aliases) and the EU, the UN, England, Scotland,
-  Wales, Catalonia, the Basque Country and Galicia, in one 4:3 beonux
-  flag shape with a hairline rim, as `flag-<code>` in the International
+  Wales, Catalonia, the Basque Country and Galicia, each a circle
+  composed on the golden ratio with a hairline rim (the owner's decision
+  of 2026-12-20, ADR 0006), as `flag-<code>` in the International
   context of `beonux`. `make web` exports them to `build/web/flags/` with an
-  index (`make flags` alone). Usage for language selectors and every simplified emblem are in
-  `docs/FLAGS.md`; the shape awaits the owner's confirmation (ADR 0006).
+  index (`make flags` alone). The golden-ratio rules, usage for language
+  selectors and every simplified emblem are in `docs/FLAGS.md`.
 
 ### Changed
 

@@ -5,7 +5,7 @@
 
 beonux-icons draws the flag of every ISO 3166-1 country and territory,
 plus the eight flags a language selector needs that are not countries,
-in one beonux flag shape. They exist for one job: a secondary cue next
+each a circle composed on the golden ratio. They exist for one job: a secondary cue next
 to a language's name in a language or region selector. This note says
 what is drawn, how, and how to use the flags without misleading anyone.
 The decision is [ADR 0006](adr/0006-world-flags.md).
@@ -69,34 +69,102 @@ until the owner decides otherwise.
 ## The shape
 
 There is no flag shape in the Design Guidelines 0.0.4 or the Build
-Workbook 0.0.2, so this one is recorded in
-[DESIGN-DELTA.md](DESIGN-DELTA.md) for the next edition:
+Workbook 0.0.2. The owner decided on 2026-12-20 that every flag is a
+circle composed on the golden ratio ([ADR 0006](adr/0006-world-flags.md));
+it is recorded in [DESIGN-DELTA.md](DESIGN-DELTA.md) for the next edition.
 
-- a 4:3 rounded rectangle on the 24-unit grid, 22 by 16.5 units at (1,
-  3.75), corner radius 1.5 units, so it sits on the same grid as every
-  Symbol and lines up beside text at 16, 20 and 24 px;
-- a 0.5-unit inner hairline in neutral grey (`#808080`) at 40%, so a
-  white edge (Japan, Finland) reads on a white surface and a black edge
-  (Germany, Estonia) on a Dusk surface, without a second drawing per
-  theme;
-- no shadow, no gloss, no squircle: the squircle means "this opens an
+- **The circle**: diameter D = 22 units at the centre (12, 12) of the
+  24-unit grid. The Design System's circle keyline is 20 units for a
+  stroked glyph, whose outer edge is 21.5; a filled flag takes the 22
+  that carries the same visual weight beside a Symbol and a label.
+- **The field** is the circle's 22-unit square, in grid units, clipped to
+  the circle. Stripes and bands fill the square; every other part is
+  placed by the rules below.
+- **The rim**: a 0.5-unit inner ring in neutral grey (`#808080`) at 40%,
+  on every flag, so a white edge (Japan, Finland) reads on a white
+  surface and a black edge (Germany, Estonia) on a Dusk surface, without
+  a second drawing per theme.
+- No shadow, no gloss, no squircle: the squircle means "this opens an
   app", and a flag is not one.
 
-Every flag is fitted to 4:3, whatever its official proportions: stripes
-and bands stretch; stars, discs, crescents and emblems keep their shape.
-Nepal's double pennant is the one flag that is not a rectangle: it sits
-inside the shape on a transparent ground. Switzerland and the Vatican,
-square in law, fill the shape with their emblem centred.
+### The golden-ratio rules
+
+phi = 1.618..., R = D / 2 = 11, C = 11 is the centre in field units.
+`beonux_icons/flags/golden.py` holds these numbers and
+`tests/test_flags.py` holds every flag to them.
+
+1. **One ladder of sizes.** Every principal emblem has a radius on the
+   ladder r(k) = R / phi^k:
+
+   | Step | Radius | Used for |
+   | :--- | ---: | :--- |
+   | r(1) | 6.80 | a principal emblem: a disc (Japan, Bangladesh), a seal, an eagle, a coat of arms, a leaf |
+   | r(2) | 4.20 | a secondary emblem: an ensign badge, a canton star, a central star on a stripe |
+   | r(3) | 2.60 | a small emblem: a hoist star, one of two or three stars |
+   | r(4) | 1.60 | a detail: one of many stars; also the thinnest band |
+
+   Each step is the one above divided by phi, so the set has one visual
+   weight: a flag's main emblem is never an arbitrary size.
+2. **Golden positions.** An emblem's centre sits, on each axis, on the
+   centre C or at C plus or minus r(3), r(2) or r(1): 4.20, 6.80, 8.40,
+   11, 13.60, 15.20 and 17.80. C minus r(3) and C plus r(3) (8.40 and
+   13.60) are the golden sections of the diameter, D / phi^2 from each
+   edge. A hoist emblem takes C minus r(2) on the horizontal axis, a
+   canton emblem C minus r(2) on both, an ensign's badge C plus r(2).
+3. **Inside the circle.** An emblem's distance from the centre plus its
+   radius never exceeds R. Mongolia's soyombo, a tall and narrow emblem
+   centred on the hoist stripe, is the one exception: it is r(1) tall
+   and its drawn outline stays inside the circle.
+4. **Crosses and bands on golden lines.** A Nordic cross's upright
+   stands on the golden section of the diameter (8.40); its bar on the
+   centre. A hoist band or a hoist triangle ends on a golden line (4.20,
+   6.80, 8.40 or the centre, 11): the Czech, Cuban and Bahamian triangles
+   reach the centre.
+5. **No sliver.** No stripe, band or cross is narrower than r(4) = 1.6
+   units (about 1 px at 16 px); a thinner official stripe is widened to
+   it and its neighbours give way (`draw.hs` and `draw.vs`). Malaysia's
+   14 equal stripes cannot all reach it and stay equal, at D / 14 = 1.57.
+6. **One emblem box.** Each emblem is drawn once, centred on (0, 0) in a
+   20-unit box, and placed with `golden.place(parts, i, j, k)`: golden
+   position i and j steps from the centre (-3 to 3), radius r(k). The
+   SVG marks it `<g class="emblem" transform="translate(x y) scale(s)">`,
+   which is what the test reads; emblems never nest.
+
+Official colours are kept. Official proportions give way to these rules
+where they meet: a flag's construction sheet fixes its colours, stripe
+order and ratios, and its emblems' identity; the circle fixes where they
+sit and how large they are.
+
+### Composed for the circle
+
+Most flags need only the rules. These needed a decision:
+
+| Flags | How the circle takes them |
+| :--- | :--- |
+| Ensigns (`ai`, `au`, `bm`, `ck`, `fj`, `fk`, `gs`, `io`, `ky`, `ms`, `nz`, `pn`, `sh`, `tc`, `tv`, `vg`) | the Union Flag fills the top-left quadrant; the badge or stars sit at golden position (2, 0), r(2), or as one group at r(1); `ck` at (2, 1) and `tv` at (1, 0) to clear the canton |
+| Cantons (`cl`, `cn`, `gr`, `lr`, `my`, `tg`, `to`, `tw`, `us`, `uy`, `ws`) | the canton is the top-left quadrant; its emblem sits at (-2, -2) |
+| `us` | 13 stripes kept; the 50 stars become a staggered field of the stars that fall inside the circle (16) |
+| Nordic crosses (`ax`, `dk`, `fi`, `fo`, `is`, `no`, `se`) | the upright on the golden section, 8.40 |
+| Hoist triangles (`bs`, `cu`, `cz`, `dj`, `jo`, `km`, `mz`, `pr`, `ss`, `sx`, `tl`, `zw`) | the apex on the centre or a golden line, the hoist emblem at (-2, 0) or (-3, 0) |
+| Borders (`gd`, `gu`, `lk`, `me`) | the border becomes a ring inside the rim |
+| `np` | the double pennant, its blue border kept, on a white disc |
+| `kr` | the taegeuk and trigrams turned for the square field's 45-degree diagonal |
+| `mn` | the soyombo, tall and narrow, centred on the hoist stripe (rule 3's exception) |
+| `my` | 14 equal stripes at 1.57 (rule 5's exception) |
+| `bt`, `gb-wls` | the Druk and the Welsh dragon redrawn as clean silhouettes |
+| Eagles (`al`, `as`, `eg`, `me`, `mx`, `rs`, `vi`, `zm`, and the rest) | one displayed eagle, four primaries per wing, one or two heads |
 
 ## How each flag is drawn
 
 `beonux_icons/flags/` builds each flag in Python from its construction
 sheet: stripe ratios, cross and saltire widths, star sizes and positions,
-and the published colours (facts, not artwork). Nothing is copied or
+and the published colours (facts, not artwork), then composes it in the
+circle by the rules above. Nothing is copied or
 traced from another flag set, an emoji font or Wikimedia. The Union Flag
-follows its sheet (St Patrick's saltire counterchanged); Nordic crosses
-sit at their sheet's offset; the stars of China, the United States, the
-EU and the Southern Cross are placed by their specifications.
+follows its sheet (St Patrick's saltire counterchanged) and fills the
+top-left quadrant of an ensign; Nordic crosses stand on the golden
+section; the stars of China, the EU and the Southern Cross keep their
+specified arrangement, scaled onto the ladder.
 
 ### Simplified emblems
 
@@ -177,8 +245,8 @@ one, never by reusing the language subtag as a flag code.
 
 ### Markup
 
-The flag file is a 24-unit square with the flag on the icon grid, so it
-sits beside a label like any other icon:
+The flag file is a 24-unit square with the 22-unit circle on the icon
+grid, so it sits beside a label like any other icon:
 
 ```html
 <a href="/fr-ca/" hreflang="fr-CA" lang="fr-CA">
@@ -194,7 +262,9 @@ start side and is never mirrored: a flag has no direction.
 ## Changing a flag
 
 Change the drawing in `beonux_icons/flags/table_*.py` (or a shared shape
-in `draw.py`, `common.py` or `emblems.py`), run `make build`, and commit
-the rebuilt `themes/` with it (AGENTS.md rule 5). `tests/test_flags.py`
-holds every code to one drawing or one alias, inert SVG, no text, the
-shape and the rim, and no two drawings alike.
+in `draw.py`, `common.py`, `emblems.py` or `golden.py`), run `make
+build`, and commit the rebuilt `themes/` with it (AGENTS.md rule 5).
+`tests/test_flags.py` holds every code to one drawing or one alias,
+inert SVG, no text, the circle clip and the rim, every placed emblem to
+the golden ladder and positions and inside the circle, no band under
+r(4), and no two drawings alike.
