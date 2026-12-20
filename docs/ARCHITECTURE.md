@@ -77,14 +77,21 @@ knocked out with picosvg's path booleans.
 
 The tools (`tools/`) read the built themes: `coverage.py` writes
 `docs/COVERAGE.md`, `svgsheet.py` and `context.py` write review sheets,
-`gtk_check.py` loads the theme through real GTK 3.
+`gtk_check.py` loads the theme through real GTK 3. `review.py` and
+`review_art.py` (`make review`) turn the web subset and `brand/logo/` into
+the generated pages and drawings of the review document, which
+`docs/review/beonux-icons-review.tex` and its class `beonux-review.cls`
+set with LuaLaTeX ([docs/review/](review/README.md)).
 
 ## Trust boundaries
 
 The generator reads only this repository: its Python sources, `data/`
 and `brand/logo/`. `tools/context.py` also embeds two wallpaper files
-named on its command line, as base64, without parsing them. No code path
-reads input from the network or from another user. Its output is checked
+named on its command line, as base64, without parsing them. No other code path
+reads input from the network or from another user, except one in
+`make review`: `tools/review_art.py` downloads the Fold wallpaper for the
+review's cover from cloudcdn.pro and uses it only if its SHA-256 matches
+the pinned value; magick decodes it, and no Python code parses it. Its output is checked
 instead: every built SVG is parsed by `scripts/check_svgs.py` and rejected
 if it holds script, an event handler, an embedded document, a bitmap, a
 style sheet, an animation, a processing instruction, a document type

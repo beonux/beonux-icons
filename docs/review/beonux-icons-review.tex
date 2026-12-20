@@ -1,0 +1,103 @@
+% SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+% SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved
+%
+% The beonux Icons Review: every beonux mark for the web on Porcelain and
+% Dusk, at the sizes it ships. `make review` writes the review-*.tex files
+% and the drawings this inputs (tools/review.py) and runs LuaLaTeX; see
+% docs/review/README.md. The prose lives here; the specimens are generated.
+\documentclass{beonux-review}
+\input{review-data}
+
+\newcommand\markslede{One Symbol per theme in its hue, 4.5:1 or better on each surface.
+  48\,px full drawing; ladder at 16 (the hand-tuned favicon drawing), 24 and 32.}
+\newcommand\inkslede{Neighbouring themes in the gallery never share a hue. Red and gold
+  are web-only hues, kept apart from every Ceramic tile hue.}
+\newcommand\glyphslede{Interface Symbols in text-primary: stroke 1.5, round caps and joins.
+  32\,px, then 16 and 24.}
+\newcommand\familyledeline{The catalogue Symbol in text-primary: stroke 1.5, round caps and
+  joins. 32\,px, then the 16\,px file and 24.}
+\newcommand\familyledesolid{The same silhouette filled in text-primary, cut-outs at 2 units.
+  32\,px, then the 16\,px file and 24.}
+\newcommand\familylededuotone{The line drawing over its tone, one colour at 30\%, in
+  text-primary. 32\,px, then the 16\,px file and 24.}
+\newcommand\familyledeflat{Solid in two inks of the meaning's hue, each 3:1 on one card; the
+  same file on both surfaces. 32\,px, then the 16\,px file and 24.}
+\newcommand\flagslede{32\,px specimen; ladder at 16 and 24. Same drawing on both surfaces;
+  the rim keeps white fields visible on Porcelain and dark fields on Dusk.}
+
+% The logo cells for one colour: black on Porcelain, white on Dusk.
+\newcommand\logocells[1]{%
+  \spec{15mm}{\img{brand/beonux-symbol-#1}{56}}
+    {\rung{\img{brand/beonux-symbol-16-#1}{16}}{16}\rungsep
+     \rung{\img{brand/beonux-symbol-24-#1}{24}}{24}\rungsep
+     \rung{\img{brand/beonux-symbol-#1}{32}}{32}}{Symbol}{16 and 24 hand-tuned}%
+  \spec{15mm}{\img{brand/avatar-#1-circle}{56}}
+    {\rung{\img{brand/avatar-#1-circle}{16}}{16}\rungsep
+     \rung{\img{brand/avatar-#1-circle}{24}}{24}\rungsep
+     \rung{\img{brand/avatar-#1-circle}{32}}{32}}{Avatar, circle}{}%
+  \spec{15mm}{\img{brand/avatar-#1-square}{56}}
+    {\rung{\img{brand/avatar-#1-square}{16}}{16}\rungsep
+     \rung{\img{brand/avatar-#1-square}{24}}{24}\rungsep
+     \rung{\img{brand/avatar-#1-square}{32}}{32}}{Avatar, square}{}%
+  \specbreak
+  \specwide{11mm}{\img{brand/beonux-wordmark-#1}{30}}
+    {\rung{\img{brand/beonux-wordmark-#1}{11}}{11}\rungsep
+     \rung{\img{brand/beonux-wordmark-#1}{16}}{16}\rungsep
+     \rung{\img{brand/beonux-wordmark-#1}{24}}{24}}{Wordmark}{}}
+
+\begin{document}
+
+\reviewcover{review-fold.png}{brand/beonux-symbol-white}{brand/beonux-wordmark-white}
+  {Icons\\Review}
+  {Every beonux mark for the web: the logo, the theme marks, the interface glyphs,
+   the icon family and the flags, on Porcelain and Dusk, at the sizes they ship.}
+
+\reviewcontents
+
+% ------------------------------------------------------------------ brand
+\reviewpage{Brand}{Logo}{Master}{The beonux logo}
+  {Brand masters from the brand kit, never redrawn. Black on Porcelain, white on Dusk;
+   the 16 and 24\,px symbol use their hand-tuned drawings.}
+\panelpair{3}{\logocells{black}}{\logocells{white}}
+\vspace{5mm}
+\begin{spectable}{P{7mm}P{86mm}LP{44mm}}
+  & \spechead{Served at} & \spechead{State} & \spechead{Action}\specheadrule
+  \raisebox{-1.6mm}{\img{brand/favicon}{20}} & \code{brand/logo/favicon.svg}
+    & The brand kit's favicon & \tagkeep\specrow
+  \raisebox{-1.6mm}{\img{brand/avatar-black-circle}{20}}
+    & \code{cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg}
+    & Byte for byte the kit's \code{avatar-black-circle.svg} & \tagkeep\specrow
+  & \code{cloudcdn.pro/beonux/v1/logos/beonux.svg}
+    & Outdated: a mountain in a disc from April 2026 that matches no master. Not shown here.
+    & \tagreplace\enspace with the kit's master, unchanged\specend
+\end{spectable}
+
+% ------------------------------------------------------------------ web
+\input{review-marks}
+\input{review-glyphs}
+\input{review-family}
+
+% ------------------------------------------------------------------ flags
+\reviewpage{International}{Flags}{Round}{Round flags on the golden ratio}
+  {Every flag is a circle composed on φ, for language selectors. The build's tests
+   hold every flag to these rules: \flagcodes{} codes, \flagdrawings{} drawings and
+   \flagaliases{} aliases that fly their sovereign's flag.}
+\begin{spectable}{P{48mm}L}
+  \spechead{Rule} & \spechead{Value}\specheadrule
+  Shape & A circle of diameter 22 on the 24-unit grid, centred at (12, 12); the field is
+    its 22-unit square, clipped to it\specrow
+  Rim & A 0.5-unit inner ring, \code{\#808080} at 40\%, drawn last on every flag\specrow
+  Emblem sizes & Radius R\,/\,φ\textsuperscript{k} only: \flagladder{} (R = \flagradius)\specrow
+  Emblem positions & The centre, or the centre plus or minus a ladder step: \flagpositions;
+    8.40 and 13.60 are the golden sections of the diameter\specrow
+  Inside the circle & Distance from the centre plus radius never exceeds R
+    (recorded exception: Mongolia's soyombo)\specrow
+  Crosses and bands & A Nordic cross's upright stands on 8.40; a hoist band or triangle
+    ends on a golden line or the centre\specrow
+  No sliver & No stripe, band or cross under \flagsliver{} (recorded exception:
+    Malaysia's 14 stripes, 1.57)\specrow
+  Colour & Official values; no text, no outside artwork\specend
+\end{spectable}
+\input{review-flags}
+
+\end{document}

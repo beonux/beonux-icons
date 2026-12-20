@@ -21,14 +21,19 @@ these are the repository's own, and win where they are stricter.
    files unchanged; replace them from the kit, never edit them.
 4. **SVG only.** Every icon the build writes is an SVG. PNG renders are for
    review and are never committed or shipped in a theme; the guideline
-   figures are published only to cloudcdn.pro (rule 6).
+   figures are published only to cloudcdn.pro (rule 6). The one committed
+   binary is the review PDF in `docs/review/` (`make review`), built from
+   the LaTeX sources beside it; the Fold wallpaper on its cover is fetched
+   at build time and never committed.
 5. **Change the generator, never the output.** `themes/` is generated and
    committed, because the OS pulls icon updates from this repository: run
    `make build` and commit it with the generator change (`make
    themes-check` fails otherwise). `docs/COVERAGE.md` is generated and
    checked; `docs/sheets/` is generated and not committed.
-6. **Only the logo, the guideline figures and the web subset go to
-   cloudcdn.pro.** The README logo is served from there; so are the
+6. **Only the logo, the guideline figures, the review document and the
+   web subset go to cloudcdn.pro.** The review PDF and its cover image go
+   to `beonux-icons/v1/documents/` and `v1/images/` under their version's
+   name ([docs/review/](docs/review/README.md)). The README logo is served from there; so are the
    figures in `docs/guidelines/` (`make guide-images`, named
    `guide-<topic>-<version>.png` and never replaced), and the web subset
    that `make web` exports to `build/web/`: the theme marks in
