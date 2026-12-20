@@ -29,7 +29,7 @@ An app icon is the first thing people see of an app, in the launcher, the dock a
 
 **Never put a third-party mark on a tile.** An app with its own brand keeps its artwork on a neutral plate. beonux never redraws another product's logo, a distribution's mark or a website's icon.
 
-**Don't add text.** No letters, numbers, file extensions or wordmarks. They don't read at 16 px and they don't translate.
+**Don't add text.** No letters, numbers, file extensions or wordmarks. They don't read at 16 px and they don't translate. A currency sign or a punctuation mark is a symbol, not text, and may be the glyph when it is the meaning (see [Symbols](symbols.md)).
 
 ## Sizes
 
@@ -59,3 +59,4 @@ GNOME, KDE Plasma, Cinnamon and the other freedesktop desktops find an app's ico
 | Date | Changes |
 | --- | --- |
 | December 19, 2026 | New page. Amber and lime tiles take the dark ink; green and teal are a little deeper. |
+| December 20, 2026 | A currency sign or a punctuation mark may be the glyph when it is the meaning. |

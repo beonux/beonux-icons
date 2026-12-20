@@ -28,7 +28,9 @@ A symbol should look as heavy as the security shield next to it. Compare it on a
 
 **Stay under twelve strokes.** If a symbol needs more, simplify it until it reads at 32 px, then add a simplified drawing for 16 px.
 
-**Use the dot only for small marks.** Solid dots up to a radius of 1.4 units and solid halves. Everything else is a stroke.
+**Use the dot only for small marks.** Solid dots up to a radius of 1.4 units and solid halves. Everything else is a stroke. The one exception is the head of a punctuation mark, which may be filled up to a radius of 2.75 units so that quotation marks don't read as the digits 66.
+
+**Draw a sign only when the sign is the meaning.** Currency signs and punctuation marks are symbols, not text: the pound sign for money in pounds, quotation marks for a quote. Letters and digits stay out.
 
 **Don't hard-code a colour.** A symbol is drawn in `currentColor`, so it follows the text colour, the accent and the high-contrast theme.
 
@@ -60,3 +62,4 @@ Where a symbol has a simplified drawing, both sizes use it: the scalable symbol 
 | Date | Changes |
 | --- | --- |
 | December 19, 2026 | New page. Symbols are fitted to the pixel grid at 16 and 24 px. |
+| December 20, 2026 | Currency signs and punctuation marks may be drawn; a punctuation mark's head may be filled up to a radius of 2.75 units. |
