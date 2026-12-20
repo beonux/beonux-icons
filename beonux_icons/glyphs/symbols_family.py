@@ -145,3 +145,17 @@ HELMET = g(
     fill="M3.5 14C3.5 9 8 5.5 13.5 5.5C18 5.5 20.5 8.5 20.5 12C20.5 14 19.5 15.5 17.5 15.5H5A1.5 1.5 0 0 1 3.5 14Z",
     line=("M8 9.5L9.5 12.5", "M12.5 8.5L13.5 11.5", "M16.8 9.2L17.3 12.3", "M7 15.5L9 19.5H12"),
 )
+
+# --- batch 2: P0 meanings with no drawing yet --------------------------------------------
+# File text: a page with its folded corner and three lines of text.
+FILE_TEXT = g(
+    fill="M7 3.5H13.5L18.5 8.5V18.5A2 2 0 0 1 16.5 20.5H7.5A2 2 0 0 1 5.5 18.5V5A1.5 1.5 0 0 1 7 3.5Z",
+    line=(poly(13.5, 3.5, 13.5, 8.5, 18.5, 8.5), "M8.5 12H15.5", "M8.5 15H15.5", "M8.5 18H12.5"),
+)
+# Bank: a pediment over three columns on one step (an institution).
+BANK = g(
+    fill=poly(12, 3.5, 20, 7.5, 4, 7.5, closed=True),
+    line=("M7 10.5V16.5M12 10.5V16.5M17 10.5V16.5", "M4 19.5H20"),
+)
+# Shield: the core shield on its own (protection, before any verdict).
+SHIELD = g(fill="M12 3.5L18.5 6.2V11.6C18.5 15.7 15.7 19 12 20.5C8.3 19 5.5 15.7 5.5 11.6V6.2Z")

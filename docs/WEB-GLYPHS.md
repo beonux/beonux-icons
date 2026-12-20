@@ -45,7 +45,10 @@ to a visible label is decoration: give it `aria-hidden="true"`.
 `index.json` lists every glyph with its title, source icon, file and
 16 px file (`file_16`). The glyphs move into the web icon family
 (`icons/`, [STYLES.md](STYLES.md)) as their solid, duotone and flat
-siblings are drawn; `glyphs/` keeps every name for v1.
+siblings are drawn; `glyphs/` keeps every name for v1. A glyph that has
+moved carries the family name in its `family` field (`rss` is the
+family's `newspaper`); both files draw the same paths. 17 have moved,
+in family batch 2.
 
 | Web name | Catalogue icon | Title |
 | :--- | :--- | :--- |

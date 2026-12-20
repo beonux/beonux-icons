@@ -121,7 +121,9 @@ Names are kebab-case, base noun first (`search-check`, `eye-off`).
 Other names a meaning answers (Lucide-style ones such as `building-2`,
 `triangle-alert`, `refresh-cw`) are `aliases` in `index.json`, never
 second files. `glyphs/` keeps its 55 names for v1, and each moves into
-`icons/` when its siblings are drawn.
+`icons/` when its siblings are drawn: the meaning keeps the glyph's
+catalogue drawing, so its line files draw the same paths (a build
+check), and `glyphs/index.json` names it in the glyph's `family` field.
 
 Use inline SVG for interface icons, so `currentColor` follows the text; a
 CSS mask (`mask: url(...) center/contain no-repeat; background:
@@ -147,6 +149,8 @@ files. Give an icon next to a visible label `aria-hidden="true"`.
   in `index.json`, and nothing else is exported
 - The line style is exactly the catalogue Symbol; the 24 px file is the
   full drawing, the 16 px file the hand-tuned one
+- A web glyph that moved into the family draws the same paths in its
+  line files as in `glyphs/`
 - The duotone is the line style plus its tone, at 0.3
 - Every sibling stays within 1 unit of the line drawing's outer edge;
   solid and flat fill it to within 1.5 units
@@ -192,6 +196,38 @@ already drew.
 | `house` | Home | `actions/go-home` | blue |
 | `eye` | Show | `actions/view-reveal` | violet |
 | `eye-off` | Hide | `actions/view-conceal` | violet |
+
+Batch 2, the audit's remaining P0 meanings with seven or more uses on
+the owner's sites, by usage count: 17 web glyphs moving into the family
+(`glyphs/rss.svg` is `newspaper`), 3 new drawings (`bank`, `file-text`
+and `shield`), and 4 the catalogue already drew.
+
+| Name | Title | Line drawing | Hue |
+| :--- | :--- | :--- | :--- |
+| `search` | Search | `status/search` | blue |
+| `dark-mode` | Dark mode | `status/weather-clear-night` | amber |
+| `light-mode` | Light mode | `status/weather-clear` | amber |
+| `menu` | Menu | `actions/open-menu` | neutral-mid |
+| `chevron-down` | Chevron down | `actions/pan-down` | neutral-mid |
+| `close` | Close | `actions/window-close` | neutral-mid |
+| `newspaper` | News | `mimetypes/internet-feed` | blue |
+| `language` | Language | `actions/language` | blue |
+| `bank` | Bank | `actions/bank` | green |
+| `code` | Code | `actions/code` | violet |
+| `chat` | Chat | `actions/chat` | blue |
+| `globe` | Globe | `apps/internet-web-browser` | teal |
+| `terminal` | Terminal | `apps/kitty` | violet |
+| `file-text` | Text file | `actions/file-text` | blue |
+| `completed` | Completed | `status/process-completed` | green |
+| `cpu` | Processor | `apps/beonux-hardware` | neutral-mid |
+| `chevron-up` | Chevron up | `actions/pan-up` | neutral-mid |
+| `clock` | Clock | `apps/clock` | amber |
+| `lock` | Lock | `status/lock` | green |
+| `shield` | Shield | `actions/shield` | green |
+| `repeat` | Repeat | `actions/media-playlist-repeat` | teal |
+| `chart-bar` | Bar chart | `actions/chart-bar` | lime |
+| `info` | Information | `status/dialog-information` | blue |
+| `download` | Download | `actions/document-save` | teal |
 
 ## Adding a batch
 

@@ -19,7 +19,7 @@ from pathlib import Path
 from picosvg import svg_pathops as ops
 from picosvg.svg_types import SVGPath
 
-from beonux_icons import catalog, palette, render
+from beonux_icons import catalog, palette, render, web_glyphs
 from beonux_icons.family import FAMILY, line_glyph, web
 from beonux_icons.family import render as R
 from scripts.check_svgs import problems
@@ -117,6 +117,21 @@ class LineIsTheSymbol(unittest.TestCase):
                     plain = re.sub(r'<g class="bx-tone"[^>]*>.*?</g>', "", duo)
                     self.assertEqual(plain, web.svg(m, "line", size, reg))
                     self.assertIn(f'opacity="{R.TONE}"', duo)
+
+
+class MovedGlyphs(unittest.TestCase):
+    """A web glyph moves into the family with its drawing: the line files draw the same paths."""
+
+    def test_moved_glyphs_keep_their_paths(self):
+        reg = catalog.load()
+        moved = {name: web_glyphs.moved(ref) for name, ref in web_glyphs.GLYPHS.items() if web_glyphs.moved(ref)}
+        self.assertIn("search", moved)
+        for name, family in moved.items():
+            for size in R.SIZES:
+                with self.subTest(glyph=name, size=size):
+                    glyph = re.sub(r"<title>.*?</title>", "", web_glyphs.svg(name, reg, size))
+                    icon = re.sub(r"<title>.*?</title>", "", web.svg(FAMILY[family], "line", size, reg))
+                    self.assertEqual(glyph, icon)
 
 
 class Silhouette(unittest.TestCase):

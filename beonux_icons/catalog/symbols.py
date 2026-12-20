@@ -62,6 +62,10 @@ _ACTIONS: dict[str, tuple] = {
     "thumbs-down": (F.THUMBS_DOWN, "Not helpful", False),
     "wrench": (F.WRENCH, "Configure", False),
     "helmet": (F.HELMET, "Helmet", False),
+    # batch 2 (family.batch02): its new drawings
+    "file-text": (F.FILE_TEXT, "Text file", False),
+    "shield": (F.SHIELD, "Shield", False),
+    "bank": (F.BANK, "Bank", False),
 }
 
 ENTRIES: dict[str, dict[str, Icon]] = {

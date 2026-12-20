@@ -1,6 +1,6 @@
 """Write a live-SVG review page of the web icon family (docs/STYLES.md).
 
-Usage: python3 -m tools.family_sheet <out.html> [--batch N]
+Usage: python3 -m tools.family_sheet <out.html> [--batch N [N ...]]
 
 The Build Workbook's specimen style (Build the icon themes, p. 21): every
 drawing on Porcelain and Dusk side by side, inked per surface, sentence-
@@ -117,15 +117,23 @@ def meaning_row(m: Meaning, reg: catalog.Registry) -> str:
     )
 
 
-def page(batch: tuple[Meaning, ...], number: int) -> str:
-    """The whole review page for one batch."""
+def _label(numbers: list[int]) -> str:
+    if len(numbers) == 1:
+        return f"Batch {numbers[0]}"
+    return "Batches " + ", ".join(map(str, numbers[:-1])) + f" and {numbers[-1]}"
+
+
+def page(batches: dict[int, tuple[Meaning, ...]]) -> str:
+    """The whole review page for one or more batches, every style first, then each meaning."""
     reg = catalog.load()
-    body = "".join(style_row(s, batch, reg) for s in render.STYLES) + "".join(meaning_row(m, reg) for m in batch)
+    meanings = tuple(m for batch in batches.values() for m in batch)
+    label = _label(list(batches))
+    body = "".join(style_row(s, meanings, reg) for s in render.STYLES) + "".join(meaning_row(m, reg) for m in meanings)
     return (
         "<!doctype html><html lang=en><meta charset=utf-8>"
         "<meta name=viewport content='width=device-width,initial-scale=1'>"
-        f"<title>beonux icons, family batch {number}</title><style>{CSS}</style><main>"
-        f'<p class="eyebrow">BEONUX ICONS | WEB FAMILY</p><h1>Batch {number}: {len(batch)} meanings in four styles</h1>'
+        f"<title>beonux icons, family {label.lower()}</title><style>{CSS}</style><main>"
+        f'<p class="eyebrow">BEONUX ICONS | WEB FAMILY</p><h1>{label}: {len(meanings)} meanings in four styles</h1>'
         '<p class="lede">Live SVG from <code>make web</code>, inked per surface. Ladders at 16 (the hand-tuned 16 px '
         "file), 24 and 32 px; heroes at 48; each meaning at 48 and 160 px below. Zoom in: nothing is rasterised.</p>"
         f"{body}</main></html>\n"
@@ -133,12 +141,12 @@ def page(batch: tuple[Meaning, ...], number: int) -> str:
 
 
 def main() -> None:
-    """Write the review page for one batch."""
+    """Write the review page for one or more batches (the last batch by default)."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("out")
-    ap.add_argument("--batch", type=int, default=len(BATCHES))
+    ap.add_argument("--batch", type=int, nargs="+", default=[len(BATCHES)])
     args = ap.parse_args()
-    Path(args.out).write_text(page(BATCHES[args.batch - 1], args.batch), encoding="utf-8")
+    Path(args.out).write_text(page({n: BATCHES[n - 1] for n in args.batch}), encoding="utf-8")
 
 
 if __name__ == "__main__":

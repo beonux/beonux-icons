@@ -21,8 +21,16 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   search, store, building, thumbs up and down, wrench and helmet (new
   Symbols, also in the icon themes), and monitor, send, refresh, shield
   check, warning, home, eye and eye off.
-- `python3 -m tools.family_sheet` writes a live-SVG review page of a
-  batch on Porcelain and Dusk.
+- Web family batch 2, the remaining P0 meanings with seven or more uses:
+  search, dark and light mode, menu, chevrons up and down, close,
+  newspaper, language, bank, code, chat, globe, terminal, text file,
+  completed, processor, clock, lock, shield, repeat, bar chart,
+  information and download. 17 web glyphs move into the family with
+  their drawings, and `glyphs/index.json` names each one's family
+  meaning (`family`). Bank, text file and shield are new Symbols, also
+  in the icon themes.
+- `python3 -m tools.family_sheet` writes a live-SVG review page of one
+  or more batches on Porcelain and Dusk.
 
 - Theme marks: a logo for each of the 37 static-site themes, one beonux
   glyph each, 23 of them reused from the catalogue and 14 newly drawn

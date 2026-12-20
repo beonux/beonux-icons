@@ -10,9 +10,10 @@ from __future__ import annotations
 from .. import catalog
 from ..glyphs.base import Glyph
 from .batch01 import BATCH as BATCH01
+from .batch02 import BATCH as BATCH02
 from .model import Duotone, Fill, Meaning
 
-BATCHES: tuple[tuple[Meaning, ...], ...] = (BATCH01,)
+BATCHES: tuple[tuple[Meaning, ...], ...] = (BATCH01, BATCH02)
 FAMILY: dict[str, Meaning] = {m.name: m for batch in BATCHES for m in batch}
 
 __all__ = ["BATCHES", "FAMILY", "Duotone", "Fill", "Meaning", "line_glyph"]

@@ -21,6 +21,7 @@ from pathlib import Path
 
 from . import catalog
 from .catalog.spec import Icon
+from .family import FAMILY
 from .family.render import line
 
 FOLDER = "glyphs"
@@ -116,6 +117,12 @@ def svg(name: str, reg: catalog.Registry | None = None, size: int = SIZE) -> str
     return line(icon.symbolic_glyph, size, title(name))
 
 
+def moved(ref: str) -> str | None:
+    """The web family meaning drawn from catalogue icon `ref`, once the glyph has moved
+    into ``icons/`` (docs/STYLES.md); its line file draws the same paths."""
+    return next((m.name for m in FAMILY.values() if m.source == ref), None)
+
+
 def export(root: Path) -> int:
     """Write every web glyph and ``index.json`` under ``root``; return the SVG count."""
     reg = catalog.load()
@@ -125,6 +132,9 @@ def export(root: Path) -> int:
         (root / f"{name}.svg").write_text(svg(name, reg), encoding="utf-8")
         (root / str(SMALL) / f"{name}.svg").write_text(svg(name, reg, SMALL), encoding="utf-8")
         small = f"{SMALL}/{name}.svg"
-        index.append({"name": name, "title": title(name), "source": ref, "file": f"{name}.svg", "file_16": small})
+        entry = {"name": name, "title": title(name), "source": ref, "file": f"{name}.svg", "file_16": small}
+        if family := moved(ref):
+            entry["family"] = family
+        index.append(entry)
     (root / "index.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
     return 2 * len(GLYPHS)
