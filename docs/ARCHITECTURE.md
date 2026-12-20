@@ -55,7 +55,10 @@ Separately, `beonux_icons/web.py` (`make web`) renders every Mark into
 `build/web/ssg-themes/`: the Symbol as a header logo (adaptive, light,
 dark and `currentColor`), the plain glyph in its hue at 16 px as a
 favicon and at 128 as an icon (no tile), and `index.json`. That folder is the web subset published
-to cloudcdn.pro ([THEME-MARKS.md](THEME-MARKS.md)).
+to cloudcdn.pro ([THEME-MARKS.md](THEME-MARKS.md)), with
+`build/web/glyphs/`, which `beonux_icons/web_glyphs.py` fills with the
+`-symbolic` drawing of each catalogue icon a website uses, in
+`currentColor` ([WEB-GLYPHS.md](WEB-GLYPHS.md)).
 
 The tools (`tools/`) read the built themes: `coverage.py` writes
 `docs/COVERAGE.md`, `svgsheet.py` and `context.py` write review sheets,

@@ -12,7 +12,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 ### Added
 
 - Theme marks: a logo for each of the 37 static-site themes, one beonux
-  glyph each, 20 of them reused from the catalogue and 17 newly drawn
+  glyph each, 23 of them reused from the catalogue and 14 newly drawn
   (`beonux_icons/marks.py`, [docs/THEME-MARKS.md](docs/THEME-MARKS.md)).
 - `make web` exports their web subset to `build/web/ssg-themes/`: a
   header logo (adaptive, light, dark and `currentColor`), and a 16 px
@@ -20,11 +20,25 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   per mark, with `index.json`. `make web-check`,
   part of `make check`, holds it to the inert-SVG rule.
 - `python3 -m tools.sheet marks` renders the marks for review.
+- Symbols for apps and websites, drawn by beonux: menu, heart, cart,
+  payment card, bar and line charts, code, cloud, chat, flag, language,
+  branch, commit, merge, pull request, fork, document import (the pair
+  of v0.0.2's document export), the checkbox and radio set (in
+  `checkbox-checked`'s frame), process completed and agent, with the
+  names each answers in the reference themes as aliases; v0.0.2's
+  export, keyboard brightness and send-to drawings take the reference
+  names too. The cloud, card and conversation are the saas,
+  payments and consulting marks' drawings too.
+- The Design System's `agent` now resolves, as do `close`, `rss`,
+  `map-marker`, `dark-mode`, `light-mode` and `chevron-*`.
+- `make web` also exports 55 web glyphs to `build/web/glyphs/`:
+  catalogue Symbols in `currentColor`, no tile, with `index.json`
+  ([docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md)).
 
 ### Changed
 
-- AGENTS.md rule 6: the theme marks' web subset goes to cloudcdn.pro
-  with the README logo and the guideline figures.
+- AGENTS.md rule 6: the web subset (the theme marks and the web glyphs)
+  goes to cloudcdn.pro with the README logo and the guideline figures.
 - `scripts/check_svgs.py --web` (`make web-check`) allows the web
   subset's one style sheet, the exact `prefers-color-scheme` colour rule,
   and nothing else; the icon themes still allow none.

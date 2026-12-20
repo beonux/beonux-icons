@@ -38,6 +38,13 @@ where its own masters break its rules.
   switches between Porcelain and Dusk with `prefers-color-scheme`, as the
   brand's `favicon.svg` does. The Design System has no web-icon recipe for
   anything but the beonux logo; this one should be recorded there.
+- **Web glyphs.** Catalogue Symbols exported for websites in
+  `currentColor`, the 24 px drawing, no tile ([WEB-GLYPHS.md](WEB-GLYPHS.md)).
+  The Design System's Symbols rules cover them; the export is not recorded
+  there yet.
+- **The agent Symbol's geometry.** `agent` was measured from the Symbols
+  sheet render (p. 37), not taken from a Design System source file; replace
+  it with the master when the Design System publishes one.
 
 - **Ceramic ink.** Owner decision 2026-12-19, kept against the Design Guidelines 0.0.4: every
   Ceramic glyph reaches 3:1 on both stops of its tile, as the guide's own Accessibility rule asks

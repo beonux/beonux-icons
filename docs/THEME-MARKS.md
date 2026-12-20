@@ -73,15 +73,15 @@ names; a test checks there is no collision.
 | `docs` | Docs | a page with index tabs | blue | new |
 | `specification` | Specification | a sheet with a set-square | violet | new |
 | `generator` | Generator | a bolt | amber | new |
-| `saas` | SaaS | a cloud | teal | new |
+| `saas` | SaaS | a cloud | teal | `actions/cloud` |
 | `fintech` | Fintech | a wallet | teal | new |
-| `payments` | Payments | a card | amber | new |
+| `payments` | Payments | a card | amber | `actions/payment-card` |
 | `banking` | Banking | a bank: pediment and columns | green | new |
 | `accounting` | Accounting | a calculator | lime | `apps/accessories-calculator` |
 | `data` | Data | a database cylinder | teal | `mimetypes/x-office-database` |
 | `dashboard` | Dashboard | a bar chart | neutral-dark | `mimetypes/x-office-chart` |
 | `audio` | Audio | headphones | purple | `devices/audio-headphones` |
-| `consulting` | Consulting | two speech bubbles | blue | new |
+| `consulting` | Consulting | two speech bubbles | blue | `actions/chat` |
 | `investment` | Investment | a rising line with an arrow | amber | new |
 | `advisor` | Advisor | a compass | neutral-dark | new |
 | `agency` | Agency | a briefcase | magenta | `categories/applications-office` |

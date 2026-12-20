@@ -5,7 +5,8 @@ Each is one idea on the 24-unit grid (Design Guidelines 0.0.4, Icons,
 portrait or 20 x 16 landscape, the shield's weight, at most 12 strokes,
 round caps and joins, no text. A ``small=`` drawing is the hand-tuned 16
 and 24 px version ("Sizes", p. 35). Meanings that beonux already draws are
-not redrawn here: ``beonux_icons.marks`` points at those glyphs.
+not redrawn here: ``beonux_icons.marks`` points at those glyphs, and the
+cloud, card and conversation are Symbols in ``glyphs.symbols_web``.
 """
 
 from dataclasses import replace
@@ -68,8 +69,6 @@ AI = g(
 )
 # Generator: a bolt, the spark that makes the pages.
 GENERATOR = g(fill=poly(13.5, 3.5, 5.5, 13.5, 11.5, 13.5, 10.5, 20.5, 18.5, 10.5, 12.5, 10.5, closed=True))
-# SaaS: software as a cloud, on the landscape keyline.
-SAAS = g(fill="M7.5 18.5A4.5 4.5 0 0 1 6.6 9.6A6 6 0 0 1 17.6 9.3A4.6 4.6 0 0 1 17 18.5Z")
 
 # --- Money -----------------------------------------------------------------
 # Fintech: a wallet with its clasp.
@@ -77,11 +76,6 @@ FINTECH = g(
     fill=rect(3.5, 5.5, 16, 14, 2.4),
     line="M20.5 10H16.5C15.1 10 14 11.1 14 12.5C14 13.9 15.1 15 16.5 15H20.5Z",
     dot=circ(16.6, 12.5, 0.9),
-)
-# Payments: a card with its stripe.
-PAYMENTS = g(
-    fill=rect(3, 5.5, 18, 13, 2.4),
-    line=("M3 9.5H21", "M6.5 15H10.5"),
 )
 # Banking: a pediment on three columns.
 BANKING = g(
@@ -98,12 +92,6 @@ ADVISOR = g(
     line=poly(15.2, 8.8, 13.3, 13.3, 8.8, 15.2, 10.7, 10.7, closed=True),
     dot=circ(12, 12, 0.9),
 )
-# Consulting: two speech bubbles, a conversation.
-CONSULTING = g(
-    fill="M5.5 4H13C14.1 4 15 4.9 15 6V10.5C15 11.6 14.1 12.5 13 12.5H8.5L5.5 15V12.5C4.4 12.5 3.5 11.6 3.5 10.5V6C3.5 4.9 4.4 4 5.5 4Z",
-    line="M17.5 9H18.5C19.6 9 20.5 9.9 20.5 11V15.5C20.5 16.6 19.6 17.5 18.5 17.5V20L15.5 17.5H11C9.9 17.5 9 16.6 9 15.5V15",
-)
-
 # --- Life ------------------------------------------------------------------
 # Gym: a dumbbell.
 GYM = g(

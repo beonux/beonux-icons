@@ -1,8 +1,9 @@
-"""Export the web subset: each theme mark as a header logo and a favicon.
+"""Export the web subset: the theme marks and the web glyphs.
 
 Usage: python3 -m beonux_icons.web [--out build/web]
 
-Writes ``<out>/ssg-themes/`` (published to cloudcdn.pro, AGENTS.md rule 6):
+Writes ``<out>/ssg-themes/`` and ``<out>/glyphs/``, published to
+cloudcdn.pro (AGENTS.md rule 6). The marks, per keyword:
 
   <keyword>.svg            header logo: the Symbol in text-primary, Porcelain
                            or Dusk by the reader's colour scheme
@@ -20,7 +21,11 @@ one. The header logo sits in text, so it takes the text colour; the
 favicon and icon carry the hue, the mark's identity (p. 34), walked to
 4.5:1 on each theme's card, the bar for a coloured glyph (Tokens, accent,
 p. 211), so they hold at least 3:1 on common light and dark tab bars.
-Only SVG is written (AGENTS.md rule 4).
+
+The web glyphs (``glyphs/<name>.svg`` and ``glyphs/index.json``) are the
+Symbols a website uses in its text and controls, each the ``-symbolic``
+drawing of a catalogue icon (``web_glyphs.GLYPHS``) in currentColor, with
+no tile either. Only SVG is written (AGENTS.md rule 4).
 """
 
 from __future__ import annotations
@@ -29,7 +34,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import palette, render
+from . import palette, render, web_glyphs
 from .marks import SSG, Mark
 
 FOLDER = "ssg-themes"
@@ -104,8 +109,8 @@ def _entry(mark: Mark, names: list[str]) -> dict[str, object]:
     }
 
 
-def export(out: Path) -> int:
-    """Write the web subset under ``out``; return the number of SVG files."""
+def _export_marks(out: Path) -> int:
+    """Write the theme marks; return the number of SVG files."""
     root = out / FOLDER
     root.mkdir(parents=True, exist_ok=True)
     index, count = [], 0
@@ -119,13 +124,18 @@ def export(out: Path) -> int:
     return count
 
 
+def export(out: Path) -> int:
+    """Write the web subset under ``out``; return the number of SVG files."""
+    return _export_marks(out) + web_glyphs.export(out / web_glyphs.FOLDER)
+
+
 def main() -> None:
-    """Export every theme mark."""
+    """Export the theme marks and the web glyphs."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", default="build/web")
     args = ap.parse_args()
     count = export(Path(args.out))
-    print(f"{FOLDER}: {len(SSG)} marks, {count} SVG files")
+    print(f"{FOLDER}: {len(SSG)} marks; {web_glyphs.FOLDER}: {len(web_glyphs.GLYPHS)} glyphs; {count} SVG files")
 
 
 if __name__ == "__main__":

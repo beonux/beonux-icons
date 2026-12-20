@@ -30,12 +30,14 @@ these are the repository's own, and win where they are stricter.
 6. **Only the logo, the guideline figures and the web subset go to
    cloudcdn.pro.** The README logo is served from there; so are the
    figures in `docs/guidelines/` (`make guide-images`, named
-   `guide-<topic>-<version>.png` and never replaced), and the theme
-   marks' web subset that `make web` exports to `build/web/ssg-themes/`
-   (each mark's header logo and favicon, SVG only;
-   [docs/THEME-MARKS.md](docs/THEME-MARKS.md)). The web subset is
-   generated, never committed, and published by the owner. The icon
-   themes are served from this repository.
+   `guide-<topic>-<version>.png` and never replaced), and the web subset
+   that `make web` exports to `build/web/`: the theme marks in
+   `ssg-themes/` (each mark's header logo and favicon;
+   [docs/THEME-MARKS.md](docs/THEME-MARKS.md)) and the web glyphs in
+   `glyphs/` (catalogue Symbols in `currentColor`;
+   [docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md)), SVG only, never a tile.
+   The web subset is generated, never committed, and published by the
+   owner. The icon themes are served from this repository.
 7. **One drawing per meaning.** A second name for an icon is an alias in the
    catalogue, never a second drawing.
 8. **Design System first.** The beonux Design Guidelines
