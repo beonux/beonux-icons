@@ -310,3 +310,32 @@ CURRENCY_GBP = g(line=(POUND_STEM, POUND_BAR))
 # Pencil: a pencil laid on the diagonal, its sharpened point and the band below the rubber.
 PENCIL_BODY = "M15.5 4.5A2.83 2.83 0 0 1 19.5 8.5L8.5 19.5L4 20L4.5 15.5Z"
 PENCIL = g(fill=PENCIL_BODY, line=("M4.5 15.5L8.5 19.5", "M14 6L18 10"))
+
+# --- batch 5: the meanings the academic site theme asked for --------------------------------
+# File: the text file's page and folded corner, blank (any file, before its kind).
+FILE = g(fill=FILE_TEXT.fill, line=FILE_TEXT.line[0])
+# Scale: a balance on its stand, a pan hung from each end of the beam (weighing, law, licence).
+SCALE_PANS = ("M3.75 14H9.25A2.75 2.75 0 0 1 3.75 14Z", "M14.75 14H20.25A2.75 2.75 0 0 1 14.75 14Z")
+SCALE_STAND = ("M12 4V19.5", "M8.5 19.5H15.5")
+SCALE_BEAM = "M6.5 6.5H17.5"
+SCALE_HANGERS = (poly(3.75, 14, 6.5, 6.5, 9.25, 14), poly(14.75, 14, 17.5, 6.5, 20.25, 14))
+# 16 px: the pans filled (solid halves) and hung wider, so each hanger keeps its gap.
+SCALE_SMALL_PANS = ("M3 13H8A2.5 3 0 0 1 3 13Z", "M16 13H21A2.5 3 0 0 1 16 13Z")
+SCALE_SMALL_HANGERS = (poly(3, 13, 5.5, 6.5, 8, 13), poly(16, 13, 18.5, 6.5, 21, 13))
+SCALE = g(
+    fill=SCALE_PANS,
+    line=(*SCALE_STAND, SCALE_BEAM, *SCALE_HANGERS),
+    small=g(line=(*SCALE_STAND, "M5.5 6.5H18.5", *SCALE_SMALL_HANGERS), dot=SCALE_SMALL_PANS),
+)
+# Quote: a pair of opening quotation marks, each a round head whose tail sweeps up and over.
+# The heads are filled: a ring over a dot of the small-dot radius, so the marks read as
+# punctuation, not as the digit six an open loop draws.
+QUOTE_X = (7, 16)
+QUOTE_TAILS = tuple(f"M{_n(c - 1.4)} 15.5C{_n(c - 1.4)} 11 {_n(c)} 8 {_n(c + 3)} 6.5" for c in QUOTE_X)
+QUOTE_COMMAS = tuple(
+    f"M{_n(c + 3)} 6.5C{_n(c)} 8 {_n(c - 1.4)} 11 {_n(c - 1.4)} 15.5H{_n(c + 1.4)}L{_n(c + 3)} 6.5Z" for c in QUOTE_X
+)
+QUOTE = g(
+    line=(*(circ(c, 15.5, 1.4) for c in QUOTE_X), *QUOTE_TAILS),
+    dot=tuple(circ(c, 15.5, 1.4) for c in QUOTE_X),
+)

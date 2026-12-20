@@ -70,6 +70,14 @@ where its own masters break its rules.
   letters or numbers" (GLYPH-BRIEF.md, Content) does not name currency
   signs; this reads them as symbols, not text. Letters and digits stay out.
   The next edition should say whether currency signs are allowed.
+- **Quotation marks as a glyph.** The academic site theme needs a quote
+  (2026-12-20), so `quote` draws a pair of opening quotation marks,
+  read as a symbol like the pound sign, not as text. Drawn as open loops
+  they read as the digit 66, so each head is filled: a ring over a dot
+  of the small-dot radius (1.4), a solid head of radius 2.15, larger
+  than the Symbols rule's small dots (Icons, "Symbols", p. 37). The next
+  edition should say whether punctuation is allowed and how large a
+  filled head may be.
 - **The agent Symbol's geometry.** `agent` was measured from the Symbols
   sheet render (p. 37), not taken from a Design System source file; replace
   it with the master when the Design System publishes one.

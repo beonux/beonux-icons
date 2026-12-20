@@ -189,7 +189,7 @@ BOOK = Meaning(
     solid=fill(body=_BOOK, line=_BOOK, cut="M12 7.5V18.5"),
     duotone=duo(_BOOK),
     flat=fill(body=_BOOK, soft=_BOOK, detail=_RECTO),
-    aliases=("book-open", "reading", "manual", "documentation"),
+    aliases=("book-open", "reading", "manual", "documentation", "books", "library", "read"),
 )
 
 # --- health --------------------------------------------------------------------------------

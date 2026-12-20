@@ -40,6 +40,11 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   package and pencil. Vinyl, ticket, receipt, pound sterling and pencil
   are new Symbols, also in the icon themes. Monitor also answers
   `computer` and `desktop-computer`; shield is batch 2's.
+- Web family batch 5, the meanings the academic site theme asked for:
+  file, scale, gauge, quote and microphone. File, scale and quote are
+  new Symbols, also in the icon themes; gauge is the power-mode dial and
+  microphone the microphone Symbol. Book also answers `books`, `library`
+  and `read`.
 - `python3 -m tools.family_sheet` writes a live-SVG review page of one
   or more batches on Porcelain and Dusk, each meaning's 16 px file also magnified 4x,
   pixel for pixel.

@@ -87,6 +87,10 @@ _ACTIONS: dict[str, tuple] = {
     "receipt": (F.RECEIPT, "Receipt", False),
     "currency-gbp": (F.CURRENCY_GBP, "Pound sterling", False),
     "pencil": (F.PENCIL, "Edit", False),
+    # batch 5 (family.batch05): the meanings the academic site theme asked for
+    "file": (F.FILE, "File", False),
+    "scale": (F.SCALE, "Scale", False),
+    "quote": (F.QUOTE, "Quote", False),
 }
 
 ENTRIES: dict[str, dict[str, Icon]] = {

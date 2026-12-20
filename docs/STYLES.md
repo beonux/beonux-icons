@@ -281,6 +281,24 @@ request ([DESIGN-DELTA.md](DESIGN-DELTA.md)).
 | `package` | Package | `apps/system-software-package-manager` | amber |
 | `pencil` | Edit | `actions/pencil` | violet |
 
+Batch 5, the meanings the academic site theme asked for (papers,
+licences, performance, quotations and talks): 3 new drawings (`file`,
+`scale` and `quote`) and 2 the catalogue already drew (`gauge` is the
+power-mode dial, `microphone` the microphone Symbol). Book was already
+a meaning, so it is aliases, not a drawing: batch 3's `book` also
+answers `books`, `library` and `read`. `file` is the text file's page
+without its lines, so the two share an outline and differ in what the
+page holds. `quote` draws opening quotation marks as shapes, not as
+type ([DESIGN-DELTA.md](DESIGN-DELTA.md)).
+
+| Name | Title | Line drawing | Hue |
+| :--- | :--- | :--- | :--- |
+| `file` | File | `actions/file` | blue |
+| `scale` | Scale | `actions/scale` | neutral-mid |
+| `gauge` | Gauge | `status/power-mode` | amber |
+| `quote` | Quote | `actions/quote` | violet |
+| `microphone` | Microphone | `status/microphone` | purple |
+
 ## Adding a batch
 
 1. Draw each new line meaning in `glyphs/symbols_family.py` and register
