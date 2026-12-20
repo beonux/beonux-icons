@@ -66,7 +66,7 @@ inert: ## Every built SVG is inert: no script, handler, external reference or bi
 
 WEB := $(BUILD)/web
 
-web: ## Export the theme marks' web subset (logos and favicons, SVG only) to $(WEB)/ for cloudcdn.pro
+web: ## Export the web subset (theme marks and web glyphs, SVG only) to $(WEB)/ for cloudcdn.pro
 	rm -rf $(WEB)
 	$(PY) -m beonux_icons.web --out $(WEB)
 

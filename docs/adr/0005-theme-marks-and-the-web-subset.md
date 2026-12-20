@@ -27,6 +27,10 @@ AGENTS.md rule 6 sent only the README logo there.
   tile: it means "this opens an app", and a website is not one (owner's
   decision, 2026-12-20). It is generated and not committed; the owner
   publishes it to cloudcdn.pro. Rule 6 now names it.
+- The web subset also carries `build/web/glyphs/`: the catalogue Symbols a
+  website uses (menu, search, close, arrows, a cart, a chart), each the
+  icon's own `-symbolic` drawing in `currentColor`, never a web-only
+  drawing and never a tile (docs/WEB-GLYPHS.md, 2026-12-20).
 
 ## Consequences
 
