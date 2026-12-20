@@ -12,9 +12,10 @@ from ..glyphs.base import Glyph
 from .batch01 import BATCH as BATCH01
 from .batch02 import BATCH as BATCH02
 from .batch03 import BATCH as BATCH03
+from .batch04 import BATCH as BATCH04
 from .model import Duotone, Fill, Meaning
 
-BATCHES: tuple[tuple[Meaning, ...], ...] = (BATCH01, BATCH02, BATCH03)
+BATCHES: tuple[tuple[Meaning, ...], ...] = (BATCH01, BATCH02, BATCH03, BATCH04)
 FAMILY: dict[str, Meaning] = {m.name: m for batch in BATCHES for m in batch}
 
 __all__ = ["BATCHES", "FAMILY", "Duotone", "Fill", "Meaning", "line_glyph"]

@@ -64,6 +64,12 @@ where its own masters break its rules.
   three are siblings of the one line drawing, held to its silhouette and
   metaphor, not second drawings. The next edition should carry the four
   recipes, the tone opacity and the flat inks.
+- **A currency sign as a glyph.** The owner asked for a pound sign for the
+  accounting site theme (2026-12-20), so `currency-gbp` draws the sterling
+  sign itself, in two strokes beonux drew. The Design Guidelines' "no text,
+  letters or numbers" (GLYPH-BRIEF.md, Content) does not name currency
+  signs; this reads them as symbols, not text. Letters and digits stay out.
+  The next edition should say whether currency signs are allowed.
 - **The agent Symbol's geometry.** `agent` was measured from the Symbols
   sheet render (p. 37), not taken from a Design System source file; replace
   it with the master when the Design System publishes one.

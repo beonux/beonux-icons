@@ -15,7 +15,7 @@ from __future__ import annotations
 import math
 
 from .actions_kit import LENS, flip, head
-from .base import _n, circ, g, poly, rect
+from .base import _n, arc, circ, g, poly, rect
 
 # --- signals -------------------------------------------------------------------
 # Activity: a pulse trace that ends in the live point (the reading now).
@@ -274,3 +274,39 @@ FOLDER_TREE = g(
         line=("M6.5 8.5V18.5H13", "M6.5 11.5H13"),
     ),
 )
+
+# --- batch 4: the meanings the site themes asked for ---------------------------------------
+# Ticket: an admission ticket, a notch bitten from each end and a perforated stub.
+TICKET_OUTLINE = (
+    "M5 5H19A2 2 0 0 1 21 7V10.25A1.75 1.75 0 0 0 21 13.75V17A2 2 0 0 1 19 19H5A2 2 0 0 1 3 17"
+    "V13.75A1.75 1.75 0 0 0 3 10.25V7A2 2 0 0 1 5 5Z"
+)
+TICKET = g(
+    fill=TICKET_OUTLINE,
+    dot=tuple(circ(15, y, 0.9) for y in (8.5, 12, 15.5)),
+    small=g(fill=TICKET_OUTLINE, line="M15 9V15"),
+)
+# Vinyl: a record on the circle keyline: its label and spindle, and two grooves catching the light.
+VINYL = g(
+    fill=circ(12, 12, 8.5),
+    line=(circ(12, 12, 3.25), arc(12, 12, 6, 200, 250), arc(12, 12, 6, 20, 70)),
+    dot=circ(12, 12, 1),
+    small=g(fill=circ(12, 12, 8.5), line=circ(12, 12, 3.25), dot=circ(12, 12, 1)),
+)
+# Receipt: a till slip torn off along its teeth, three lines of items.
+RECEIPT_SLIP = (
+    "M7.5 3.5H16.5A1.5 1.5 0 0 1 18 5V20.5L16.5 19L15 20.5L13.5 19L12 20.5L10.5 19L9 20.5L7.5 19L6 20.5"
+    "V5A1.5 1.5 0 0 1 7.5 3.5Z"
+)
+RECEIPT = g(
+    fill=RECEIPT_SLIP,
+    line=("M9 8H15", "M9 11.5H15", "M9 15H12.5"),
+    small=g(fill=RECEIPT_SLIP, line=("M9 8.5H15", "M9 12.5H13")),
+)
+# Pound sign: the sterling sign drawn as two strokes: the hooked stem on its foot, and the bar.
+POUND_STEM = "M16.88 6.31A4 4 0 0 0 9.25 8V15.5C9.25 17.7 8.4 19.4 6.5 20.5H17.5"
+POUND_BAR = "M6.5 12.5H13.5"
+CURRENCY_GBP = g(line=(POUND_STEM, POUND_BAR))
+# Pencil: a pencil laid on the diagonal, its sharpened point and the band below the rubber.
+PENCIL_BODY = "M15.5 4.5A2.83 2.83 0 0 1 19.5 8.5L8.5 19.5L4 20L4.5 15.5Z"
+PENCIL = g(fill=PENCIL_BODY, line=("M4.5 15.5L8.5 19.5", "M14 6L18 10"))

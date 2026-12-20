@@ -6,7 +6,9 @@ The Build Workbook's specimen style (Build the icon themes, p. 21): every
 drawing on Porcelain and Dusk side by side, inked per surface, sentence-
 case captions, one row per style with a hero and a contact-sheet ladder
 at 16, 24 and 32 px, then each meaning at 48 and 160 px in all four
-styles. Nothing is rasterised: the page inlines the exported SVG.
+styles, and the 16 px file magnified 4x, pixel for pixel (a canvas
+drawn at 16 px and scaled without smoothing). Everything else is live:
+the page inlines the exported SVG.
 """
 
 from __future__ import annotations
@@ -14,6 +16,7 @@ from __future__ import annotations
 import argparse
 import html
 import re
+import urllib.parse
 from pathlib import Path
 
 from beonux_icons import catalog
@@ -22,7 +25,8 @@ from beonux_icons.family.model import Meaning
 
 SURFACES = (("Porcelain", "#FBF8F3", "#2A2320", "#6B605A"), ("Dusk", "#16172A", "#F1F0F8", "#A9A8BC"))
 LADDER = (16, 24, 32)
-DETAIL = (48, 160)
+DETAIL = (48, 64, 160)
+MAGNIFY = 4  # the 16 px file, pixel for pixel, at this scale
 CAPTION = {
     "line": "Line: the Symbol, stroke 1.5, round caps and joins",
     "solid": "Solid: one filled outline, 2-unit knock-outs",
@@ -51,6 +55,7 @@ figcaption{font-size:13px;font-weight:600;line-height:1.3}
 figcaption small{display:block;font-weight:400;font-size:11.5px;opacity:.7}
 .detail{display:flex;gap:18px;align-items:flex-end;margin-bottom:16px}
 .detail figure{margin:0;text-align:center;font-size:11px}
+canvas.px{image-rendering:pixelated;width:64px;height:64px}
 @media (max-width:900px){.pair{grid-template-columns:1fr}
 }
 """
@@ -61,6 +66,21 @@ def inked(text: str, ink: str, px: int) -> str:
     """An exported SVG inlined at `px`, currentColor resolved to `ink`."""
     text = re.sub(r"<title>.*?</title>", "", _SIZE.sub("", text, count=2))
     return text.replace("<svg ", f'<svg width="{px}" height="{px}" style="color:{ink}" aria-hidden="true" ', 1)
+
+
+PIXELS = """<script>
+for (const c of document.querySelectorAll("canvas.px")) {
+  const img = new Image();
+  img.onload = () => c.getContext("2d").drawImage(img, 0, 0, 16, 16);
+  img.src = c.dataset.src;
+}
+</script>"""
+
+
+def pixels(text: str, ink: str) -> str:
+    """The 16 px file rasterised at 16 px in the browser and shown magnified, smoothing off."""
+    src = "data:image/svg+xml," + urllib.parse.quote(text.replace("currentColor", ink))
+    return f'<canvas class="px" width="16" height="16" data-src="{html.escape(src)}"></canvas>'
 
 
 def _file(m: Meaning, style: str, px: int, reg: catalog.Registry) -> str:
@@ -97,16 +117,20 @@ def style_row(style: str, batch: tuple[Meaning, ...], reg: catalog.Registry) -> 
 
 
 def meaning_row(m: Meaning, reg: catalog.Registry) -> str:
-    """One meaning in the four styles at 48 and 160 px, on both surfaces."""
+    """One meaning in the four styles, 16 px magnified, then 48, 64 and 160 px, on both surfaces."""
 
     def detail(ink: str) -> str:
+        magnified = "".join(
+            f"<figure>{pixels(_file(m, s, 16, reg), ink)}<br>{s.capitalize()}, 16 x{MAGNIFY}</figure>"
+            for s in render.STYLES
+        )
         rows = (
             "".join(
                 f"<figure>{inked(_file(m, s, z, reg), ink, z)}<br>{s.capitalize()}, {z}</figure>" for s in render.STYLES
             )
             for z in DETAIL
         )
-        return "".join(f'<div class="detail">{r}</div>' for r in rows)
+        return "".join(f'<div class="detail">{r}</div>' for r in (magnified, *rows))
 
     head = f'<header class="sec"><p class="eyebrow">{m.category.upper()} | {m.hue}</p><h2>{html.escape(m.title)}</h2>'
     aliases = ", ".join(m.aliases)
@@ -135,8 +159,9 @@ def page(batches: dict[int, tuple[Meaning, ...]]) -> str:
         f"<title>beonux icons, family {label.lower()}</title><style>{CSS}</style><main>"
         f'<p class="eyebrow">BEONUX ICONS | WEB FAMILY</p><h1>{label}: {len(meanings)} meanings in four styles</h1>'
         '<p class="lede">Live SVG from <code>make web</code>, inked per surface. Ladders at 16 (the hand-tuned 16 px '
-        "file), 24 and 32 px; heroes at 48; each meaning at 48 and 160 px below. Zoom in: nothing is rasterised.</p>"
-        f"{body}</main></html>\n"
+        "file), 24 and 32 px; heroes at 48; each meaning below at 16 px magnified 4x (pixel for pixel), then 48, "
+        "64 and 160 px. Zoom in: only the magnified 16 px row is rasterised.</p>"
+        f"{body}</main>{PIXELS}</html>\n"
     )
 
 

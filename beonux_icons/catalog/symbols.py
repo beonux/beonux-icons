@@ -81,6 +81,12 @@ _ACTIONS: dict[str, tuple] = {
     "boxing-glove": (F.BOXING_GLOVE, "Boxing", False),
     "dice": (F.DICE, "Dice", False),
     "folder-tree": (F.FOLDER_TREE, "Folder tree", False),
+    # batch 4 (family.batch04): the meanings the site themes asked for
+    "ticket": (F.TICKET, "Ticket", False),
+    "vinyl": (F.VINYL, "Vinyl record", False),
+    "receipt": (F.RECEIPT, "Receipt", False),
+    "currency-gbp": (F.CURRENCY_GBP, "Pound sterling", False),
+    "pencil": (F.PENCIL, "Edit", False),
 }
 
 ENTRIES: dict[str, dict[str, Icon]] = {

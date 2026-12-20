@@ -285,7 +285,7 @@ MONITOR = Meaning(
     solid=fill(body=(_DISPLAY, *_NECK), cut="M6 14H18"),
     duotone=duo("M5.2 4.5H18.8A2.2 2.2 0 0 1 21 6.7V14H3V6.7A2.2 2.2 0 0 1 5.2 4.5Z"),
     flat=fill(body=_DISPLAY, detail=(_CHIN, *_NECK)),
-    aliases=("display", "screen", "desktop"),
+    aliases=("display", "screen", "desktop", "computer", "desktop-computer"),
 )
 
 _PLANE = poly(19.5, 4.5, 4.5, 10.5, 10.5, 13.5, 13.5, 19.5, closed=True)

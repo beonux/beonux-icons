@@ -35,8 +35,14 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   aid, stopwatch, bicycle, runner, boxing glove, dice, Wi-Fi, server,
   folder tree and book. Fifteen are new Symbols, also in the icon
   themes.
+- Web family batch 4, the meanings the site themes asked for: play,
+  pause, vinyl record, ticket, calculator, receipt, pound sterling,
+  package and pencil. Vinyl, ticket, receipt, pound sterling and pencil
+  are new Symbols, also in the icon themes. Monitor also answers
+  `computer` and `desktop-computer`; shield is batch 2's.
 - `python3 -m tools.family_sheet` writes a live-SVG review page of one
-  or more batches on Porcelain and Dusk.
+  or more batches on Porcelain and Dusk, each meaning's 16 px file also magnified 4x,
+  pixel for pixel.
 - Theme marks: a logo for each of the 30 static-site themes, one beonux
   glyph each that says what the theme is for, since each theme's sample
   brand is its own name: 28 newly drawn (a waveform is reused for audio

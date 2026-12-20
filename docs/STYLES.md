@@ -259,6 +259,28 @@ priority order: 15 new drawings and 9 the catalogue already drew.
 | `folder-tree` | Folder tree | `actions/folder-tree` | blue |
 | `book` | Book | `apps/gnome-books` | lime |
 
+Batch 4, the meanings the static-site themes asked for (audio,
+accounting, open source and academic): 5 new drawings (`vinyl`,
+`ticket`, `receipt`, `currency-gbp` and `pencil`) and 4 the catalogue
+already drew. Desktop and shield were already meanings, so they are
+aliases, not drawings: `monitor` answers `desktop`, `computer` and
+`desktop-computer`, and `shield` is batch 2's drawing unchanged
+(`shield-check` already answers `security`). `currency-gbp` draws
+the sterling sign, a currency sign and not a letter, at the owner's
+request ([DESIGN-DELTA.md](DESIGN-DELTA.md)).
+
+| Name | Title | Line drawing | Hue |
+| :--- | :--- | :--- | :--- |
+| `play` | Play | `actions/media-playback-start` | purple |
+| `pause` | Pause | `actions/media-playback-pause` | purple |
+| `vinyl` | Vinyl record | `actions/vinyl` | purple |
+| `ticket` | Ticket | `actions/ticket` | coral |
+| `calculator` | Calculator | `apps/accessories-calculator` | lime |
+| `receipt` | Receipt | `actions/receipt` | green |
+| `currency-gbp` | Pound sterling | `actions/currency-gbp` | green |
+| `package` | Package | `apps/system-software-package-manager` | amber |
+| `pencil` | Edit | `actions/pencil` | violet |
+
 ## Adding a batch
 
 1. Draw each new line meaning in `glyphs/symbols_family.py` and register
