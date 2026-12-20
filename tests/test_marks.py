@@ -2,57 +2,54 @@
 
 from __future__ import annotations
 
+import math
 import re
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from beonux_icons import brand, catalog, geometry, palette, web
-from beonux_icons.marks import PREFIX, SSG
+from beonux_icons.marks import PREFIX, SSG, WEB_HUES
 from scripts.check_svgs import problems
 from tests.test_icons import CANONICAL, GRID_MAX, GRID_MIN, MAX_STROKES, _coords
 
 ROOT = Path(__file__).resolve().parent.parent
 # The static-site themes gallery, in its order: one mark each.
 THEMES = [
-    "manual",
-    "cli",
-    "library",
-    "cryptography",
-    "science",
-    "opensource",
-    "ide",
-    "app",
-    "security",
-    "platform",
-    "api",
-    "ai",
-    "docs",
-    "specification",
-    "generator",
-    "saas",
-    "fintech",
-    "payments",
-    "banking",
-    "accounting",
-    "data",
-    "dashboard",
-    "audio",
-    "consulting",
-    "investment",
-    "advisor",
-    "agency",
-    "portfolio",
     "academic",
-    "research",
+    "accounting",
+    "advisor",
+    "ai",
+    "app",
+    "audio",
+    "banking",
     "blog",
-    "font",
-    "planner",
-    "gym",
-    "cycling",
-    "product",
+    "cli",
+    "club",
+    "consulting",
+    "dashboard",
+    "data",
+    "docs",
     "ecommerce",
+    "font",
+    "generator",
+    "ide",
+    "investment",
+    "opensource",
+    "payments",
+    "planner",
+    "platform",
+    "portfolio",
+    "product",
+    "research",
+    "saas",
+    "science",
+    "security",
+    "specification",
 ]
+# The least OKLab distance between a web-only hue and any tile hue
+# (red to magenta is 0.086, gold to amber 0.105).
+WEB_HUE_DISTANCE = 0.08
 HEX = re.compile(r"#[0-9A-Fa-f]{3,6}\b")
 
 
@@ -79,11 +76,27 @@ class Marks(unittest.TestCase):
             with self.subTest(mark=keyword):
                 if id(mark.glyph) not in CANONICAL:
                     self.assertLessEqual(mark.glyph.strokes(), MAX_STROKES)
-                self.assertIn(mark.hue, palette.HUE)
+                self.assertIn(mark.hue, palette.HUE.keys() | WEB_HUES.keys())
                 self.assertTrue(mark.title and mark.meaning)
                 for d in mark.glyph.fill + mark.glyph.line + mark.glyph.dot:
                     for v in _coords(d):
                         self.assertTrue(GRID_MIN <= v <= GRID_MAX, f"{keyword}: {v}")
+
+    def test_neighbours_never_share_a_hue(self):
+        hues = [m.hue for m in SSG.values()]
+        self.assertEqual([k for k, a, b in zip(THEMES[1:], hues, hues[1:], strict=False) if a == b], [])
+
+    def test_web_hues_keep_clear_of_the_tile_hues(self):
+        """A web-only family is its own colour, not a near copy of a Ceramic hue (OKLab distance)."""
+
+        def lab(colour: str) -> tuple[float, float, float]:
+            light, chroma, hue = palette.to_oklch(colour)
+            return light, chroma * math.cos(math.radians(hue)), chroma * math.sin(math.radians(hue))
+
+        for hue, (top, _) in WEB_HUES.items():
+            for key, (other, _, _) in palette.CERAMIC.items():
+                with self.subTest(hue=hue, against=key):
+                    self.assertGreaterEqual(math.dist(lab(top), lab(other)), WEB_HUE_DISTANCE)
 
     def test_every_mark_is_its_own_drawing(self):
         seen: dict[tuple, str] = {}
@@ -158,7 +171,7 @@ class Web(unittest.TestCase):
 
     def test_favicon_and_icon_are_the_glyph_in_its_hue(self):
         files = web.files(SSG["security"])
-        light, dark = web.hue_inks("green")
+        light, dark = web.hue_inks("red")
         for name, px in (("security-favicon.svg", 16), ("security-icon.svg", 128)):
             with self.subTest(file=name):
                 self.assertIn(f'width="{px}" height="{px}"', files[name])

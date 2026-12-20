@@ -38,6 +38,14 @@ where its own masters break its rules.
   switches between Porcelain and Dusk with `prefers-color-scheme`, as the
   brand's `favicon.svg` does. The Design System has no web-icon recipe for
   anything but the beonux logo; this one should be recorded there.
+- **Two hue families for the marks only.** Owner decisions 2026-12-20:
+  the security mark is red, `#E23B4E` to `#A81F33` (OKLCH hue about 20,
+  clear of coral at 34 and magenta at 356), and the portfolio mark is
+  antique gold, `#C89721` to `#946A0C` (hue about 84, darker and less
+  saturated than amber at 78). Neither is a Ceramic tile hue, so neither
+  is in `palette.CERAMIC` or bound by the 18-degree tile spacing; they
+  live in `marks.WEB_HUES`, walked to 4.5:1 like every mark ink. The
+  next edition should carry them if they become tile hues.
 - **Web glyphs.** Catalogue Symbols exported for websites in
   `currentColor`, the 24 px drawing, no tile ([WEB-GLYPHS.md](WEB-GLYPHS.md)).
   The Design System's Symbols rules cover them; the export is not recorded

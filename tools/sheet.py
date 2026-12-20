@@ -16,7 +16,7 @@ import tempfile
 from pathlib import Path
 
 from beonux_icons import build, marks, render
-from beonux_icons.catalog.spec import Icon, ceramic
+from beonux_icons.catalog.spec import Icon, symbol
 
 RSVG = shutil.which("rsvg-convert") or "/usr/bin/rsvg-convert"
 MAGICK = shutil.which("magick") or "/usr/bin/magick"
@@ -57,9 +57,9 @@ def _args() -> argparse.Namespace:
 
 
 def _entries(module: str) -> list[tuple[str, Icon]]:
-    """A catalogue area's icons, or the theme marks as Ceramic tiles."""
+    """A catalogue area's icons, or the theme marks as Symbols (a website is not an app: no tile)."""
     if module == "marks":
-        return [(m.name, ceramic(m.glyph, m.hue, m.title)) for m in marks.SSG.values()]
+        return [(m.name, symbol(m.glyph, m.title)) for m in marks.SSG.values()]
     mod = importlib.import_module(f"beonux_icons.catalog.{module}")
     return [(n, i) for ctx in mod.ENTRIES.values() for n, i in ctx.items()]
 
