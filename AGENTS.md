@@ -3,6 +3,8 @@
 
 # AGENTS.md: beonux-icons
 
+Until the January 1, 2027 launch merge to `origin/main`, keep all release work on `feat/v0.0.1`. Do not increment the release version or merge the launch PR before then.
+
 beonux-icons generates the beonux icon themes: every icon is an SVG drawn
 from one glyph source and held to the beonux Design System. Its value is
 that the set is original, consistent and checked: one drawing per meaning,

@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sebastienrousseau/beonux-icons/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/beonux-icons/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/beonux-icons"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/beonux-icons?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="https://github.com/beonux/beonux-icons/actions"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-icons/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-icons"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-icons?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-All%20rights%20reserved-blue.svg?style=for-the-badge" alt="License: LicenseRef-beonux-All-Rights-Reserved" height="28" /></a>
-  <a href="https://github.com/sebastienrousseau/beonux-icons/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Python-3.12%2B-93450a.svg?style=for-the-badge&logo=python" alt="Python 3.12 or later" height="28" /></a>
+  <a href="https://github.com/beonux/beonux-icons/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Python-3.12%2B-93450a.svg?style=for-the-badge&logo=python" alt="Python 3.12 or later" height="28" /></a>
 </p>
 
 <p align="center">
@@ -71,7 +71,7 @@ tar -xzf beonux-icons-0.0.2.tar.gz -C ~/.local/share/icons
 ```
 
 The themes are also in [`themes/`](themes/) on `main`: a clone, or a pull, gets the latest icons.
-The archive is attached to each [release](https://github.com/sebastienrousseau/beonux-icons/releases), with
+The archive is attached to each [release](https://github.com/beonux/beonux-icons/releases), with
 `SHA256SUMS` and build provenance ([docs/VERIFYING.md](docs/VERIFYING.md)). From a checkout:
 
 ```sh
@@ -133,6 +133,26 @@ inherits from `beonux` and draws only what differs.
 <p align="center">
   <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-appearances-0.0.1.png" alt="Three app icons in six appearances: Default, Dark, Mono Light, Mono, Tinted Light and Tinted" width="100%" />
 </p>
+
+### Find your way around Beonux
+
+Start with the [Beonux website](https://beonux.github.io/) for a desktop tour, or read the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md) to try it on your hardware.
+
+| Area | Repository | What you’ll find |
+| --- | --- | --- |
+| Discover | [beonux.github.io](https://github.com/beonux/beonux.github.io) | Explore the website and see how the desktop works. |
+| Discover | [beonux-wiki](https://github.com/beonux/beonux-wiki) | Read the handbook, from the first boot to troubleshooting. |
+| Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Build live USB media and try the desktop. |
+| Install | [beonux-src](https://github.com/beonux/beonux-src) | Inspect the CachyOS image, CPU profiles and verified system files. |
+| Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Find the configuration and themes for the graphical installer. |
+| Desktop | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | See the Beonux boot splash. |
+| Desktop | [beonux-shell](https://github.com/beonux/beonux-shell) | Explore the panel, launcher and controls for the niri desktop. |
+| Desktop | [beonux-icons](https://github.com/beonux/beonux-icons) | Browse the icons for the Dusk and Porcelain themes. |
+| Desktop | [beonux-settings](https://github.com/beonux/beonux-settings) | Find the default shortcuts, terminal settings and session configuration. |
+| Maintenance | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Check for an update, try it once and choose which system to keep. |
+| Maintenance | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Inspect the EFI recovery tools for boot slots and Btrfs snapshots. |
+| Project | [beonux-press](https://github.com/beonux/beonux-press) | Find screenshots, artwork and notes for reviewers. |
+| Project | [.github](https://github.com/beonux/.github) | Visit the organization profile and find the community guidelines. |
 
 ---
 
