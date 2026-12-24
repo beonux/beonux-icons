@@ -173,3 +173,7 @@ lean:
 .PHONY: telemetry
 telemetry:
 	@python3 scripts/observability.py
+
+.PHONY: sbom-spdx
+sbom-spdx:
+	@python3 scripts/sbom.py --verify
