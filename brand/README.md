@@ -18,3 +18,7 @@ Black (`#14131A`) goes in `beonux`, white in `beonux-dark`. The symbol never sit
 
 The beonux name and symbol are trademarks of Sebastien Rousseau, governed by `../TRADEMARK.md`.
 Like the rest of this repository they are copyright, all rights reserved (`../LICENSE`).
+
+## Type for editorial artwork
+
+Use Beonux Sans for the title of a specimen, a launch poster or a slide. Keep the supplied wordmark artwork in logos. The font and its separate OFL licence live with the [Beonux typography standard](https://github.com/beonux/beonux-fonts/blob/feat/v0.0.1/docs/TYPOGRAPHY.md).

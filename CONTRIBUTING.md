@@ -37,3 +37,7 @@ Conventional commits: `<type>: <subject>` in at most 50 characters, in the
 imperative (`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
 `build`, `ci`, `chore`), and a body that says what changed and why,
 wrapped at 72 characters.
+
+## Typography
+
+Use the supplied vector wordmark for the Beonux identity. Set editorial headings accompanying icon specimens in Beonux Sans. [Beonux typography standard](https://github.com/beonux/beonux-fonts/blob/feat/v0.0.1/docs/TYPOGRAPHY.md).

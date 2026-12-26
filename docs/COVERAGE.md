@@ -18,7 +18,7 @@ drawn: their own artwork goes on the plate (`docs/PLATED-APPS.md`, `docs/THIRD-P
 | status | 140 | 140 | 0 |
 | **all** | **3150** | **1564** | **1586** |
 
-The theme answers **4976** icon names in all.
+The theme answers **5100** icon names in all.
 
 ## beonux's own names
 
