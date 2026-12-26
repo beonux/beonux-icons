@@ -136,7 +136,7 @@ inherits from `beonux` and draws only what differs.
 
 ### Find your way around Beonux
 
-Start with the [Beonux website](https://beonux.github.io/) for a desktop tour, or read the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md) to try it on your hardware.
+Start with the [Beonux website](https://beonux.github.io/) for a desktop tour, or read the [live USB guide](https://github.com/beonux/beonux-iso) to try it on your hardware.
 
 | Area | Repository | What you’ll find |
 | --- | --- | --- |
