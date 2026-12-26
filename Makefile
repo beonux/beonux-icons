@@ -23,7 +23,7 @@ EPOCH   := $(shell git log -1 --format=%ct 2>/dev/null || echo 0)
 TAR     ?= $(shell command -v gtar 2>/dev/null || echo tar)
 
 .PHONY: help check all lint fmt test build themes-check coverage coverage-check inert web web-check reproducible dist sbom audit gtk linkcheck \
-        sheets guide-images context demo flags review cache install clean
+        balance sheets guide-images context demo flags review cache install clean
 
 help: ## List the tasks
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -47,6 +47,9 @@ fmt: ## Fix lint and format the Python sources
 
 test: ## Design System conformance tests
 	$(PY) -m unittest discover -s tests -t .
+
+balance: ## Measure the shell drawings and write the figures Lean checks
+	$(PY) -m beonux_icons.balance > proofs/BeonuxIconsProofs/ShellFacts.lean
 
 build: ## Write every theme into $(OUT)/
 	$(PY) -m beonux_icons.build --out $(OUT)

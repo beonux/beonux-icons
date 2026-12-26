@@ -11,6 +11,14 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Added
 
+- 62 symbolic drawings for the desktop shell, so it needs no icon font:
+  pointer and touch, effects, layout, diagonal arrows, switches, crossed
+  out states, weather and moon phases, and more
+  ([catalog/shell.py](beonux_icons/catalog/shell.py)).
+- A balance check for those drawings. `make balance` measures each one and
+  writes the figures as Lean facts, and `proofs/` proves that their named
+  parts follow golden-section steps on the grid and that every drawing's
+  centre stays within its limit.
 - The web icon family ([docs/STYLES.md](docs/STYLES.md),
   [ADR 0007](docs/adr/0007-web-family-styles.md)): each meaning in line,
   solid, duotone and flat, the last three hand-drawn siblings of the line

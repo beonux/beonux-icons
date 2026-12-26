@@ -2,3 +2,5 @@ import BeonuxIconsProofs.Domain
 import BeonuxIconsProofs.I18n
 import BeonuxIconsProofs.Version
 import BeonuxIconsProofs.Security
+import BeonuxIconsProofs.Golden
+import BeonuxIconsProofs.ShellFacts
