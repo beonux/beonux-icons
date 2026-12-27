@@ -11,6 +11,8 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Added
 
+- Follow standards v0.0.27: diagrams carry a caption, a legend and their terms,
+  readable in light and dark, and `make check` holds them to it.
 - A plain tile for the logos of installed apps (`beonux-plate`), and
   drawings for Beonux AI and QR codes. The settings, notes, system
   monitor, colour picker and QR windows of the shell get their own tiles.

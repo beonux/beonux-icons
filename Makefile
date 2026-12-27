@@ -29,6 +29,7 @@ help: ## List the tasks
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
 
 check: lint test themes-check coverage-check inert web-check reproducible audit ## Run every gate CI runs (the single gate)
+	@python3 scripts/check-diagrams.py
 	@echo "make check: all gates passed"
 
 all: check ## Same as check
