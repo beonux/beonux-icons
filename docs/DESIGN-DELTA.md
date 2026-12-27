@@ -15,6 +15,10 @@ where its own masters break its rules.
 
 ## Still only here
 
+- **Golden app tiles.** Owner decision 2026-12-27: the golden ratio decides every size. The
+  tile stays 108 of 128 units with a margin of 10, its fifth golden step. The drawing's box
+  grows from 62.4 to 66.7, its first golden step (`app_tile` in `proofs/`). The 16 and 24 px
+  sizes keep their larger drawing. The next edition should carry these numbers.
 - **Accent preset folders.** `palette.folder_colours()` derives folder colours for each
   `accent-preset-*` in OKLCH (hue rotated, chroma scaled, lightness offsets kept). The Design
   System states the rule; the derived values are not tokens. `beonux-<preset>` themes change only

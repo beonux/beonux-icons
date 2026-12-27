@@ -9,6 +9,9 @@ maps them onto this repository.
   and product names (browsers, chat apps, games, distro logos, `web-*` sites). They resolve to
   the app's own icon, plated on the user's machine by `beonux-iconplate` into the
   `beonux-plated` theme, which inherits this one.
+- **The plate is `apps/beonux-plate`**, the bare silver tile. The logo goes in the tile's golden
+  box: 66.7 units wide, 30.6 from each edge. The Beonux image does this while it is built, for
+  every app it ships (`scripts/plate-icons.py` in beonux-core).
 - **No `web-*` icons ship.** The plater builds web-app icons from each site's manifest.
 - **`BRANDS.md`** (repository root) records each brand's or distro's policy, the decision
   and the date it was checked.

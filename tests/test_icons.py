@@ -13,6 +13,22 @@ from beonux_icons.glyphs import core
 from beonux_icons.outline import outline
 
 # Excerpts of the Design System's shipped masters (Icons group, Security).
+# What the launcher of a new Beonux account shows, by icon name.
+SYSTEM_APPS = (
+    "org.gnome.Nautilus",
+    "org.gnome.DiskUtility",
+    "org.gnome.Papers",
+    "kitty",
+    "accessories-text-editor",
+    "org.beonux.Updates",
+    "beonux-ctl",
+    "beonux-ai",
+    "dev.duxlabs.shell.settings",
+    "dev.duxlabs.shell.notepad",
+    "dev.duxlabs.shell.sysmon",
+    "dev.duxlabs.shell.colorpicker",
+    "dev.duxlabs.shell.qr",
+)
 DS_TILE_START = "M118.00 64.00 C118.00 71.97 117.94 82.67 117.81 87.92 C117.69 93.16 117.51 93.30 117.26 95.45"
 DS_RIM_START = "M117.30 64.00 C117.30 71.87 117.24 82.43 117.12 87.61"
 MAX_STROKES = 12
@@ -140,10 +156,21 @@ class Output(unittest.TestCase):
         self.assertIn('stroke-width="1.5"', render.symbolic(core.SECURITY, 24, "x"))
         self.assertIn('stroke-width="1.875"', render.symbolic(core.SECURITY, 16, "x"))
 
-    def test_ceramic_glyph_matches_design_system(self):
+    def test_ceramic_glyph_is_the_golden_part_of_the_tile(self):
         svg = render.ceramic(core.SECURITY, "green", "Security")
-        self.assertIn('transform="translate(32.8 32.8) scale(2.6)" stroke="#FFFFFF" stroke-width="1.65"', svg)
+        self.assertIn('transform="translate(30.63 30.63) scale(2.781)" stroke="#FFFFFF" stroke-width="1.65"', svg)
         self.assertIn('fill="#FFFFFF" fill-opacity="0.18"', svg)
+
+    def test_the_wired_network_has_one_drawing(self):
+        reg = catalog.load()
+        device, status = reg.entries["devices"]["network-wired"], reg.entries["status"]["nm-device-wired"]
+        self.assertIs(device.symbolic_glyph, status.symbolic_glyph)
+
+    def test_every_app_of_the_system_has_a_tile(self):
+        apps = catalog.load()
+        for name in SYSTEM_APPS:
+            drawn = apps.aliases["apps"].get(name, name)
+            self.assertEqual(apps.entries["apps"][drawn].kind, "ceramic", name)
 
 
 class Contrast(unittest.TestCase):

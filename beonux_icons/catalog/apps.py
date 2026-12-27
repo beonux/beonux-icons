@@ -17,6 +17,8 @@ from ..glyphs import apps_system as S
 from ..glyphs import apps_tools as T
 from ..glyphs import categories as C
 from ..glyphs import core as G
+from ..glyphs import shell_kit as K
+from ..glyphs.base import g
 from .spec import Icon, badge, ceramic
 
 # Functional apps: name -> (glyph, hue by meaning, title).
@@ -100,6 +102,10 @@ _APPS = {
     "dconf-editor": (S.TREE, "violet", "Settings Editor"),
     "desktop-tweaks": (S.SLIDERS, "magenta", "Tweaks"),
     "beonux-welcome": (B.WELCOME, "amber", "Welcome"),
+    # The bare tile. An app with its own mark wears that mark, unchanged, on this.
+    "beonux-plate": (g(), "neutral-light", "Plate"),
+    "beonux-ai": (K.SPARKLE, "purple", "Beonux AI"),
+    "beonux-qr-codes": (K.QR, "neutral-dark", "QR Codes"),
     "beonux-extensions": (B.SYSEXT, "violet", "System Extensions"),
     "beonux-firmware": (B.FIRMWARE, "teal", "Firmware"),
     "beonux-containers": (B.CONTAINERS, "blue", "Containers"),
@@ -170,8 +176,9 @@ _CATEGORY_BADGES = {
 # Aliases, one canonical per line: "canonical: alias alias ...". A canonical
 # may be "context/name" for a drawing that lives in another context.
 _APP_ALIASES = """
+beonux-qr-codes: dev.duxlabs.shell.qr
 helix: com.helix_editor.Helix org.beonux.Editor
-yazi: org.beonux.Files
+yazi: org.gnome.Nautilus org.beonux.Files
 beonux-security: org.beonux.Security
 beonux-power: org.beonux.PowerMode
 beonux-hardware: org.beonux.Hardware
@@ -179,7 +186,7 @@ beonux-dotfiles: org.beonux.Dotfiles
 kitty: org.beonux.Terminal utilities-terminal Etermutilities-terminal Terminal bash br.app.pw3270.terminal com.gexperts.Tilix deepin-terminal gnome-eterm gnome-terminal gnome-xterm io.github.tofudd.lanchat.terminal konsole lxterminal openterm org.gnome.Ptyxis org.gnome.Terminal org.xfce.terminal org.xfce.terminal-settings org.xfce.terminalemulator qterminal terminal-tango terra tilda velocitty xfce-terminal guake yakuake org.kde.yakuake terminator terminix terminology sakura xterm xterm-color xterm-color_32x32 xterm-color_48x48 xterm_32x32 xterm_48x48 finalterm final-term gksu-root-terminal byobu
 beonux-apps: org.beonux.Apps app-launcher gnome-panel-launcher org.xfce.panel.launcher gnome-do synapse ulauncher
 beonux-updates: org.beonux.Updates system-software-update software-update-available software-update-urgent aptdaemon-update-cache aptdaemon-upgrade aptkit-update-cache aptkit-upgrade pamac-updater update-manager zen-icon zen-icon.svg update-notifier
-beonux-ctl: org.beonux.Settings preferences-system configuration_section gtk-preferences org.xfce.settings.editor system-settings preferences-management-service
+beonux-ctl: dev.duxlabs.shell.settings org.beonux.Settings preferences-system configuration_section gtk-preferences org.xfce.settings.editor system-settings preferences-management-service
 beonux-machines: boxes gnome-boxes org.gnome.Boxes virtman virt-manager
 beonux-firmware: org.gnome.Firmware
 beonux-containers: distrobox
@@ -188,7 +195,7 @@ accessories-camera: kamoso cheese org.gnome.Cheese
 accessories-character-map: gnome-character-map gucharmap kcharselect
 accessories-clipboard: beonux-clipboard clipit klipper copyq com.github.hluk.copyq glippy
 accessories-dictionary: dictionary flegita goldendict org.gnome.Dictionary org.xfce.Dictionary stardict xfce4-dict accessories-thesaurus kthesaurus
-accessories-document-viewer: beonux-document-viewer atril gnome-pdf graphics-viewer-document qpdfview xpdf xreader evince org.gnome.Evince okular org.kde.okular gnome-documents org.gnome.Documents
+accessories-document-viewer: org.gnome.Papers beonux-document-viewer atril gnome-pdf graphics-viewer-document qpdfview xpdf xreader evince org.gnome.Evince okular org.kde.okular gnome-documents org.gnome.Documents
 accessories-media-converter: converseen convertall ffmulticonverter oggconvert soundconverter soundconverter-logo soundkonverter gnac transmageddon
 accessories-painting: com.github.PintaProject.Pinta gnome-paint gp gpaint kolourpaint mtpaint mypaint org.mypaint.MyPaint org.tuxpaint.Tuxpaint pinta tuxpaint com.github.maoschanz.drawing
 accessories-podcast: gpodder org.gpodder.gpodder
@@ -201,9 +208,9 @@ clock: alarm-clock cuckoo org.xfce.panel.clock gnome-clocks clockenstein-clocks 
 gnome-break-timer: com.github.vikdevelop.timer
 hamster: org.gnome.Hamster hamster-time-tracker ktimetracker
 gnome-weather: com.github.bitseater.weather io.github.amit9838.weather my-weather-indicator org.gnome.Weather org.gnome.Weather.Application stormcloud io.github.archisman_panigrahi.typhoon typhoon
-notes: basket bijiben com.github.alexkdeveloper.notepad gnome-sticky-notes-applet gnote io.github.nuttyartist.notes knotes org.gnome.Gnote org.gnome.Notes sticky tomboy xfce4-notes-plugin
+notes: dev.duxlabs.shell.notepad basket bijiben com.github.alexkdeveloper.notepad gnome-sticky-notes-applet gnote io.github.nuttyartist.notes knotes org.gnome.Gnote org.gnome.Notes sticky tomboy xfce4-notes-plugin
 gnome-todo: org.gnome.Todo gtg org.gnome.GTG agenda com.github.dahenson.agenda
-gcolor2: gpick agave kcolorchooser
+gcolor2: dev.duxlabs.shell.colorpicker gpick agave kcolorchooser
 screenruler: screenruler-icon
 gnome-screenshot: applets-screenshooter ksnapshot org.gnome.Screenshot org.xfce.screenshooter
 gtk-recordmydesktop: beonux-screen-recorder kazam eidete simplescreenrecorder
@@ -241,7 +248,7 @@ system-software-install: gnome-software org.gnome.Software appgrid aptdaemon-dow
 system-software-package-manager: aptik aptik-gtk dnfdragora gnome-apt gnome-mime-application-x-deb pamac pamac-manager synaptic yumex
 catfish: org.xfce.catfish recoll searchmonkey tracker org.xfce.appfinder xfce4-appfinder
 extensions: 67EF_addoninstaller.0 gnome-shell-extension-prefs org.gnome.Extensions
-utilities-system-monitor: gkrellm gnome-monitor gnome-system-monitor htop ksysguard org.gnome.SystemMonitor org.xfce.taskmanager preferences-system-performance ro.fxdata.taskmonitor.viewer
+utilities-system-monitor: dev.duxlabs.shell.sysmon gkrellm gnome-monitor gnome-system-monitor htop ksysguard org.gnome.SystemMonitor org.xfce.taskmanager preferences-system-performance ro.fxdata.taskmonitor.viewer
 logviewer: gnome-logs gpk-log logview mate-system-log org.gnome.Logs system-utilities-logviewer utilities-log-viewer
 system-error: abrt apport apport-gtk2 bug-buddy gnome-abrt kbugbuster
 bootloader: boot-repair bum grub-customizer

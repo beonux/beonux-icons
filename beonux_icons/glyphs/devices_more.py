@@ -16,11 +16,6 @@ MICROPHONE = g(
     line=("M8.5 7.5H11M8.5 10H11", "M13 7.5H15.5M13 10H15.5"),
     small=g(fill=(rect(8.5, 3, 7, 12.5, 3.5), rect(11, 15.5, 2, 3.5, 0.4), rect(8, 19, 8, 1.8, 0.9))),
 )
-# Wired network: the square plug on its cable, contacts showing.
-NETWORK_WIRED = g(
-    fill=(rect(10.5, 15, 3, 6, 1), "M6.5 5H17.5V13C17.5 14.1 16.6 15 15.5 15H8.5C7.4 15 6.5 14.1 6.5 13Z"),
-    line=("M9 5V7.5M11 5V7.5M13 5V7.5M15 5V7.5", "M10 11.5H14"),
-)
 # Router: a low slab, two antennas, a row of status lights.
 NETWORK_ROUTER = g(
     fill=(rect(5.5, 3.5, 1.8, 9, 0.9), rect(16.7, 3.5, 1.8, 9, 0.9), rect(3, 12.5, 18, 7, 2.2)),

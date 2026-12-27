@@ -33,6 +33,11 @@ theorem drawing_area :
     goldenStep 1 18 11 ∧ goldenStep 2 18 7 ∧ goldenStep 3 18 4 ∧
     18 = 11 + 7 ∧ 11 = 7 + 4 := by decide
 
+/-- An app tile is 108 units of the 128 canvas. The drawing's box is its first
+    golden step, the margin around the tile its fifth. -/
+theorem app_tile :
+    goldenStep 1 108 67 ∧ goldenStep 5 108 10 ∧ 108 + 2 * 10 = 128 := by decide
+
 /-- The offset (x, y)/weight, in eighths of a unit, is at most `limit`
     thousandths of a unit from the middle. -/
 def within (limit : Int) (weight x y : Int) : Bool :=

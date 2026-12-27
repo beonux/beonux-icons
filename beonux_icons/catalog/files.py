@@ -53,7 +53,7 @@ DEVICES = {
     "multimedia-player": device(D.MULTIMEDIA_PLAYER, "Media Player"),
     "network-router": device(E.NETWORK_ROUTER, "Router"),
     "network-server-nas": device(E.NETWORK_NAS, "Network Storage"),
-    "network-wired": device(E.NETWORK_WIRED, "Wired Network"),
+    "network-wired": device(G.SYM["network-wired"], "Wired Network"),
     "phone": device(D.PHONE, "Phone"),
     "printer": device(D.PRINTER, "Printer"),
     "scanner": device(D.SCANNER, "Scanner"),

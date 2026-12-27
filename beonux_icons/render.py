@@ -135,15 +135,19 @@ def _tile(sheen: bool) -> str:
     )
 
 
-# (scale, stroke) of a tile glyph per size. At 128 these are the Design
-# System's 2.6x and 1.65; the hand-tuned small sizes draw the (simplified)
-# glyph larger and heavier so it survives as a mark, not a speck.
-TILE_GLYPH = ((16, 3.35, 2.4), (24, 3.05, 2.15), (32, 2.6, 2.0))
+# The golden ratio sizes a tile (the owner's decision, 2026-12-27): the tile is
+# 108 units, its margin 10 (the fifth golden step) and the drawing's box 67 (the
+# first). Golden.lean proves the three steps. The box is GRID units of `GOLDEN`.
+GRID = 24
+GOLDEN = round(2 * geometry.HALF * 0.618034 / GRID, 3)
+# (scale, stroke) of a tile glyph per size. The hand-tuned small sizes draw the
+# (simplified) glyph larger and heavier so it survives as a mark, not a speck.
+TILE_GLYPH = ((16, 3.35, 2.4), (24, 3.05, 2.15), (32, GOLDEN, 2.0))
 
 
 def tile_glyph(size: int) -> tuple[str, float]:
     """(transform, stroke) for a tile glyph at `size` px."""
-    scale, stroke = 2.6, 1.65
+    scale, stroke = GOLDEN, 1.65
     for limit, s_, w in TILE_GLYPH:
         if size <= limit:
             scale, stroke = s_, w

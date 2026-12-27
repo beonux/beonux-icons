@@ -11,6 +11,9 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Added
 
+- A plain tile for the logos of installed apps (`beonux-plate`), and
+  drawings for Beonux AI and QR codes. The settings, notes, system
+  monitor, colour picker and QR windows of the shell get their own tiles.
 - 62 symbolic drawings for the desktop shell, so it needs no icon font:
   pointer and touch, effects, layout, diagonal arrows, switches, crossed
   out states, weather and moon phases, and more
@@ -110,6 +113,10 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Changed
 
+- The drawing on an app tile fills one golden step of the tile (66.7 of
+  108 units) from 32 pixels up, and `proofs/` proves it.
+- The wired network has one drawing, three joined computers. The old plug
+  looked like a paint brush.
 - Currency signs and punctuation marks may be drawn as glyphs when the
   sign is the meaning, and a punctuation mark's head may be filled up to a
   radius of 2.75 (owner decision 2026-12-20; [docs/GLYPH-BRIEF.md](docs/GLYPH-BRIEF.md),
