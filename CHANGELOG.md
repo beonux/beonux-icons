@@ -68,7 +68,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 - `python3 -m tools.family_sheet` writes a live-SVG review page of one
   or more batches on Porcelain and Dusk, each meaning's 16 px file also magnified 4x,
   pixel for pixel.
-- Theme marks: a logo for each of the 30 static-site themes, one beonux
+- Theme marks: a logo for each of the 30 static-site themes, one Beonux
   glyph each that says what the theme is for, since each theme's sample
   brand is its own name: 28 newly drawn (a waveform is reused for audio
   and the Security shield for security), each with a hand-tuned 16 px
@@ -82,7 +82,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   part of `make check`, holds it to the inert-SVG rule.
 - `python3 -m tools.sheet marks` renders the marks for review, as
   Symbols with no tile.
-- Symbols for apps and websites, drawn by beonux: menu, heart, cart,
+- Symbols for apps and websites, drawn by Beonux: menu, heart, cart,
   payment card, bar and line charts, code, cloud, chat, flag, language,
   branch, commit, merge, pull request, fork, document import (the pair
   of v0.0.2's document export), the checkbox and radio set (in
@@ -104,7 +104,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   context of `beonux`. `make web` exports them to `build/web/flags/` with an
   index (`make flags` alone). The golden-ratio rules, usage for language
   selectors and every simplified emblem are in `docs/FLAGS.md`.
-- The beonux Icons Review, `docs/review/beonux-icons-review-0.0.2.pdf`:
+- The Beonux Icons Review, `docs/review/beonux-icons-review-0.0.2.pdf`:
   the logo, the 30 theme marks and their inks, the 55 web glyphs, the
   web icon family in its four styles and the 257 round flags on Porcelain
   and Dusk, in the Build Workbook 0.0.2's
@@ -153,14 +153,14 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   are now `beonux-mono-dark` and `beonux-tinted-dark`. Choose the theme
   again after updating.
 - Every theme falls back through Papirus, Adwaita and hicolor.
-- The beonux Design Guidelines 0.0.4 and Build Workbook 0.0.2, served
+- The Beonux Design Guidelines 0.0.4 and Build Workbook 0.0.2, served
   from cloudcdn.pro, are the source for every icon rule (`AGENTS.md`,
   `README.md`, `docs/DESIGN-DELTA.md`); the Ceramic ink that differs from
   the guide is recorded there as the owner's decision.
 
 ### Added
 
-- Every name in the Design Guidelines' Icon name reference: the beonux
+- Every name in the Design Guidelines' Icon name reference: the Beonux
   apps' IDs (`org.beonux.Files` and nine more), `caps-lock` and
   `send-to` as aliases, and three new Symbols: `document-export`,
   `keyboard-brightness` and `checkbox-checked`. 726 drawings and 1,377
@@ -169,7 +169,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   ClusterFuzzLite and Atheris on pull requests that touch it, and
   `make check` replays its seed corpus (`fuzz/corpus/check_svgs/`).
 - The README shows the icons in use: a 20-second demo of someone using
-  beonux, from the launcher through Files, Terminal and Settings on the
+  Beonux, from the launcher through Files, Terminal and Settings on the
   niri strip to the control centre and the overview, in Dusk then
   Porcelain (`make demo` renders it from the built themes with
   `tools/demo.py`), and twelve guideline figures, each with a headline
@@ -187,7 +187,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Added
 
-- The beonux icon themes, generated from one glyph source: `Beonux`,
+- The Beonux icon themes, generated from one glyph source: `Beonux`,
   `Beonux-Dark`, seven accent-preset themes with dark twins, and the
   `Mono`, `Mono-Light`, `Tinted` and `Tinted-Light` appearances.
 - 723 drawings in the Design System's tiers: Ceramic app tiles, Settings
@@ -206,13 +206,13 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   Terminal tile, the Appearance badge and the Mono and Tinted tiles.
 - Ceramic glyphs that hold 3:1 against the whole tile: amber and lime
   take the dark `#2A303C` ink, and green and teal are a little deeper.
-- The beonux icon guidelines ([docs/guidelines/](docs/guidelines/README.md)):
+- The Beonux icon guidelines ([docs/guidelines/](docs/guidelines/README.md)):
   principles, colour, Dark Mode, accessibility, right to left, each icon
   type, sizes and naming, with figures drawn from the build
   (`make guide-images`) and served from cloudcdn.pro.
 - An Apple HIG audit of the set ([docs/HIG-AUDIT.md](docs/HIG-AUDIT.md)),
   with what it measured, what it fixed and what needs a decision.
-- The beonux logo as `start-here` and `distributor-logo`, from the
+- The Beonux logo as `start-here` and `distributor-logo`, from the
   brand kit 0.0.1, unchanged.
 - Conformance tests for the Design System: geometry, contrast, glyph
   rules, tiers, coverage, the logo.

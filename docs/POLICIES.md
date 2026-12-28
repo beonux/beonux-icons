@@ -22,5 +22,5 @@ Versions start at 0.0.1 and rise by 0.0.1 per release; 0.1.0 follows
 
 ## Licence
 
-Copyright, all rights reserved ([LICENSE](../LICENSE)); the beonux name,
+Copyright, all rights reserved ([LICENSE](../LICENSE)); the Beonux name,
 logo and icons are trademarks ([TRADEMARK.md](../TRADEMARK.md)).

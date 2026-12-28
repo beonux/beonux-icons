@@ -3,7 +3,7 @@
 
 # Color
 
-Hue carries identity; the glyph carries meaning. beonux uses twelve hue families, and each one stands for a kind of thing, so people learn to find an app by its colour before they read it.
+Hue carries identity; the glyph carries meaning. Beonux uses twelve hue families, and each one stands for a kind of thing, so people learn to find an app by its colour before they read it.
 
 ![Twelve Ceramic tiles, one for each hue family, labelled with the family name and its top and bottom colours](https://cloudcdn.pro/beonux-icons/v1/images/guide-color-0.0.1.png)
 
@@ -38,7 +38,7 @@ Folders and accent-coloured art follow the accent the person picks. Each accent 
 
 | Accent | Value | Theme |
 | --- | --- | --- |
-| Blue | `#3F86E8` | beonux |
+| Blue | `#3F86E8` | Beonux |
 | Indigo | `#6E73E0` | beonux-indigo |
 | Slate | `#6A7896` | beonux-slate |
 | Rose | `#C95A86` | beonux-rose |

@@ -16,7 +16,7 @@ check that every built logo carries the kit's outline exactly (`tests/test_icons
 
 Black (`#14131A`) goes in `beonux`, white in `beonux-dark`. The symbol never sits on a tile.
 
-The beonux name and symbol are trademarks of Sebastien Rousseau, governed by `../TRADEMARK.md`.
+The Beonux name and symbol are trademarks of Sebastien Rousseau, governed by `../TRADEMARK.md`.
 Like the rest of this repository they are copyright, all rights reserved (`../LICENSE`).
 
 ## Type for editorial artwork

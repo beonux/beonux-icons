@@ -1,6 +1,6 @@
 # Plated apps
 
-Reference app names that beonux deliberately does not draw. They keep
+Reference app names that Beonux deliberately does not draw. They keep
 their own artwork, shown on the Design System's neutral plate
 (`beonux-iconplate`), so the theme never imitates a product's identity.
 
@@ -9,7 +9,7 @@ their own artwork, shown on the Design System's neutral plate
 - **Drawn as Ceramic (launchable apps and menu categories only):**
   freedesktop standard app names (`accessories-*`, `system-*`,
   `utilities-*`, `multimedia-*`, `internet-*`, `applications-*`), the
-  beonux apps (`beonux-*`) and desktop utilities whose identity is
+  Beonux apps (`beonux-*`) and desktop utilities whose identity is
   their job: calculator, clocks, weather, calendar, disks, text editor,
   archive manager, viewers. The default apps of GNOME, KDE, Xfce, MATE
   and Cinnamon that present themselves by function (Evince, Totem,
@@ -17,7 +17,7 @@ their own artwork, shown on the Design System's neutral plate
   functional entry, as kitty, yazi and helix are in the Design System.
 - **Drawn as badges:** Settings panes (`preferences-*`, `locale`,
   `system-users`, `session-properties`...), a white Symbol on a flat hue
-  squircle. Cinnamon pane names (`cs-*`) are aliases of the beonux pane
+  squircle. Cinnamon pane names (`cs-*`) are aliases of the Beonux pane
   that means the same, or are not shipped.
 - **Plated (listed below):** any name whose identity is a brand or
   product mark: browsers, chat and social, games (the GNOME games
@@ -393,7 +393,7 @@ Third-party apps with their own artwork, plated like every other game.
 
 ## Desktop-environment panel and menu tools (3)
 
-Tools for panels and menus beonux does not ship; plated when installed.
+Tools for panels and menus Beonux does not ship; plated when installed.
 
 - `menu-editor`: `alacarte`, `ezame`, `kmenuedit`, `menulibre`
 - `panel`: `gnome-panel`, `mate-panel`, `tint2conf`

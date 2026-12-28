@@ -7,7 +7,7 @@
 <h1 align="center">beonux-icons</h1>
 
 <p align="center">
-  Every icon on the beonux desktop: glazed Ceramic app tiles, Settings badges, folders, documents and sharp Symbols, all original, generated from one source and checked against the beonux Design Guidelines.
+  Every icon on the Beonux desktop: glazed Ceramic app tiles, Settings badges, folders, documents and sharp Symbols, all original, generated from one source and checked against the Beonux Design Guidelines.
 </p>
 
 <p align="center">
@@ -109,9 +109,9 @@ gsettings set org.gnome.desktop.interface icon-theme 'beonux-dark'  # Dusk
 
 ## The beonux-icons ecosystem
 
-beonux-icons is the icon layer of beonux. It follows the [beonux Design Guidelines
+beonux-icons is the icon layer of Beonux. It follows the [Beonux Design Guidelines
 0.0.4](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-design-guidelines-0.0.4.pdf) (Icons, Icon theme, the Icon name reference) and the [Build Workbook
-0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf) (Build the icon themes), and takes the logo unchanged from the beonux brand kit. Every theme after the first
+0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf) (Build the icon themes), and takes the logo unchanged from the Beonux brand kit. Every theme after the first
 inherits from `beonux` and draws only what differs.
 
 **Porcelain and Dusk.** Every app icon is a Ceramic tile: a superellipse glazed in its app's hue, lit from above, carrying one white or dark glyph that says what the app does. The same tile holds its edge and its colour on the light Porcelain surface and on the deep blue-black of Dusk.
@@ -182,8 +182,8 @@ Start with the [Beonux website](https://beonux.com/) for a desktop tour, or read
 
 ## Review document
 
-The **beonux Icons Review** sets every mark the web uses on Porcelain and Dusk at the sizes it
-ships: the beonux logo from the brand kit, the 30 theme marks with their inks, the 55 web glyphs,
+The **Beonux Icons Review** sets every mark the web uses on Porcelain and Dusk at the sizes it
+ships: the Beonux logo from the brand kit, the 30 theme marks with their inks, the 55 web glyphs,
 the icon family in its four styles and the 257 round flags with their golden-ratio rules. It follows the format of the Build
 Workbook 0.0.2, and `make review` rebuilds it from LaTeX
 ([docs/review/](docs/review/README.md)).
@@ -266,9 +266,9 @@ Every figure is drawn by `make guide-images` from the built themes, and every ru
 
 Measured against the icon names of the reference theme (names only, no artwork):
 beonux-icons answers every non-brand name outside `apps`, and 671 of 2,257 app names; the
-rest are brands, which beonux never redraws.
+rest are brands, which Beonux never redraws.
 
-| Project | Non-brand reference names answered | beonux's own names answered | Third-party marks redrawn |
+| Project | Non-brand reference names answered | Beonux's own names answered | Third-party marks redrawn |
 | :--- | :---: | :---: | :---: |
 | **beonux-icons** | 894 of 894 | 130 of 130 | none |
 
@@ -300,7 +300,7 @@ See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
 - **Accent presets:** folders and accent art follow the user's accent, held to 4.5:1.
 - **GTK status colours:** status parts of Symbols carry the `success`, `warning` and `error`
   classes.
-- **The beonux logo:** `start-here` and `distributor-logo` from the brand kit, unchanged.
+- **The Beonux logo:** `start-here` and `distributor-logo` from the brand kit, unchanged.
 - **Inert SVG:** no script, event handler, external reference or bitmap in any icon.
 
 ---
@@ -325,15 +325,15 @@ The build itself (`python -m beonux_icons.build`) takes `--out DIR` and `--only 
 | :--- | :--- |
 | `make sheets` | SVG contact sheets of every drawing, Porcelain and Dusk, in `docs/sheets/` |
 | `make context` | the icons in a mock bar, dock, Settings sidebar and 16 px file list, in `docs/sheets/` |
-| `make demo` | `.github/demo.gif`, the README demo: someone using beonux, from the launcher to the overview, Dusk then Porcelain |
+| `make demo` | `.github/demo.gif`, the README demo: someone using Beonux, from the launcher to the overview, Dusk then Porcelain |
 | `make gtk` | nothing: loads the theme through GTK 3 and checks lookups and recolouring |
 
 ---
 
 ## When not to use beonux-icons
 
-- **Outside beonux, modified:** the icons are copyright, all rights reserved. You may use and
-  redistribute them unmodified with beonux; changing them, or shipping them in another
+- **Outside Beonux, modified:** the icons are copyright, all rights reserved. You may use and
+  redistribute them unmodified with Beonux; changing them, or shipping them in another
   product, needs written permission ([LICENSE](LICENSE), [TRADEMARK.md](TRADEMARK.md)).
 - **For brand icons:** browsers, chat and other branded apps keep their own icons; beonux-icons
   does not draw them.
@@ -382,7 +382,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [docs/GLYPH-BRIEF.md](docs/GLYPH-BRIEF.md): the drawing rules
 - [docs/THEME-MARKS.md](docs/THEME-MARKS.md): the static-site theme marks and their web subset
 - [docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md): the web glyphs, catalogue Symbols for websites
-- [docs/review/](docs/review/README.md): the beonux Icons Review, its LaTeX class and how to rebuild it
+- [docs/review/](docs/review/README.md): the Beonux Icons Review, its LaTeX class and how to rebuild it
 - [docs/COVERAGE.md](docs/COVERAGE.md) and [docs/COMPARISON.md](docs/COMPARISON.md): which names are answered
 - [docs/THIRD-PARTY-ICONS.md](docs/THIRD-PARTY-ICONS.md), [docs/PLATED-APPS.md](docs/PLATED-APPS.md) and [BRANDS.md](BRANDS.md): brands
 - [docs/DESIGN-DELTA.md](docs/DESIGN-DELTA.md): what is only here so far, and open decisions
@@ -402,7 +402,7 @@ toolchain is Python 3.12, for building only ([docs/POLICIES.md](docs/POLICIES.md
 ## License
 
 Copyright © 2026 Sebastien Rousseau. All rights reserved ([LICENSE](LICENSE)). The built themes may
-be installed, used and redistributed unmodified with beonux; nothing may be modified or redrawn
-without written permission. The beonux name, logo and icons are trademarks governed by
-[TRADEMARK.md](TRADEMARK.md). Every drawing is original to beonux; the reference icon set
-supplied names only. The logo files in `brand/logo/` come from the beonux brand kit.
+be installed, used and redistributed unmodified with Beonux; nothing may be modified or redrawn
+without written permission. The Beonux name, logo and icons are trademarks governed by
+[TRADEMARK.md](TRADEMARK.md). Every drawing is original to Beonux; the reference icon set
+supplied names only. The logo files in `brand/logo/` come from the Beonux brand kit.

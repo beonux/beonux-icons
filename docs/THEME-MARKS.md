@@ -3,24 +3,24 @@
 
 # Theme marks
 
-Every theme of the static-site themes gallery has a logo: a beonux glyph
+Every theme of the static-site themes gallery has a logo: a Beonux glyph
 that says what the theme is for. The theme's keyword is its name, its URL,
 its sample brand and the mark's meaning. Because the sample brand is just
 the theme's name, the mark has to say specifically what the theme is
 for: a waveform for audio, not headphones; a terminal window with its
 cursor for CLI, not a bare prompt (owner decision, 2026-12-20). The marks live in `beonux_icons/marks.py`; the
-drawings beonux did not already have are in
+drawings Beonux did not already have are in
 `beonux_icons/glyphs/marks_ssg.py`. `make web` exports them
 ([the web subset](#the-web-subset)); they are not part of the freedesktop
 themes, because a website is not an app on the computer.
 
 ## Rules
 
-The marks follow the beonux Design Guidelines 0.0.4, Icons section, and
+The marks follow the Beonux Design Guidelines 0.0.4, Icons section, and
 [GLYPH-BRIEF.md](GLYPH-BRIEF.md):
 
-- **Tier A, beonux originals** (p. 37, "Third-party icons"): every mark is
-  drawn by beonux. No outside artwork, no traced icon theme, no product or
+- **Tier A, Beonux originals** (p. 37, "Third-party icons"): every mark is
+  drawn by Beonux. No outside artwork, no traced icon theme, no product or
   brand mark.
 - **The 24-unit grid and its keylines** (p. 35, "Drawing glyphs"): a
   20-unit circle, an 18-unit square, 16 x 20 portrait or 20 x 16
@@ -32,7 +32,7 @@ The marks follow the beonux Design Guidelines 0.0.4, Icons section, and
 - **Closed shapes are glazed, open strokes are not** (p. 35).
 - **Hand-tuned small sizes** (p. 35, "Sizes"): a mark that does not read
   at 16 px has a `small=` drawing, used at 24 and 16 px.
-- **One drawing per meaning** (p. 35, and AGENTS.md rule 7): where beonux
+- **One drawing per meaning** (p. 35, and AGENTS.md rule 7): where Beonux
   already draws the meaning, the mark points at that glyph (the Reuses
   column). A test checks it is the same object, and that a new drawing is
   not a copy of one in the catalogue.
@@ -121,7 +121,7 @@ owner (AGENTS.md rule 6); nothing here uploads it.
 
 ## Adding a mark
 
-1. Reuse a catalogue glyph when beonux already draws the meaning; draw in
+1. Reuse a catalogue glyph when Beonux already draws the meaning; draw in
    `glyphs/marks_ssg.py` only when it does not.
 2. Add the keyword to `SSG` in `marks.py`, to `THEMES` in
    `tests/test_marks.py` and to the table above.

@@ -1,9 +1,9 @@
 <!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
 <!-- SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved -->
 
-# beonux icon guidelines
+# Beonux icon guidelines
 
-Icons are how people find their way around beonux. A good icon tells you what something is before you read its name, looks like it belongs with every other icon on the screen, and stays sharp at the size it is shown. These guidelines describe how the beonux icons are designed and built, so that the people who draw them, the apps that use them and the themes that extend them all keep to the same rules.
+Icons are how people find their way around Beonux. A good icon tells you what something is before you read its name, looks like it belongs with every other icon on the screen, and stays sharp at the size it is shown. These guidelines describe how the Beonux icons are designed and built, so that the people who draw them, the apps that use them and the themes that extend them all keep to the same rules.
 
 ![Eight Ceramic app icons shown twice, on the light Porcelain surface and on the dark Dusk surface](https://cloudcdn.pro/beonux-icons/v1/images/guide-overview-0.0.1.png)
 
@@ -15,7 +15,7 @@ Icons are how people find their way around beonux. A good icon tells you what so
 
 **Restraint.** No text, no letters, no logos and no second accent colour inside a glyph. Depth comes from the material (the glaze, the rim and the sheen), never from detail.
 
-**Respect.** beonux never redraws a mark that belongs to someone else. A third-party app keeps its own artwork on a neutral plate.
+**Respect.** Beonux never redraws a mark that belongs to someone else. A third-party app keeps its own artwork on a neutral plate.
 
 ## Foundations
 

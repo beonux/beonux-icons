@@ -20,11 +20,11 @@ keeps current.
 | status | 140 | 140 |
 | apps | 2,257 | 671 |
 
-The reference numbers leave out the desktop and game names beonux omits on
+The reference numbers leave out the desktop and game names Beonux omits on
 purpose (`data/out-of-scope.json`). The 1,586 app names not answered are
-brands: beonux never redraws a third-party mark, so those apps keep their
+brands: Beonux never redraws a third-party mark, so those apps keep their
 own icon on a plate ([THIRD-PARTY-ICONS.md](THIRD-PARTY-ICONS.md)).
 
-Beyond the reference, beonux-icons answers the names beonux itself needs
+Beyond the reference, beonux-icons answers the names Beonux itself needs
 (privacy indicators, niri actions, modern file types and devices,
 `data/required-beonux.json`), 4,386 names in all in `beonux`.

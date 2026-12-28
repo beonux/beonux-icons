@@ -9,14 +9,14 @@
 ## Context
 
 Every theme of the static-site themes gallery needs a logo for its
-header and a favicon, and the owner wants them drawn as original beonux
+header and a favicon, and the owner wants them drawn as original Beonux
 glyphs, served from cloudcdn.pro like every other image on the sites.
 AGENTS.md rule 6 sent only the README logo there.
 
 ## Decision
 
 - Each theme gets a mark in `beonux_icons/marks.py`: a glyph and a hue
-  family, named `ssg-<keyword>`. A meaning beonux already draws reuses
+  family, named `ssg-<keyword>`. A meaning Beonux already draws reuses
   the catalogue's glyph object; the rest are drawn in
   `glyphs/marks_ssg.py`, held to the same tests.
 - Marks stay out of the freedesktop themes: a website is not an app on

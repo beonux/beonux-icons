@@ -1,14 +1,14 @@
 <!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
 <!-- SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved -->
 
-# 0006. World flags in one round beonux flag
+# 0006. World flags in one round Beonux flag
 
 - Status: Accepted (shape decided by the owner on 2026-12-20: circle)
 - Date: 2026-12-20
 
 ## Context
 
-The owner wants every world flag, so the beonux sites' language
+The owner wants every world flag, so the Beonux sites' language
 selectors can show one beside a language's name. The Design Guidelines
 0.0.4 have no flag shape, and say "don't use flags to stand for
 languages". Flags are national symbols defined by law: their geometry

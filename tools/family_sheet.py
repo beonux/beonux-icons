@@ -156,7 +156,7 @@ def page(batches: dict[int, tuple[Meaning, ...]]) -> str:
     return (
         "<!doctype html><html lang=en><meta charset=utf-8>"
         "<meta name=viewport content='width=device-width,initial-scale=1'>"
-        f"<title>beonux icons, family {label.lower()}</title><style>{CSS}</style><main>"
+        f"<title>Beonux icons, family {label.lower()}</title><style>{CSS}</style><main>"
         f'<p class="eyebrow">BEONUX ICONS | WEB FAMILY</p><h1>{label}: {len(meanings)} meanings in four styles</h1>'
         '<p class="lede">Live SVG from <code>make web</code>, inked per surface. Ladders at 16 (the hand-tuned 16 px '
         "file), 24 and 32 px; heroes at 48; each meaning below at 16 px magnified 4x (pixel for pixel), then 48, "
