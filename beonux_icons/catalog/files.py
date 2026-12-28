@@ -55,7 +55,7 @@ DEVICES = {
     "network-server-nas": device(E.NETWORK_NAS, "Network Storage"),
     "network-wired": device(G.SYM["network-wired"], "Wired Network"),
     "phone": device(D.PHONE, "Phone"),
-    "printer": device(D.PRINTER, "Printer"),
+    "printer": device(D.PRINTER, "Printer", edged=True),
     "scanner": device(D.SCANNER, "Scanner"),
     "security-key": device(E.SECURITY_KEY, "Security Key"),
     "uninterruptible-power-supply": device(D.UPS, "UPS"),

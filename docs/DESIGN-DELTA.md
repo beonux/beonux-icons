@@ -25,6 +25,12 @@ where its own masters break its rules.
   the folders, each with a `-Dark` twin.
 - **Symbols also answer their plain name.** `edit-copy` is the `edit-copy` Symbol in
   `text-primary`, for GTK 3 toolbars that ask for non-symbolic names.
+- **One drawing for both themes.** `document-save` (every size) and `printer` (16 and 24 px) are
+  one file in Porcelain and Dusk: an accent line, `#4A4EB0`, with a light edge, `#F1F0F8`.
+  GNOME's print window keeps the icons it started with when the theme changes, so a theme's own
+  text colour disappears there. No single colour reaches 3:1 on every row of both themes (the
+  best found reaches 2.8), and a tile would break the rule that a squircle opens something. Proposed
+  2026-12-28; the owner's decision is open.
 - **No "info" colour.** Information and question dialogs use `text-primary`.
 - **Open folder.** Used for `folder-open` and `folder-drag-accept`.
 - **Pixel fitting.** Symbols at 16 and 24 px move each straight stroke by up to half a pixel

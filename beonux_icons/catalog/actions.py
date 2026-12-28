@@ -59,6 +59,9 @@ RTL = frozenset(
     }
 )
 
+# GNOME's print window draws these, and keeps its icons when the theme changes.
+EDGED = frozenset({"document-save"})
+
 TITLES = {
     "go-jump": "Jump To",
     "pan-start": "Expand Start",
@@ -125,7 +128,7 @@ def _build() -> dict[str, Icon]:
     out: dict[str, Icon] = {}
     for group in _SYMBOL_GROUPS:
         for name, glyph in group.items():
-            out[name] = symbol(glyph, _title(name), rtl=name in RTL)
+            out[name] = symbol(glyph, _title(name), rtl=name in RTL, edged=name in EDGED)
     return out
 
 

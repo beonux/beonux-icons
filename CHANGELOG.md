@@ -115,6 +115,12 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 - `brand/logo/` also holds the brand kit's avatars, wordmarks and
   favicon, unchanged, for the review's logo page.
 
+### Fixed
+
+- The icons of the print window can be seen after a change between light and dark:
+  `document-save` and the small `printer` are one file in both themes, an accent
+  line with a light edge ([DESIGN-DELTA.md](docs/DESIGN-DELTA.md)).
+
 ### Changed
 
 - The drawing on an app tile fills one golden step of the tile (66.7 of
