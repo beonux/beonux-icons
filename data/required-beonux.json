@@ -28,6 +28,7 @@
     "beonux-firmware",
     "beonux-containers",
     "beonux-recovery",
+    "beonux-install",
     "beonux-clipboard",
     "beonux-screen-recorder",
     "beonux-image-viewer",

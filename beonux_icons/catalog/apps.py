@@ -110,6 +110,7 @@ _APPS = {
     "beonux-firmware": (B.FIRMWARE, "teal", "Firmware"),
     "beonux-containers": (B.CONTAINERS, "blue", "Containers"),
     "beonux-recovery": (B.RECOVERY, "coral", "Recovery and Reset"),
+    "beonux-install": (B.INSTALL, "blue", "Install Beonux"),
 }
 
 # Settings panes: name -> (glyph, hue, title), hue by meaning. Neighbours in

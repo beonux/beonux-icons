@@ -18,14 +18,14 @@ drawn: their own artwork goes on the plate (`docs/PLATED-APPS.md`, `docs/THIRD-P
 | status | 140 | 140 | 0 |
 | **all** | **3150** | **1564** | **1586** |
 
-The theme answers **5118** icon names in all.
+The theme answers **5120** icon names in all.
 
 ## beonux's own names
 
 | Group | Names | Missing |
 | --- | ---: | --- |
 | status: privacy and system | 20 | none |
-| apps: beonux | 11 | none |
+| apps: beonux | 12 | none |
 | actions | 22 | none |
 | actions: niri | 8 | none |
 | mimetypes | 48 | none |
