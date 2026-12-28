@@ -6,7 +6,7 @@
 ## Reporting a Vulnerability
 
 Report a security problem privately through GitHub:
-[report a vulnerability](https://github.com/sebastienrousseau/beonux-icons/security/advisories/new). Please do not open a
+[report a vulnerability](https://github.com/beonux/beonux-icons/security/advisories/new). Please do not open a
 public issue for it.
 
 You will get an acknowledgement within 7 days, and an assessment with a

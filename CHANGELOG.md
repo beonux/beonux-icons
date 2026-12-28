@@ -236,6 +236,6 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 - `SECURITY.md` records the Scorecard checks no code change can satisfy,
   and why fuzzing does not apply.
 
-[Unreleased]: https://github.com/sebastienrousseau/beonux-icons/compare/v0.0.2...HEAD
-[0.0.2]: https://github.com/sebastienrousseau/beonux-icons/compare/v0.0.1...v0.0.2
-[0.0.1]: https://github.com/sebastienrousseau/beonux-icons/releases/tag/v0.0.1
+[Unreleased]: https://github.com/beonux/beonux-icons/compare/v0.0.2...HEAD
+[0.0.2]: https://github.com/beonux/beonux-icons/compare/v0.0.1...v0.0.2
+[0.0.1]: https://github.com/beonux/beonux-icons/releases/tag/v0.0.1

@@ -7,9 +7,9 @@ no_progress = true
 
 exclude = [
   # Need a signed-in browser; anonymous requests get a redirect or a 404.
-  '^https://github\.com/sebastienrousseau/beonux-icons/(security/advisories/new|issues/new)',
+  '^https://github\.com/beonux/beonux-icons/(security/advisories/new|issues/new)',
   # Name a tag or release that exists only once that version is released.
-  '^https://github\.com/sebastienrousseau/beonux-icons/(compare|releases/tag)/',
+  '^https://github\.com/beonux/beonux-icons/(compare|releases/tag)/',
 ]
 
 exclude_path = [

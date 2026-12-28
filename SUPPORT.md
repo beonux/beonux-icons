@@ -4,7 +4,7 @@
 # Support
 
 - **A wrong, missing or unreadable icon**: open an
-  [issue](https://github.com/sebastienrousseau/beonux-icons/issues/new/choose) with the icon name, the size and the theme.
+  [issue](https://github.com/beonux/beonux-icons/issues/new/choose) with the icon name, the size and the theme.
 - **A security problem**: report it privately, as [SECURITY.md](SECURITY.md)
   describes, never in an issue.
 - **Using the logo or the name**: read [TRADEMARK.md](TRADEMARK.md).

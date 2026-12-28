@@ -10,8 +10,8 @@ authors:
   - given-names: Sebastien
     family-names: Rousseau
     email: sebastienrousseau@users.noreply.github.com
-repository-code: https://github.com/sebastienrousseau/beonux-icons
-url: https://github.com/sebastienrousseau/beonux-icons
+repository-code: https://github.com/beonux/beonux-icons
+url: https://github.com/beonux/beonux-icons
 abstract: >-
   The beonux icon themes: original SVG icons generated from one glyph
   source and held to the beonux Design System.
