@@ -178,8 +178,3 @@ def trophy(rank: int) -> object:
     """First place carries three pips, second two, third one."""
     pips = 4 - rank
     return merge(_CUP, g(dot=tuple(circ(12 + (i - (pips - 1) / 2) * 2.6, 8.2, 0.95) for i in range(pips))))
-
-
-def knocked(base: object, over: tuple[str, ...], pad: float = 1.9) -> object:
-    """Overlap helper for weather: base gives way to the shape in front."""
-    return merge(knock(base, over, pad), g(fill=over))

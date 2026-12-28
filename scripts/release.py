@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = "beonux-icons"
-REPO = "sebastienrousseau/beonux-icons"
+REPO = "beonux/beonux-icons"
 TAG = re.compile(r"^v(\d+\.\d+\.\d+)$")
 
 
@@ -164,6 +164,7 @@ def main(argv: list[str] | None = None) -> int:
     notes.add_argument("--assets", type=Path, required=True, help="the directory of release assets")
     args = parser.parse_args(argv)
     try:
+        version_of(args.tag)  # before the tag reaches git
         if args.command == "preflight":
             check_tag(args.tag)
             check_versions(args.tag)

@@ -11,6 +11,8 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Added
 
+- The tests run every line of the Python, held by `make line-coverage` and CI; seven
+  unused drawing helpers went, and `release.py` checks a tag's form before Git sees it.
 - Follow standards v0.0.27: diagrams carry a caption, a legend and their terms,
   readable in light and dark, and `make check` holds them to it.
 - A plain tile for the logos of installed apps (`beonux-plate`), and

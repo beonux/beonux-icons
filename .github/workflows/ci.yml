@@ -67,7 +67,7 @@ jobs:
       - run: make test
 
   build:
-    name: Build, coverage, inert SVGs, reproducible archive, GTK 3
+    name: Build, line and name coverage, inert SVGs, reproducible archive, GTK 3
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -76,6 +76,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.13"
+      - run: make line-coverage
       - run: make themes-check coverage-check inert reproducible
       - name: Install GTK 3 and PyGObject
         run: sudo apt-get update -q && sudo apt-get install -y -q python3-gi gir1.2-gtk-3.0 xvfb

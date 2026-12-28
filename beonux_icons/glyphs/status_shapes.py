@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import math
 
-from .base import _n, circ, g, merge
+from .base import _n, circ
 from .core import SYM
 
 RING = circ(12, 12, 8)
@@ -82,8 +82,3 @@ def cloud(dx: float = 0, dy: float = 0) -> str:
         return f"{_n(x + dx)} {_n(y + dy)}"
 
     return f"M{p(7.5, 18.5)}A3.6 3.6 0 0 1 {p(6.9, 11.4)}A5.2 5.2 0 0 1 {p(16.6, 10.3)}A4.1 4.1 0 0 1 {p(16.5, 18.5)}Z"
-
-
-def ring_with(*line: str, dot: tuple[str, ...] = ()) -> object:
-    """The status ring around a mark."""
-    return merge(g(fill=RING), g(line=line, dot=dot))

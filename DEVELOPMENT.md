@@ -32,6 +32,7 @@ the network:
 | :--- | :--- |
 | `make lint` | ruff lint and format; complexity ceilings ([AGENTS.md](AGENTS.md)); the dependency baseline; markdownlint; no em dash in Markdown |
 | `make test` | the Design System conformance tests (`tests/test_icons.py`) |
+| `make line-coverage` | the same tests run every line of the Python in this repository, and of the programs they start (`scripts/coverage.py`); `make check` runs this one |
 | `make coverage-check` | `docs/COVERAGE.md` is what the build answers |
 | `make inert` | every built SVG is inert: no script, handler, external reference or bitmap |
 | `make web-check` | the web subset (theme marks and web glyphs) exports, and every SVG in it is inert |
@@ -70,6 +71,11 @@ the network:
   alike, and listed in docs/STYLES.md (its build checks);
 - coverage: every name in `data/required-beonux.json`, and every non-brand
   reference name, resolves;
+- the programs (`tests/test_build.py`, `test_checks.py`, `test_exports.py`,
+  `test_release.py`, `test_sheets.py`, `test_gtk_check.py`): what they
+  write, say and return. rsvg-convert, magick, gh, gpg and GTK are small
+  stand-ins there (`tests/programs.py`), so nothing else is needed, and
+  nothing is fetched or published;
 - the logo icons carry the brand kit's outline exactly, in beonux Black
   and White only.
 

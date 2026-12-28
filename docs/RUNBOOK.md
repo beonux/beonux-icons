@@ -12,7 +12,7 @@ Run every verification gate from the repository root:
 ```bash
 make lean
 make test
-make coverage
+make line-coverage
 make bench
 make sbom
 make telemetry
@@ -42,7 +42,7 @@ verifies double-run byte identity via `--verify`.
 ## Incident Response and Rollback
 
 1. **Failed CI or Regression:** Halt merge on `feat/v0.0.1`, inspect failing
-   gate logs, reproduce locally with `make test` / `make lean` / `make coverage`,
+   gate logs, reproduce locally with `make test` / `make lean` / `make line-coverage`,
    and fix root cause before re-pushing signed commits.
 2. **Supply-Chain Alert:** Rotate credentials if needed, audit workflow SHAs
    via `python3 scripts/observability.py`, regenerate and compare SPDX SBOM
