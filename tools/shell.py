@@ -33,7 +33,7 @@ TOKENS = {
         "muted": "#A6A6C2",
         "accent": "#5357C6",
         "on-accent": "#FFFFFF",
-        "focus": "rgba(156,162,255,0.60)",
+        "focus": "rgba(172,178,255,0.60)",
         "glass-panel": "rgba(22,21,35,0.70)",
         "glass-elevated": "rgba(30,32,54,0.78)",
         "glass-dock": "rgba(20,19,32,0.62)",
