@@ -85,6 +85,11 @@ THEMES = {
 }
 
 
+# (line, edge) of an icon that is one file in both themes: Porcelain's accent on
+# Dusk's text colour (docs/DESIGN-DELTA.md, "One drawing for both themes").
+EDGED = (THEMES["light"]["accent"], THEMES["dark"]["text-primary"])
+
+
 def _hex_to_rgb(value: str) -> tuple[float, float, float]:
     value = value.lstrip("#")
     return tuple(int(value[i : i + 2], 16) / 255 for i in (0, 2, 4))  # type: ignore[return-value]

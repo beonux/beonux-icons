@@ -242,7 +242,3 @@ def badge_pencil() -> tuple[str, ...]:
 def badge_excl() -> tuple[tuple[str, ...], tuple[str, ...]]:
     """An alert mark (line plus dot), as in core security-alert."""
     return (f"M{BX} {BY - 3.5}V{BY + 0.5}",), (circ(BX, BY + 3, 0.9),)
-
-
-def badge_dot() -> str:
-    return circ(BX + 0.5, BY - 10.5, 1.4)

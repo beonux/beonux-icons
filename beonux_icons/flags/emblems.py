@@ -254,11 +254,6 @@ def southern_cross(c: str, cx: float, cy: float, s: float, k: int = 7, small: bo
     return out
 
 
-def triangle_up(c: str, cx: float, cy: float, s: float) -> Parts:
-    """An upward triangle `s` tall (a mountain, the Philippine and Nepal points)."""
-    return poly(c, (cx, cy - s / 2), (cx + s * 0.55, cy + s / 2), (cx - s * 0.55, cy + s / 2))
-
-
 def script(c: str, cx: float, cy: float, w: float, t: float) -> Parts:
     """A line of calligraphy reduced to an abstract stroke: never letters (Iraq's takbir, Saudi Arabia's shahada).
 

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import math
 
-from .golden import MIN_BAND, SECTION, D
+from .golden import MIN_BAND, D
 
 W = H = D
 Parts = list[str]
@@ -100,23 +100,6 @@ def vs(*colours: str, w: tuple[float, ...] | None = None) -> Parts:
     return out
 
 
-def cross(c: str, x: float, t: float, y: float = H / 2, tv: float | None = None) -> Parts:
-    """A cross: a vertical bar centred on x and a horizontal bar centred on y."""
-    tv = t if tv is None else tv
-    return box(c, x - tv / 2, 0, tv, H) + box(c, 0, y - t / 2, W, t)
-
-
-def nordic(field_c: str, *crosses: tuple[str, float]) -> Parts:
-    """A Nordic cross flag: (colour, width in field units) from outer to inner.
-
-    The upright sits on the golden section of the diameter, the bar on the middle.
-    """
-    out = field(field_c)
-    for c, t in crosses:
-        out += cross(c, SECTION, t)
-    return out
-
-
 def band(c: str, x0: float, y0: float, x1: float, y1: float, t: float) -> Parts:  # noqa: PLR0913, PLR0917 - a shape is its colour and its coordinates
     """A straight band of width t from (x0, y0) to (x1, y1), extended past both ends."""
     dx, dy = x1 - x0, y1 - y0
@@ -188,11 +171,6 @@ def canton(parts: Parts, x: float = 0, y: float = 0, s: float = 0.5) -> Parts:
 def turn(parts: Parts, deg: float, cx: float, cy: float) -> Parts:
     """Parts turned by deg degrees about (cx, cy)."""
     return [f'<g transform="rotate({n(deg)} {n(cx)} {n(cy)})">{"".join(parts)}</g>']
-
-
-def mirror(parts: Parts) -> Parts:
-    """Parts mirrored left to right across the field."""
-    return [f'<g transform="translate({n(W)} 0) scale(-1 1)">{"".join(parts)}</g>']
 
 
 def recentre(parts: Parts, cx: float, cy: float, radius: float) -> Parts:

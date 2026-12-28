@@ -140,9 +140,10 @@ def _full_renderer(icon: Icon, v: Variant) -> Renderer | None:
     if _same_in_dusk(icon, v):
         return None  # identical in both themes: inherit from beonux
     table: dict[str, Renderer] = {
+        "edged": lambda s, m: render.edged(icon.symbolic_glyph, s, t, m),
         "ceramic": lambda s, m: render.ceramic(g, icon.hue, t, s, m, v.theme),
         "badge": lambda s, m: render.badge(g, icon.hue, t, s, m, v.theme),
-        "device": lambda s, m: render.device(g, t, s, m, v.theme, icon.symbolic_glyph),
+        "device": lambda s, m: _device(icon, v.theme, s, m),
         "emblem": lambda s, m: render.emblem(g, accent("light") if _accent(icon) else icon.hue, t, s, v.theme),
         "folder": lambda s, m: render.folder(render.Emboss(g, icon.native), t, v.preset, s, icon.open_, m, v.theme),
         "document": lambda s, m: render.document(g, icon.hue, t, s, m, v.theme),
@@ -151,7 +152,14 @@ def _full_renderer(icon: Icon, v: Variant) -> Renderer | None:
         # `edit-copy`): the same drawing in text-primary for the theme.
         "symbol": lambda s, m: render.status(g, "text-primary", v.theme, s, t, m),
     }
-    return table.get(kind)
+    return table.get("edged" if icon.edged and kind == "symbol" else kind)
+
+
+def _device(icon: Icon, theme: str, size: int, mirror: bool) -> str:
+    """Hardware; at list sizes an edged one is a single drawing for both themes."""
+    if icon.edged and size <= render.TINY:
+        return render.edged(icon.symbolic_glyph, size, icon.title, mirror)
+    return render.device(icon.glyph, icon.title, size, mirror, theme, icon.symbolic_glyph)
 
 
 def _same_in_dusk(icon: Icon, v: Variant) -> bool:

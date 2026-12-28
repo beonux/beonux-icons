@@ -39,6 +39,9 @@ class Icon:
     open_     folder drawn open.
     symbolic  also emit `<name>-symbolic` (ignored for kind=symbol).
     rtl       also emit a mirrored `<name>-rtl` (and `-symbolic-rtl`).
+    edged     one file for light and dark wherever the icon is its Symbol in
+              full colour (`render.edged`): for the names a running program
+              keeps when the theme changes.
     sym       optional full-size drawing for the `-symbolic` twin (folders,
               whose emboss is drawn at folder scale or is empty).
     """
@@ -52,6 +55,7 @@ class Icon:
     open_: bool = False
     symbolic: bool = True
     rtl: bool = False
+    edged: bool = False
     sym: Glyph | None = None
 
     @property

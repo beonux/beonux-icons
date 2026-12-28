@@ -11,6 +11,8 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Added
 
+- The tests run every line of the Python, held by `make line-coverage` and CI; seven
+  unused drawing helpers went, and `release.py` checks a tag's form before Git sees it.
 - Follow standards v0.0.27: diagrams carry a caption, a legend and their terms,
   readable in light and dark, and `make check` holds them to it.
 - A plain tile for the logos of installed apps (`beonux-plate`), and
@@ -112,6 +114,12 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   checked against a pinned SHA-256 ([docs/review/](docs/review/README.md)).
 - `brand/logo/` also holds the brand kit's avatars, wordmarks and
   favicon, unchanged, for the review's logo page.
+
+### Fixed
+
+- The icons of the print window can be seen after a change between light and dark:
+  `document-save` and the small `printer` are one file in both themes, an accent
+  line with a light edge ([DESIGN-DELTA.md](docs/DESIGN-DELTA.md)).
 
 ### Changed
 

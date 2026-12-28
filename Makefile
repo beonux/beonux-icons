@@ -22,13 +22,13 @@ EPOCH   := $(shell git log -1 --format=%ct 2>/dev/null || echo 0)
 # GNU tar (gtar on macOS): BSD tar has no --sort, and the archive must be deterministic.
 TAR     ?= $(shell command -v gtar 2>/dev/null || echo tar)
 
-.PHONY: help check all lint fmt test build themes-check coverage coverage-check inert web web-check reproducible dist sbom audit gtk linkcheck \
+.PHONY: help check all lint fmt test build themes-check coverage coverage-check line-coverage inert web web-check reproducible dist sbom audit gtk linkcheck \
         balance sheets guide-images context demo flags review cache install clean
 
 help: ## List the tasks
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
 
-check: lint test themes-check coverage-check inert web-check reproducible audit ## Run every gate CI runs (the single gate)
+check: lint line-coverage themes-check coverage-check inert web-check reproducible audit ## Run every gate CI runs (the single gate)
 	@python3 scripts/check-diagrams.py
 	@echo "make check: all gates passed"
 
@@ -48,6 +48,9 @@ fmt: ## Fix lint and format the Python sources
 
 test: ## Design System conformance tests
 	$(PY) -m unittest discover -s tests -t .
+
+line-coverage: ## The same tests, and fail unless they run every line of the Python
+	$(PY) scripts/coverage.py 100
 
 balance: ## Measure the shell drawings and write the figures Lean checks
 	$(PY) -m beonux_icons.balance > proofs/BeonuxIconsProofs/ShellFacts.lean

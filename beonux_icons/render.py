@@ -9,6 +9,7 @@
 * ``document``: mimetypes (proposed; docs/DESIGN-DELTA.md).
 * ``symbolic``: `-symbolic` icons (Iconography, Symbols).
 * ``status``: full-colour status art, a Symbol in a status token colour.
+* ``edged``: a Symbol for both themes at once, an accent line with a light edge.
 
 Every renderer takes ``mirror=True`` for the `-rtl` twin.
 """
@@ -325,12 +326,8 @@ def document(  # noqa: PLR0913, PLR0917 - hue, size, mirror and theme are all in
     return _doc(size, title, _document_defs(top, bottom, theme), body)
 
 
-def symbolic(glyph: Glyph, size: int, title: str, mirror: bool = False) -> str:
-    """A freedesktop `-symbolic` icon: currentColor strokes, no fills but dots.
-
-    Stroke 1.5 px at 24 px and above, 1.25 px at 16 px (1.875 grid units).
-    At 16 and 24 px the drawing is fitted to the pixel grid (`fit`).
-    """
+def _symbol_art(glyph: Glyph, size: int, mirror: bool) -> tuple[float, str]:
+    """(stroke, paths) of a Symbol in currentColor, fitted to the pixel grid (`fit`)."""
     stroke = 1.5 if size >= TINY else 1.25 * 24 / 16
     art = fit.fitted(pick(glyph, size), size)
     paths = "".join(f'<path d="{d}"/>' for d in art.fill + art.line)
@@ -338,11 +335,42 @@ def symbolic(glyph: Glyph, size: int, title: str, mirror: bool = False) -> str:
     body = paths + (f'<g fill="currentColor" stroke="none">{dots}</g>' if dots else "")
     if mirror:
         body = f'<g transform="{MIRROR.strip()}">{body}</g>'
+    return stroke, body
+
+
+def _symbol_doc(size: int, stroke: float, title: str, body: str) -> str:
     return (
         f'<svg {SVG_NS} viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" '
         f'stroke="currentColor" stroke-width="{stroke:.4g}" {CAPS}><title>{esc(title)}</title>'
         f"{body}</svg>\n"
     )
+
+
+def symbolic(glyph: Glyph, size: int, title: str, mirror: bool = False) -> str:
+    """A freedesktop `-symbolic` icon: currentColor strokes, no fills but dots.
+
+    Stroke 1.5 px at 24 px and above, 1.25 px at 16 px (1.875 grid units).
+    At 16 and 24 px the drawing is fitted to the pixel grid (`fit`).
+    """
+    stroke, body = _symbol_art(glyph, size, mirror)
+    return _symbol_doc(size, stroke, title, body)
+
+
+EDGE = 0.9  # px of light edge on each side of an edged line, at 16 and 24 px
+
+
+def edged(glyph: Glyph, size: int, title: str, mirror: bool = False) -> str:
+    """A Symbol that reads on light and on dark: an accent line with a light edge.
+
+    No single colour holds 3:1 on every row of both themes, so the line
+    carries the light rows and its edge the dark ones. It is the same file
+    in both themes, for a program that keeps its icons when the theme changes.
+    """
+    ink, edge = palette.EDGED
+    stroke, body = _symbol_art(glyph, size, mirror)
+    wide = stroke + 2 * EDGE * 24 / min(size, TINY)
+    under = f'<g stroke="{edge}" stroke-width="{wide:.4g}">{body.replace("currentColor", edge)}</g>'
+    return _symbol_doc(size, stroke, title, under + body).replace("currentColor", ink)
 
 
 def status(  # noqa: PLR0913, PLR0917 - token, theme, size and mirror are all independent
