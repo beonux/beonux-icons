@@ -11,14 +11,14 @@ from __future__ import annotations
 import itertools
 import math
 
-from .base import Glyph, circ, g, poly
+from .base import Glyph, circ, drawn, poly
 from .core import SECURITY
 from .status_geom import flatten
 from .status_marks import badge, slash
 
 _SHIELD = SECURITY.fill[0]
-_KEYHOLE = g(fill=circ(12, 10.3, 2), line="M12 12.3V15.6")
-VPN = g(fill=_SHIELD, line=_KEYHOLE.fill + _KEYHOLE.line)
+_KEYHOLE = drawn(fill=circ(12, 10.3, 2), line="M12 12.3V15.6")
+VPN = drawn(fill=_SHIELD, line=_KEYHOLE.fill + _KEYHOLE.line)
 VPN_ACQUIRING = badge(VPN, "ellipsis")
 VPN_ERROR = badge(VPN, "alert")
 VPN_DISABLED = slash(VPN)
@@ -52,4 +52,4 @@ def vpn_frame(frame: int, frames: int = 14) -> Glyph:
     f = frame / frames
     lit = (_portion(0, f),) if f > 0.02 else ()
     rest = _ghost(f + 0.05, 0.98) if f < 0.95 else ()
-    return g(line=(*lit, *_KEYHOLE.fill, *_KEYHOLE.line), dot=rest)
+    return drawn(line=(*lit, *_KEYHOLE.fill, *_KEYHOLE.line), dot=rest)

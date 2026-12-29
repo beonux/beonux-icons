@@ -17,7 +17,7 @@ import observability  # noqa: E402
 class TestObservabilityAndSupplyChain(unittest.TestCase):
     """Verify structured JSON observability, OpenSSF Scorecard, REUSE, and multi-target fuzzing."""
 
-    def test_telemetry_snapshot_and_json_roundtrip(self):
+    def test_the_report_of_this_repository_reads_back_the_same(self):
         """Verify telemetry snapshot reports healthy Lean, fuzz, Scorecard, CodeQL & REUSE state."""
         snap = observability.collect_telemetry(ROOT)
         self.assertEqual(snap["schema"], observability.SCHEMA_VERSION)
@@ -37,7 +37,7 @@ class TestObservabilityAndSupplyChain(unittest.TestCase):
         with self.assertRaises(ValueError):
             observability.parse_telemetry_json('{"schema":"bad"}')
 
-    def test_observability_cli_and_fuzz_target_replay(self):
+    def test_the_report_program_runs_and_replays_its_corpus(self):
         """Verify CLI entry point succeeds and replays observability fuzz seeds if present."""
         self.assertEqual(observability.main(["--compact"]), 0)
         fuzz_file = ROOT / "fuzz/fuzz_observability_and_config.py"

@@ -68,13 +68,13 @@ def frame(p: Paint, box: tuple[float, float, float, float], focused: bool, body:
     clip, fid = p.uid("win"), p.uid("sh")
     ring = (
         f'<rect x="{x - 0.75}" y="{y - 0.75}" width="{w + 1.5}" height="{h + 1.5}" rx="14.75" fill="none" '
-        f'stroke="{p.t["focus"]}" stroke-width="1.5"/>'
+        f'stroke="{p.tokens["focus"]}" stroke-width="1.5"/>'
         if focused
         else ""
     )
     return (
         shadow(p, fid, 14, 40)
-        + f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{p.t["card"]}" filter="url(#{fid})"/>'
+        + f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{p.tokens["card"]}" filter="url(#{fid})"/>'
         + f'<clipPath id="{clip}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14"/></clipPath>'
         + f'<g clip-path="url(#{clip})">{body}</g>'
         + ring
@@ -82,7 +82,7 @@ def frame(p: Paint, box: tuple[float, float, float, float], focused: bool, body:
 
 
 def _header(p: Paint, x: float, y: float, w: float, title: str) -> str:
-    t = p.t
+    t = p.tokens
     return (
         f'<rect x="{x}" y="{y}" width="{w}" height="46" fill="{t["card"]}"/>'
         f'<path d="M{x} {y + 46.5}H{x + w}" stroke="{t["border"]}"/>' + text((x + 16, y + 28), title, t["ink"], 14, 600)
@@ -91,7 +91,7 @@ def _header(p: Paint, x: float, y: float, w: float, title: str) -> str:
 
 def _sidebar(p: Paint, box: tuple[float, float, float], rows: list[tuple[str, str]], selected: int, badge: bool) -> str:
     x, y, h = box
-    t = p.t
+    t = p.tokens
     parts = [
         f'<rect x="{x}" y="{y}" width="200" height="{h}" fill="{t["card"]}"/>'
         f'<path d="M{x + 200.5} {y}V{y + h}" stroke="{t["border"]}"/>'
@@ -112,7 +112,7 @@ def _sidebar(p: Paint, box: tuple[float, float, float], rows: list[tuple[str, st
 def files(p: Paint, box: tuple[float, float, float, float]) -> str:
     """Files at Home: places in the sidebar, folders and documents as 64 px icons."""
     x, y, w, h = box
-    t = p.t
+    t = p.tokens
     parts = [
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{t["raised"]}"/>',
         _sidebar(p, (x, y, h), PLACES, 0, badge=False),
@@ -133,7 +133,7 @@ def files(p: Paint, box: tuple[float, float, float, float]) -> str:
 def terminal(p: Paint, box: tuple[float, float, float, float]) -> str:
     """kitty at 88% opacity over the strip, showing this repository's gate passing."""
     x, y, w, h = box
-    t = p.t
+    t = p.tokens
     parts = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{t["page"]}" opacity="0.88"/>']
     for i, (prompt, line) in enumerate(GATE):
         top = y + 34 + i * 22
@@ -149,7 +149,7 @@ def terminal(p: Paint, box: tuple[float, float, float, float]) -> str:
 
 def _style_card(p: Paint, root: Path, at: tuple[float, float], style: tuple[str, str], selected: bool) -> str:
     x, y = at
-    t = p.t
+    t = p.tokens
     suffix = "-dark" if p.theme == "dark" else ""
     theme_dir = f"beonux{style[0]}{suffix}" if style[0] else ("beonux-dark" if p.theme == "dark" else "beonux")
     saved = p.icons.dirs
@@ -167,7 +167,7 @@ def _style_card(p: Paint, root: Path, at: tuple[float, float], style: tuple[str,
 def settings(p: Paint, box: tuple[float, float, float, float], root: Path) -> str:
     """Settings at Appearance: 20 px badges in the sidebar, Dusk and Porcelain, and the icon styles."""
     x, y, w, h = box
-    t = p.t
+    t = p.tokens
     px = x + 201
     parts = [
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{t["raised"]}"/>',

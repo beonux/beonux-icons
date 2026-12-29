@@ -7,7 +7,7 @@ import math
 from . import emblems as e
 from .common import blue_ensign, canton, union
 from .draw import H, W, band, box, crescent, disc, field, hoist_triangle, hs, path, poly, ring, star, sun, vs
-from .golden import SECTION, C, g, place
+from .golden import SECTION, C, place, position
 
 WH, BK = "#FFFFFF", "#000000"
 U = 20  # an emblem's box: drawn centred on (0, 0), 20 units across (golden.place)
@@ -75,7 +75,7 @@ def _nz():
 
 def _om():
     red, green = "#DB161B", "#008000"
-    out = hs(WH, red, green) + box(red, 0, 0, g(-2), H)
+    out = hs(WH, red, green) + box(red, 0, 0, position(-2), H)
     emblem = band(WH, -7, -7, 7, 7, 2.2) + band(WH, 7, -7, -7, 7, 2.2) + box(WH, -1.6, -8, 3.2, 12)
     emblem += path(WH, "M-4.4 2.4H4.4L0 9.6Z")
     return out + place(emblem, -3, -2, 3)
@@ -113,7 +113,7 @@ def _pg():
 
 def _ph():
     blue, red, gold = "#0038A8", "#CE1126", "#FCD116"
-    out = hs(blue, red) + hoist_triangle(WH, g(2))
+    out = hs(blue, red) + hoist_triangle(WH, position(2))
     out += place(sun(gold, 0, 0, 4.6, 8, 10, rot=22.5), -1, 0, 3)
     for i, j in ((-3, -2), (-3, 2), (1, 0)):
         out += place(star(gold, 0, 0, 10), i, j, 4)
@@ -122,7 +122,7 @@ def _ph():
 
 def _pk():
     green = "#01411C"
-    out = field(green) + box(WH, 0, 0, g(-2), H)
+    out = field(green) + box(WH, 0, 0, position(-2), H)
     emblem = crescent(WH, 0, 0.6, 9.2, 2.6, 7.8, dy=-2.4) + star(WH, 4.6, -4.0, 3.0, rot=-30)
     return out + place(emblem, 1, 0, 1)
 
@@ -133,7 +133,7 @@ def _pn():
     return blue_ensign(place(badge, 2, 0, 2))
 
 
-def _pt():
+def _portugal():
     green, red, gold, blue = "#006600", "#FF0000", "#FFCC00", "#003399"
     arms = ring(gold, 0, 0, 7.6, 2.0) + band(gold, -8, 2.6, 8, -2.6, 1.4)
     arms += e.shield(red, 0, 0.4, 11.6, 9.4) + e.shield(WH, 0, 0.4, 8.2, 6.4)
@@ -149,7 +149,7 @@ def _py():
 
 
 def _qa():
-    base, tip = g(-3), g(-1)
+    base, tip = position(-3), position(-1)
     pts = [(0, -1), (base, -1)]
     for i in range(9):
         y0 = H * i / 9
@@ -247,7 +247,7 @@ def _sx():
     return out + place(arms + star("#F2C200", 0, -8, 2.2), -2, 0, 3)
 
 
-def _sz():
+def _eswatini():
     blue, yel, red = "#3E5EB9", "#FFD900", "#B10C0C"
     out = hs(blue, yel, red, yel, blue, w=(3, 1, 8, 1, 3))
     rx, ry = 7.6, 4.8
@@ -259,7 +259,7 @@ def _sz():
 
 def _star_pair():
     """Sao Tome and Principe: two black stars in the yellow band, after the triangle."""
-    out = hs("#12AD2B", "#FFCE00", "#12AD2B", w=(2, 3, 2)) + hoist_triangle("#D21034", g(-2))
+    out = hs("#12AD2B", "#FFCE00", "#12AD2B", w=(2, 3, 2)) + hoist_triangle("#D21034", position(-2))
     return out + place(star(BK, 0, 0, 10), 0, 0, 3) + place(star(BK, 0, 0, 10), 3, 0, 3)
 
 
@@ -295,7 +295,7 @@ FLAGS = {
         hs(*(["#ED0000", WH] * 2 + ["#ED0000"])) + hoist_triangle("#0050F0", C) + place(star(WH, 0, 0, 10), -2, 0, 3)
     ),
     "ps": lambda: hs(BK, WH, "#007A3D") + hoist_triangle("#CE1126", SECTION),
-    "pt": _pt,
+    "pt": _portugal,
     "pw": lambda: field("#4AADD6") + place(disc("#FFDE00", 0, 0, 10), -1, 0, 1),
     "py": _py,
     "qa": _qa,
@@ -324,5 +324,5 @@ FLAGS = {
     "sv": _sv,
     "sx": _sx,
     "sy": lambda: hs("#007A3D", WH, BK) + [s for i in (-3, 0, 3) for s in place(star("#CE1126", 0, 0, 10), i, 0, 3)],
-    "sz": _sz,
+    "sz": _eswatini,
 }

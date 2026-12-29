@@ -26,7 +26,7 @@ from .draw import (
     turn,
     vs,
 )
-from .golden import SECTION, C, g, place, r
+from .golden import SECTION, C, place, position, size
 
 WH, BK = "#FFFFFF", "#000000"
 U = 20  # an emblem's box: drawn centred on (0, 0), 20 units across (golden.place)
@@ -46,7 +46,7 @@ def _af():
 
 def _ag():
     red, blu, yel = "#CE1126", "#0072C6", "#FCD116"
-    y1, y2 = g(-1), g(1) - 1.2
+    y1, y2 = position(-1), position(1) - 1.2
     x1, x2 = W / 2 * y1 / H, W / 2 * y2 / H
     out = field(red) + poly(WH, (0, 0), (W, 0), (W / 2, H))
     out += poly(BK, (0, 0), (W, 0), (W - x1, y1), (x1, y1))
@@ -116,7 +116,7 @@ def _au():
 
 def _aw():
     blue, yel, red = "#418FDE", "#FBE122", "#EF3340"
-    out = field(blue) + box(yel, 0, g(1), W, 1.6) + box(yel, 0, g(1) + 3.2, W, 1.6)
+    out = field(blue) + box(yel, 0, position(1), W, 1.6) + box(yel, 0, position(1) + 3.2, W, 1.6)
     return out + place(star(WH, 0, 0, 10, 4, inner=0.28) + star(red, 0, 0, 8, 4, inner=0.24), -2, -2, 2)
 
 
@@ -141,7 +141,7 @@ def _az():
 
 def _ba():
     blue, yel = "#002395", "#FECB00"
-    x0, x1 = g(-3), g(3)
+    x0, x1 = position(-3), position(3)
     out = field(blue) + poly(yel, (x0, 0), (x1, 0), (x1, H))
     for i in range(-1, 9):
         t = i / 8
@@ -179,7 +179,7 @@ def _bd():
 
 def _bh():
     red = "#CE1126"
-    base, tip = g(-3), g(-1)
+    base, tip = position(-3), position(-1)
     teeth = [(0, -1), (base, -1)]
     for i in range(5):
         y0 = H * i / 5
@@ -199,7 +199,7 @@ def _bi():
 
 
 def _bj():
-    return hs("#FCD116", "#E8112D") + box("#008751", 0, 0, g(-1), H)
+    return hs("#FCD116", "#E8112D") + box("#008751", 0, 0, position(-1), H)
 
 
 def _bm():
@@ -217,7 +217,7 @@ def _bn():
 
 def _br():
     green, yel, blue = "#009C3B", "#FFDF00", "#002776"
-    hx, hy = r(1) + r(3), r(1) + r(4)
+    hx, hy = size(1) + size(3), size(1) + size(4)
     out = field(green) + poly(yel, (C - hx, C), (C, C - hy), (C + hx, C), (C, C + hy))
     globe = disc(blue, 0, 0, 10)
     globe.append(f'<path fill="none" stroke="{WH}" stroke-width="1.8" d="M-10 -1.4Q0 -6.4 10 3"/>')
@@ -234,7 +234,7 @@ def _bt():
 
 def _by():
     red, green = "#C8313E", "#4AA657"
-    edge = g(-3)
+    edge = position(-3)
     out = hs(red, green, w=(2, 1)) + box(WH, 0, 0, edge, H)
     for i in range(7):
         y = H * (i + 0.5) / 7
@@ -293,10 +293,10 @@ def _cl():
 def _cn():
     red, yel = "#EE1C25", "#FFFF00"
     out = field(red) + place(star(yel, 0, 0, 10), -2, -2, 2)
-    bx, by, u = g(-2), g(-2), 1.15
+    bx, by, u = position(-2), position(-2), 1.15
     for x, y in ((5, -3), (7, -1), (7, 2), (5, 4)):
         rot = math.degrees(math.atan2(-y, -x)) + 90
-        out += star(yel, bx + x * u, by + y * u, r(4), rot=rot)
+        out += star(yel, bx + x * u, by + y * u, size(4), rot=rot)
     return out
 
 
@@ -353,7 +353,7 @@ def _cy():
 
 FLAGS = {
     "ad": _ad,
-    "ae": lambda: hs("#00732F", WH, BK) + box("#FF0000", 0, 0, g(-2), H),
+    "ae": lambda: hs("#00732F", WH, BK) + box("#FF0000", 0, 0, position(-2), H),
     "af": _af,
     "ag": _ag,
     "ai": _ai,

@@ -7,7 +7,7 @@ no fills beyond the eye dots.
 
 from __future__ import annotations
 
-from .base import Glyph, circ, g, merge, rect
+from .base import Glyph, circ, drawn, merge, rect
 from .status_geom import knock, xglyph
 
 HEAD = circ(12, 12, 8.5)
@@ -21,7 +21,7 @@ HAPPY_L, HAPPY_R = "M7.8 10.6C8.3 9.3 9.7 9.3 10.2 10.6", "M13.8 10.6C14.3 9.3 1
 
 def face(*line: str, eyes: tuple[str, ...] = EYES, fill: tuple[str, ...] = ()) -> Glyph:
     """The head ring with the given features."""
-    return g(fill=(HEAD, *fill), line=line, dot=eyes)
+    return drawn(fill=(HEAD, *fill), line=line, dot=eyes)
 
 
 SMILE_FACE = face(SMILE)
@@ -49,9 +49,9 @@ YAWN = face(SHUT_L, SHUT_R, eyes=(), fill=(rect(10.4, 13.4, 3.2, 4.2, 1.6),))
 EMBARRASSED = face("M10 15.4H14", "M5.9 13.6L7 12.6", "M17 13.6L18.1 12.6")
 SHUT_MOUTH = face("M10 15H14", "M10 14.2V15.8", "M14 14.2V15.8")
 GLASSES = merge(
-    g(fill=(HEAD, circ(9, 10.2, 2.3), circ(15, 10.2, 2.3)), line=("M11.3 10.2H12.7", SMILE)),
+    drawn(fill=(HEAD, circ(9, 10.2, 2.3), circ(15, 10.2, 2.3)), line=("M11.3 10.2H12.7", SMILE)),
 )
-COOL = g(
+COOL = drawn(
     fill=(HEAD, "M6.4 8.6H11V10A2.3 2.3 0 0 1 6.4 10Z", "M13 8.6H17.6V10A2.3 2.3 0 0 1 13 10Z"),
     line=("M11 8.6H13", "M9.4 15.1C11.6 15.8 14 15.3 15.4 13.5"),
 )
@@ -64,14 +64,14 @@ def _small(glyph: Glyph, dy: float) -> Glyph:
     return xglyph(glyph, _SMALL, 12 - 12 * _SMALL, 12 - 12 * _SMALL + dy)
 
 
-ANGEL = merge(_small(SMILE_FACE, 2.2), g(fill="M7.5 4.6A4.5 1.3 0 1 0 16.5 4.6A4.5 1.3 0 1 0 7.5 4.6Z"))
+ANGEL = merge(_small(SMILE_FACE, 2.2), drawn(fill="M7.5 4.6A4.5 1.3 0 1 0 16.5 4.6A4.5 1.3 0 1 0 7.5 4.6Z"))
 DEVILISH = merge(
     _small(face("M7.6 7.2L10.2 8.4", "M13.8 8.4L16.4 7.2", "M8.8 13.6C10.6 16.2 13.4 16.2 15.2 13.6"), 1.6),
-    g(line=("M7.2 8.2L5.4 3.8L9.4 6", "M16.8 8.2L18.6 3.8L14.6 6")),
+    drawn(line=("M7.2 8.2L5.4 3.8L9.4 6", "M16.8 8.2L18.6 3.8L14.6 6")),
 )
 _MONKEY_HEAD = _small(face(fill=("M8.6 12.6H15.4A2.6 2.6 0 0 1 15.4 17.8H8.6A2.6 2.6 0 0 1 8.6 12.6Z",)), 0.6)
 MONKEY = merge(
     _MONKEY_HEAD,
-    knock(g(fill=(circ(5.2, 11.4, 1.9), circ(18.8, 11.4, 1.9))), (_MONKEY_HEAD.fill[0],), 1.6),
+    knock(drawn(fill=(circ(5.2, 11.4, 1.9), circ(18.8, 11.4, 1.9))), (_MONKEY_HEAD.fill[0],), 1.6),
 )
-LOVE = g(fill="M12 19.6C7.4 16.6 4 13.6 4 9.6A4 4 0 0 1 12 7.8A4 4 0 0 1 20 9.6C20 13.6 16.6 16.6 12 19.6Z")
+LOVE = drawn(fill="M12 19.6C7.4 16.6 4 13.6 4 9.6A4 4 0 0 1 12 7.8A4 4 0 0 1 20 9.6C20 13.6 16.6 16.6 12 19.6Z")

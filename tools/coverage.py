@@ -21,7 +21,7 @@ def built_names(theme: Path) -> set[str]:
     return {p.stem for p in theme.rglob("*.svg")}
 
 
-def _data(name: str) -> dict:
+def _read_data(name: str) -> dict:
     return json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
 
 
@@ -33,7 +33,7 @@ def out_of_scope(name: str, scope: dict) -> bool:
 def required(names: set[str]) -> list[str]:
     """Markdown table of the beonux-specific names (data/required-beonux.json)."""
     lines = ["## Beonux's own names", "", "| Group | Names | Missing |", "| --- | ---: | --- |"]
-    for group, want in _data("required-beonux.json").items():
+    for group, want in _read_data("required-beonux.json").items():
         if group.startswith("_"):
             continue
         gap = [n for n in want if n not in names]
@@ -43,8 +43,8 @@ def required(names: set[str]) -> list[str]:
 
 def report(theme: Path) -> str:
     """Markdown coverage report."""
-    scope = _data("out-of-scope.json")
-    reference = _data("reference-inventory.json")
+    scope = _read_data("out-of-scope.json")
+    reference = _read_data("reference-inventory.json")
     inventory = {ctx: [n for n in ref if not out_of_scope(n, scope)] for ctx, ref in reference.items()}
     names = built_names(theme)
     lines = [

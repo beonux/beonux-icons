@@ -92,7 +92,7 @@ class Pages(unittest.TestCase):
             (web / "flags").mkdir()
             index = [{"code": "fr"}, {"code": "re", "same_as": "fr"}]
             (web / "flags" / "index.json").write_text(json.dumps(index), encoding="utf-8")
-            text = review.data("0.0.2", 1797774506, web)
+            text = review.facts("0.0.2", 1797774506, web)
         self.assertIn("\\reviewversion{0.0.2}", text)
         self.assertIn("\\reviewdate{December 2026}", text)
         self.assertIn("\\newcommand\\flagdrawings{1}", text)

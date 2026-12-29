@@ -9,7 +9,7 @@ a white cross 10 wide.
 from __future__ import annotations
 
 from .draw import H, Parts, W, box, canton, field, poly, saltire
-from .golden import g
+from .golden import position
 
 UK_BLUE, UK_RED, WHITE = "#012169", "#C8102E", "#FFFFFF"
 RED_ENSIGN = "#C8102E"
@@ -61,4 +61,4 @@ def red_ensign(*badge: Parts) -> Parts:
     return ensign(RED_ENSIGN, *badge)
 
 
-FLY_X, FLY_Y = g(2), g(0)  # where an ensign's badge sits: golden position (2, 0)
+FLY_X, FLY_Y = position(2), position(0)  # where an ensign's badge sits: golden position (2, 0)

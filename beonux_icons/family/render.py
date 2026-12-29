@@ -25,7 +25,7 @@ from picosvg import svg_pathops as ops
 from picosvg.svg_types import SVGPath
 
 from .. import fit, palette, render
-from ..glyphs.base import Glyph, _n
+from ..glyphs.base import Glyph, _number
 from .model import Duotone, Fill
 
 STYLES = ("line", "solid", "duotone", "flat")
@@ -61,7 +61,7 @@ def path_data(cmds: list) -> str:
     """Compact path data, two decimals, contours in a fixed order."""
     contours: list[str] = []
     for cmd, args in cmds:
-        text = cmd + " ".join(_n(v) for v in args)
+        text = cmd + " ".join(_number(v) for v in args)
         if cmd == "M" or not contours:
             contours.append(text)
         else:

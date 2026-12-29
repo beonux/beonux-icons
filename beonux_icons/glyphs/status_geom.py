@@ -21,7 +21,7 @@ import math
 import re
 from collections.abc import Callable, Iterable
 
-from .base import Glyph, _n
+from .base import Glyph, _number
 
 Pt = tuple[float, float]
 TIE = 1e-9  # grid units: distances closer than this are equal (trig noise is ~1e-15)
@@ -57,21 +57,23 @@ def _chunks(cmd: str, nums: list[float]) -> list[tuple[str, list[float]]]:
 def xform(d: str, s: float = 1, tx: float = 0, ty: float = 0) -> str:
     """Scale by s (about the origin) then translate; exact for every command."""
 
-    def p(x: float, y: float) -> str:
-        return f"{_n(x * s + tx)} {_n(y * s + ty)}"
+    def point(x: float, y: float) -> str:
+        return f"{_number(x * s + tx)} {_number(y * s + ty)}"
 
     out = []
     for cmd, a in parse(d):
         if cmd in "ML":
-            out.append(cmd + p(*a))
+            out.append(cmd + point(*a))
         elif cmd == "H":
-            out.append(f"H{_n(a[0] * s + tx)}")
+            out.append(f"H{_number(a[0] * s + tx)}")
         elif cmd == "V":
-            out.append(f"V{_n(a[0] * s + ty)}")
+            out.append(f"V{_number(a[0] * s + ty)}")
         elif cmd == "C":
-            out.append(f"C{p(a[0], a[1])} {p(a[2], a[3])} {p(a[4], a[5])}")
+            out.append(f"C{point(a[0], a[1])} {point(a[2], a[3])} {point(a[4], a[5])}")
         elif cmd == "A":
-            out.append(f"A{_n(a[0] * s)} {_n(a[1] * s)} {_n(a[2])} {int(a[3])} {int(a[4])} {p(a[5], a[6])}")
+            out.append(
+                f"A{_number(a[0] * s)} {_number(a[1] * s)} {_number(a[2])} {int(a[3])} {int(a[4])} {point(a[5], a[6])}"
+            )
         else:
             out.append("Z")
     return "".join(out)
@@ -80,10 +82,10 @@ def xform(d: str, s: float = 1, tx: float = 0, ty: float = 0) -> str:
 def xglyph(glyph: Glyph, s: float = 1, tx: float = 0, ty: float = 0) -> Glyph:
     """Move and scale a whole glyph (the ``small`` drawing is dropped)."""
 
-    def f(parts: tuple[str, ...]) -> tuple[str, ...]:
+    def moved(parts: tuple[str, ...]) -> tuple[str, ...]:
         return tuple(xform(d, s, tx, ty) for d in parts)
 
-    return Glyph(f(glyph.fill), f(glyph.line), f(glyph.dot))
+    return Glyph(moved(glyph.fill), moved(glyph.line), moved(glyph.dot))
 
 
 # --- cubic subdivision (exact) -----------------------------------------
@@ -112,7 +114,7 @@ def _sub(p: list[Pt], t0: float, t1: float) -> list[Pt]:
 
 
 def _cstr(q: list[Pt]) -> str:
-    return f"M{_n(q[0][0])} {_n(q[0][1])}C" + " ".join(f"{_n(x)} {_n(y)}" for x, y in q[1:])
+    return f"M{_number(q[0][0])} {_number(q[0][1])}C" + " ".join(f"{_number(x)} {_number(y)}" for x, y in q[1:])
 
 
 def split(d: str, t0: float, t1: float) -> str:
@@ -215,7 +217,7 @@ def _simplify(pts: list[Pt], tol: float = 0.015) -> list[Pt]:
 
 def _poly(pts: list[Pt], closed: bool = False) -> str:
     pts = _simplify(pts)
-    return "M" + "L".join(f"{_n(x)} {_n(y)}" for x, y in pts) + ("Z" if closed else "")
+    return "M" + "L".join(f"{_number(x)} {_number(y)}" for x, y in pts) + ("Z" if closed else "")
 
 
 # --- knock-outs -----------------------------------------------------------

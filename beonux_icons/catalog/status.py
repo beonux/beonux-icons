@@ -14,7 +14,7 @@ from ..glyphs import status_misc as M
 from ..glyphs import status_privacy as P
 from ..glyphs import status_vpn as V
 from ..glyphs import status_weather as W
-from ..glyphs.base import g, poly
+from ..glyphs.base import drawn, poly
 from ..glyphs.status_marks import LOCK, badge, slash
 from .spec import Icon, emblem, status, symbol
 
@@ -153,7 +153,7 @@ _TECH = {
     "4g": ("lte",),
     "5g": (),
 }
-_ROAM = g(line=("M14.8 18.5H21", poly(18.4, 15.9, 21, 18.5, 18.4, 21.1)))  # away from the home network
+_ROAM = drawn(line=("M14.8 18.5H21", poly(18.4, 15.9, 21, 18.5, 18.4, 21.1)))  # away from the home network
 
 
 def _cellular() -> tuple[dict[str, Icon], dict[str, str]]:
@@ -256,8 +256,8 @@ _COLOURED = {
 
 _SYMBOLS = {
     "bookmark-missing": M.BOOKMARK_MISSING,
-    "night-light": g(fill=M.MOON),
-    "night-light-disabled": slash(g(fill=M.MOON)),
+    "night-light": drawn(fill=M.MOON),
+    "night-light-disabled": slash(drawn(fill=M.MOON)),
     "airplane-mode": M.AIRPLANE,
     "bluetooth-disabled": slash(C.SYM["bluetooth"]),
     "bluetooth-acquiring": badge(C.SYM["bluetooth"], "ellipsis"),

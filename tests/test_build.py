@@ -19,12 +19,12 @@ from unittest import mock
 from beonux_icons import brand, build, catalog
 from beonux_icons.catalog import CatalogError, Registry
 from beonux_icons.catalog.spec import Icon, badge, ceramic, symbol
-from beonux_icons.glyphs.base import g
+from beonux_icons.glyphs.base import drawn
 from tests.programs import run
 
 ROOT = Path(__file__).resolve().parents[1]
 THEMES = ROOT / "themes"
-DOT = g(line="M4 4H20")
+DOT = drawn(line="M4 4H20")
 EACH = 3  # icons of each kind and context in the small build
 
 

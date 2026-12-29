@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import math
 
-from .base import _n, circ
+from .base import _number, circ
 from .core import SYM
 
 RING = circ(12, 12, 8)
@@ -19,8 +19,8 @@ ALERT_LINE = SYM["security-alert"].line[0]
 ALERT_DOT = SYM["security-alert"].dot[0]
 
 
-def _pt(p: tuple[float, float]) -> str:
-    return f"{_n(p[0])} {_n(p[1])}"
+def _point(p: tuple[float, float]) -> str:
+    return f"{_number(p[0])} {_number(p[1])}"
 
 
 def rounded(pts: list[tuple[float, float]], r: float) -> str:
@@ -37,7 +37,10 @@ def rounded(pts: list[tuple[float, float]], r: float) -> str:
         p_out = (cur[0] + cut * math.cos(b), cur[1] + cut * math.sin(b))
         cross = (cur[0] - prev[0]) * (nxt[1] - cur[1]) - (cur[1] - prev[1]) * (nxt[0] - cur[0])
         cmds.append(
-            ("M" if i == 0 else "L") + _pt(p_in) + f"A{_n(r)} {_n(r)} 0 0 {1 if cross > 0 else 0} " + _pt(p_out)
+            ("M" if i == 0 else "L")
+            + _point(p_in)
+            + f"A{_number(r)} {_number(r)} 0 0 {1 if cross > 0 else 0} "
+            + _point(p_out)
         )
     return "".join(cmds) + "Z"
 
@@ -69,7 +72,7 @@ def crescent(c: tuple[float, float], r: float, o: tuple[float, float], ro: float
     ux, uy = (ox - cx) / d, (oy - cy) / d
     mx, my = cx + a * ux, cy + a * uy
     p1, p2 = (mx + h * uy, my - h * ux), (mx - h * uy, my + h * ux)
-    return f"M{_pt(p1)}A{_n(r)} {_n(r)} 0 1 0 {_pt(p2)}A{_n(ro)} {_n(ro)} 0 0 1 {_pt(p1)}Z"
+    return f"M{_point(p1)}A{_number(r)} {_number(r)} 0 1 0 {_point(p2)}A{_number(ro)} {_number(ro)} 0 0 1 {_point(p1)}Z"
 
 
 MOON = crescent((11.2, 12.8), 7.6, (16.4, 7.8), 6)
@@ -78,7 +81,7 @@ MOON = crescent((11.2, 12.8), 7.6, (16.4, 7.8), 6)
 def cloud(dx: float = 0, dy: float = 0) -> str:
     """A flat-bottomed cloud, 16 wide and 9.5 tall (3.5..19.5 x 9..18.5 at rest)."""
 
-    def p(x: float, y: float) -> str:
-        return f"{_n(x + dx)} {_n(y + dy)}"
+    def place(x: float, y: float) -> str:
+        return f"{_number(x + dx)} {_number(y + dy)}"
 
-    return f"M{p(7.5, 18.5)}A3.6 3.6 0 0 1 {p(6.9, 11.4)}A5.2 5.2 0 0 1 {p(16.6, 10.3)}A4.1 4.1 0 0 1 {p(16.5, 18.5)}Z"
+    return f"M{place(7.5, 18.5)}A3.6 3.6 0 0 1 {place(6.9, 11.4)}A5.2 5.2 0 0 1 {place(16.6, 10.3)}A4.1 4.1 0 0 1 {place(16.5, 18.5)}Z"

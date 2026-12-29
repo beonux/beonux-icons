@@ -35,6 +35,7 @@ class Found:
     def __init__(self, path):
         self.path = path
 
+    # Name asked for by GTK (Gio.File).
     def get_filename(self):
         return str(self.path)
 

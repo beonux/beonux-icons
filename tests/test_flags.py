@@ -29,7 +29,7 @@ TOO_MANY_STRIPES = {"my"}  # 14 equal stripes: D / 14 = 1.57, just under r(4); d
 
 
 class Coverage(unittest.TestCase):
-    def test_every_iso_country(self):
+    def test_every_iso_country_has_a_flag(self):
         self.assertEqual(len(COUNTRIES), ISO_COUNT)
         self.assertTrue(all(re.fullmatch(r"[a-z]{2}", c) for c in COUNTRIES))
 
@@ -57,16 +57,16 @@ class Drawing(unittest.TestCase):
     def setUpClass(cls):
         cls.svgs = {code: flags.svg(code) for code in NAMES}
 
-    def test_inert(self):
+    def test_every_flag_is_inert(self):
         for code, text in self.svgs.items():
             self.assertEqual(check_svgs.problems(text), [], code)
 
-    def test_never_text(self):
+    def test_no_flag_holds_text(self):
         for code, text in self.svgs.items():
             tags = {el.tag.removeprefix(NS) for el in _parse(text).iter()}
             self.assertFalse(tags & TEXT_TAGS, code)
 
-    def test_circle_rim_and_title(self):
+    def test_every_flag_has_a_circle_a_rim_and_a_title(self):
         for code, text in self.svgs.items():
             root = _parse(text)
             self.assertEqual(root.get("viewBox"), "0 0 24 24", code)
@@ -94,21 +94,21 @@ class Composition(unittest.TestCase):
     def setUpClass(cls):
         cls.svgs = {code: flags.svg(code) for code in flags.FLAGS}
 
-    def test_golden_ladder(self):
-        self.assertAlmostEqual(golden.r(1) / golden.r(2), golden.PHI)
-        self.assertAlmostEqual(golden.R / golden.r(1), golden.PHI)
+    def test_sizes_and_places_follow_the_golden_ratio(self):
+        self.assertAlmostEqual(golden.size(1) / golden.size(2), golden.PHI)
+        self.assertAlmostEqual(golden.R / golden.size(1), golden.PHI)
         self.assertAlmostEqual(golden.SECTION, golden.D / golden.PHI**2)
-        self.assertAlmostEqual(golden.D - golden.g(1), golden.D / golden.PHI**2)
+        self.assertAlmostEqual(golden.D - golden.position(1), golden.D / golden.PHI**2)
 
-    def test_emblems_on_golden_positions_and_sizes(self):
+    def test_every_emblem_has_a_golden_place_and_size(self):
         placed = [(code, *found) for code, text in self.svgs.items() for found in EMBLEM.findall(text)]
         self.assertGreater(len(placed), 100)
         for code, x, y, s in placed:
             self._on_the_ladder(code, float(x), float(y), float(s) * golden.UNIT)
 
     def _on_the_ladder(self, code: str, x: float, y: float, radius: float) -> None:
-        positions = [golden.g(i) for i in range(-3, 4)]
-        sizes = [golden.r(k) for k in range(1, 5)]
+        positions = [golden.position(i) for i in range(-3, 4)]
+        sizes = [golden.size(k) for k in range(1, 5)]
         self.assertTrue(any(abs(x - p) < TOL for p in positions), (code, "x", x))
         self.assertTrue(any(abs(y - p) < TOL for p in positions), (code, "y", y))
         self.assertTrue(any(abs(radius - z) < TOL for z in sizes), (code, "size", radius))
@@ -146,7 +146,7 @@ class Composition(unittest.TestCase):
 
 
 class Export(unittest.TestCase):
-    def test_theme_and_web(self):
+    def test_flags_are_written_for_the_theme_and_the_web(self):
         with tempfile.TemporaryDirectory() as tmp:
             files, links = theme.install(Path(tmp))
             d = Path(tmp) / theme.FOLDER / theme.CONTEXT

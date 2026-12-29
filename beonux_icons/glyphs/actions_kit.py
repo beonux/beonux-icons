@@ -32,7 +32,7 @@ _TOKEN = re.compile(r"[A-Za-z]|-?\d*\.?\d+")
 _ARITY = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "T": 2, "A": 7, "Z": 0}
 
 
-def _num(v: float) -> str:
+def _number(v: float) -> str:
     text = f"{v:.2f}".rstrip("0").rstrip(".")
     return "0" if text in {"-0", ""} else text
 
@@ -73,7 +73,7 @@ def xform(d: str, fn, rev: bool = False, k: float = 1.0) -> str:
             start = cur
         if cmd == "Z":
             cur = start
-        out.append(c2 + " ".join(_num(v) for v in v2))
+        out.append(c2 + " ".join(_number(v) for v in v2))
     return "".join(out)
 
 

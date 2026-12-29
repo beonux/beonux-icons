@@ -24,7 +24,7 @@ import sbom  # noqa: E402
 class TestObservabilityAndGovernance(unittest.TestCase):
     """Verify telemetry, governance documents, and workflow pinning."""
 
-    def test_telemetry_snapshot_and_cli(self) -> None:
+    def test_the_report_program_prints_what_it_collected(self) -> None:
         """Verify collect_telemetry, parse_telemetry_json, and CLI output."""
         data = observability.collect_telemetry(ROOT)
         self.assertEqual(data["schema"], "beonux.telemetry.v1")
@@ -46,20 +46,20 @@ class TestObservabilityAndGovernance(unittest.TestCase):
         with self.assertRaises(ValueError):
             observability.parse_telemetry_json('{"schema": "bad"}')
 
-    def test_observability_edge_branches(self) -> None:
+    def test_open_proofs_and_loose_workflows_are_reported(self) -> None:
         """Exercise sorry detection and unpinned/empty workflow checks."""
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
-            self.assertEqual(observability.check_workflows_pinned(tmp), (0, False))
+            self.assertEqual(observability.workflow_count_and_pinning(tmp), (0, False))
             wf_dir = tmp / ".github/workflows"
             wf_dir.mkdir(parents=True)
             (wf_dir / "a.yml").write_text("name: a\n", encoding="utf-8")
-            self.assertEqual(observability.check_workflows_pinned(tmp), (1, False))
+            self.assertEqual(observability.workflow_count_and_pinning(tmp), (1, False))
             (wf_dir / "a.yml").write_text(
                 "permissions:\n  contents: read\nuses: actions/checkout@v4\n",
                 encoding="utf-8",
             )
-            self.assertEqual(observability.check_workflows_pinned(tmp), (1, False))
+            self.assertEqual(observability.workflow_count_and_pinning(tmp), (1, False))
             pdir = tmp / "proofs"
             pdir.mkdir()
             (pdir / "Bad.lean").write_text("theorem x : True := sorry\n", encoding="utf-8")
@@ -69,12 +69,12 @@ class TestObservabilityAndGovernance(unittest.TestCase):
 class TestDeterministicSbom(unittest.TestCase):
     """Verify deterministic SPDX 2.3 SBOM generation and CLI modes."""
 
-    def test_sbom_determinism_and_cli(self) -> None:
+    def test_the_list_of_files_is_the_same_every_time(self) -> None:
         """Verify SBOM double-run identity, --verify, stdout, and --output."""
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             (tmp / "hello.txt").write_text("beonux\n", encoding="utf-8")
-            ok, count, digest = sbom.verify_determinism(tmp)
+            ok, count, digest = sbom.compared_builds(tmp)
             self.assertTrue(ok)
             self.assertEqual(count, 1)
             self.assertEqual(len(digest), 64)
@@ -92,7 +92,7 @@ class TestDeterministicSbom(unittest.TestCase):
         self.assertEqual(json.loads(buf2.getvalue())["spdxVersion"], "SPDX-2.3")
         err_buf = io.StringIO()
         with (
-            mock.patch.object(sbom, "verify_determinism", return_value=(False, 0, "")),
+            mock.patch.object(sbom, "compared_builds", return_value=(False, 0, "")),
             contextlib.redirect_stderr(err_buf),
         ):
             self.assertEqual(sbom.main(["--verify"]), 1)
@@ -104,7 +104,7 @@ class TestDeterministicSbom(unittest.TestCase):
 class TestI18nCatalog(unittest.TestCase):
     """Verify 6-locale catalog completeness and placeholder parity."""
 
-    def test_locales_and_formatting(self) -> None:
+    def test_the_catalog_answers_for_every_language(self) -> None:
         """Exercise all 6 locales, resolution, formatting, and manifest checks."""
         self.assertEqual(len(i18n_catalog.LOCALES), 6)
         self.assertEqual(i18n_catalog.resolve_locale("fr_FR.UTF-8"), "fr-FR")

@@ -23,7 +23,7 @@ from .draw import (
     turn,
     vs,
 )
-from .golden import SECTION, C, R, g, place
+from .golden import SECTION, C, R, place, position
 
 WH, BK = "#FFFFFF", "#000000"
 U = 20  # an emblem's box: drawn centred on (0, 0), 20 units across (golden.place)
@@ -179,7 +179,7 @@ def _gl():
 
 def _gq():
     gold = "#F2C200"
-    out = hs("#3E9A00", WH, "#E32118") + hoist_triangle("#0073CE", g(-3))
+    out = hs("#3E9A00", WH, "#E32118") + hoist_triangle("#0073CE", position(-3))
     arms = e.shield("#C0C0C0", 0, 2, 16) + e.tree("#3E9A00", 0, 2.4, 11)
     arms += [s for i in range(6) for s in star(gold, -7.5 + i * 3, -8.4, 1.3)]
     return out + place(arms, 0, 0, 2)
@@ -262,7 +262,7 @@ def _ht():
 
 def _il():
     blue = "#0038B8"
-    out = field(WH) + box(blue, 0, g(-3) - 1.6, W, 3.2) + box(blue, 0, g(3) - 1.6, W, 3.2)
+    out = field(WH) + box(blue, 0, position(-3) - 1.6, W, 3.2) + box(blue, 0, position(3) - 1.6, W, 3.2)
     shield = []
     for rot in (0, 180):
         pts = [(8.6 * math.cos(math.radians(a + rot)), 8.6 * math.sin(math.radians(a + rot))) for a in (-90, 30, 150)]

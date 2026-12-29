@@ -85,7 +85,7 @@ class Complexity(InFolder):
                 self.assertEqual(sum(words in line for line in said), 1, said)
         self.assertEqual(len(said), 4, said)
 
-    def test_the_repository_passes(self):
+    def test_every_function_here_is_within_the_ceilings(self):
         done = run("scripts/check_complexity.py")
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         self.assertIn("complexity: every function within", done.stdout)
@@ -106,7 +106,7 @@ class Dependencies(InFolder):
                 self.assertEqual(check_deps.locked(), ["one", "two"])
             self.assertEqual(out.getvalue(), f"dependencies: {words}\n")
 
-    def test_the_repository_passes(self):
+    def test_the_packages_here_are_at_the_baseline(self):
         done = run("scripts/check_deps.py")
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
 
@@ -174,13 +174,13 @@ class Reports(InFolder):
         self.assertEqual(done.stdout, (ROOT / "docs" / "COVERAGE.md").read_text(encoding="utf-8"))
 
     def test_a_missing_name_is_listed(self):
-        want = name_coverage._data("reference-inventory.json")
+        want = name_coverage._read_data("reference-inventory.json")
         ctx = next(c for c in sorted(want) if c != "apps")
         text = name_coverage.report(self.root)
         self.assertIn("The theme answers **0** icon names in all.", text)
         self.assertIn(f"## Not covered: {ctx}\n", text)
         self.assertNotIn("## Not covered: apps\n", text)
-        first = next(iter(v for k, v in name_coverage._data("required-beonux.json").items() if k[0] != "_"))
+        first = next(iter(v for k, v in name_coverage._read_data("required-beonux.json").items() if k[0] != "_"))
         self.assertIn(f"| {', '.join(f'`{name}`' for name in first)} |", text)
 
     def test_the_proof_figures_are_printed(self):

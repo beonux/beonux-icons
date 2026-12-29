@@ -12,7 +12,7 @@ import unittest
 from unittest import mock
 
 from beonux_icons.glyphs import status_geom, status_marks, status_shapes
-from beonux_icons.glyphs.base import g
+from beonux_icons.glyphs.base import drawn
 
 NOISE = 1e-13  # far above trig's last-digit noise, far below TIE
 
@@ -26,10 +26,10 @@ def _noisy(seed: int):
 
 class Ties(unittest.TestCase):
     def test_slashed_moon_is_the_same_under_noise(self):
-        want = status_marks.slash(g(fill=status_shapes.MOON))
+        want = status_marks.slash(drawn(fill=status_shapes.MOON))
         for seed in range(8):
             with mock.patch.object(status_geom, "seg_dist", _noisy(seed)):
-                self.assertEqual(status_marks.slash(g(fill=status_shapes.MOON)), want, seed)
+                self.assertEqual(status_marks.slash(drawn(fill=status_shapes.MOON)), want, seed)
 
 
 if __name__ == "__main__":

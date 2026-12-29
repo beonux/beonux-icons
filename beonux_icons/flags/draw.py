@@ -18,7 +18,7 @@ W = H = D
 Parts = list[str]
 
 
-def n(v: float) -> str:
+def number(v: float) -> str:
     """A coordinate with at most two decimals."""
     text = f"{v:.2f}".rstrip("0").rstrip(".")
     return "0" if text in {"-0", ""} else text
@@ -26,7 +26,7 @@ def n(v: float) -> str:
 
 def pts(points: list[tuple[float, float]]) -> str:
     """Points as an SVG points attribute."""
-    return " ".join(f"{n(x)},{n(y)}" for x, y in points)
+    return " ".join(f"{number(x)},{number(y)}" for x, y in points)
 
 
 def poly(c: str, *points: tuple[float, float]) -> Parts:
@@ -42,7 +42,7 @@ def path(c: str, d: str, rule: str = "") -> Parts:
 
 def box(c: str, x: float, y: float, w: float, h: float) -> Parts:
     """A rectangle."""
-    return [f'<rect fill="{c}" x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}"/>']
+    return [f'<rect fill="{c}" x="{number(x)}" y="{number(y)}" width="{number(w)}" height="{number(h)}"/>']
 
 
 def field(c: str) -> Parts:
@@ -52,17 +52,18 @@ def field(c: str) -> Parts:
 
 def disc(c: str, cx: float, cy: float, r: float) -> Parts:
     """A filled circle."""
-    return [f'<circle fill="{c}" cx="{n(cx)}" cy="{n(cy)}" r="{n(r)}"/>']
+    return [f'<circle fill="{c}" cx="{number(cx)}" cy="{number(cy)}" r="{number(r)}"/>']
 
 
 def ring(c: str, cx: float, cy: float, r: float, t: float) -> Parts:
     """A circle outline of width t centred on radius r."""
-    return [f'<circle fill="none" stroke="{c}" stroke-width="{n(t)}" cx="{n(cx)}" cy="{n(cy)}" r="{n(r)}"/>']
+    place = f'cx="{number(cx)}" cy="{number(cy)}" r="{number(r)}"'
+    return [f'<circle fill="none" stroke="{c}" stroke-width="{number(t)}" {place}/>']
 
 
 def ellipse(c: str, cx: float, cy: float, rx: float, ry: float) -> Parts:
     """A filled ellipse."""
-    return [f'<ellipse fill="{c}" cx="{n(cx)}" cy="{n(cy)}" rx="{n(rx)}" ry="{n(ry)}"/>']
+    return [f'<ellipse fill="{c}" cx="{number(cx)}" cy="{number(cy)}" rx="{number(rx)}" ry="{number(ry)}"/>']
 
 
 def _weights(count: int, weights: tuple[float, ...] | None) -> list[float]:
@@ -154,7 +155,9 @@ def crescent(c: str, cx: float, cy: float, r: float, dx: float, r2: float, dy: f
     x2, y2 = cx + a * ux + h * uy, cy + a * uy - h * ux
     outer, inner = int(a > 0), int(a > d)
     return path(
-        c, f"M{n(x1)} {n(y1)}A{n(r)} {n(r)} 0 {outer} 1 {n(x2)} {n(y2)}A{n(r2)} {n(r2)} 0 {inner} 0 {n(x1)} {n(y1)}Z"
+        c,
+        f"M{number(x1)} {number(y1)}A{number(r)} {number(r)} 0 {outer} 1 {number(x2)} {number(y2)}"
+        f"A{number(r2)} {number(r2)} 0 {inner} 0 {number(x1)} {number(y1)}Z",
     )
 
 
@@ -165,15 +168,15 @@ def sun(c: str, cx: float, cy: float, r: float, rays: int, ray: float, rot: floa
 
 def canton(parts: Parts, x: float = 0, y: float = 0, s: float = 0.5) -> Parts:
     """Another flag's parts scaled into a box at (x, y), `s` of the field."""
-    return [f'<g transform="translate({n(x)} {n(y)}) scale({n(s)})">{"".join(parts)}</g>']
+    return [f'<g transform="translate({number(x)} {number(y)}) scale({number(s)})">{"".join(parts)}</g>']
 
 
 def turn(parts: Parts, deg: float, cx: float, cy: float) -> Parts:
     """Parts turned by deg degrees about (cx, cy)."""
-    return [f'<g transform="rotate({n(deg)} {n(cx)} {n(cy)})">{"".join(parts)}</g>']
+    return [f'<g transform="rotate({number(deg)} {number(cx)} {number(cy)})">{"".join(parts)}</g>']
 
 
 def recentre(parts: Parts, cx: float, cy: float, radius: float) -> Parts:
     """Parts drawn around (cx, cy) within `radius`, moved into an emblem's 20-unit box (golden.place)."""
     s = 10 / radius
-    return [f'<g transform="scale({s:.4g}) translate({n(-cx)} {n(-cy)})">{"".join(parts)}</g>']
+    return [f'<g transform="scale({s:.4g}) translate({number(-cx)} {number(-cy)})">{"".join(parts)}</g>']
