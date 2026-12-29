@@ -3,7 +3,7 @@
 
 # Appearances
 
-Besides the default full-colour look, beonux offers two quieter appearances for app icons. Mono turns every tile into the same neutral glass with a single-colour glyph. Tinted does the same in the accent colour. Both come in a light and a dark version.
+Besides the default full-colour look, Beonux offers two quieter appearances for app icons. Mono turns every tile into the same neutral glass with a single-colour glyph. Tinted does the same in the accent colour. Both come in a light and a dark version.
 
 ![Three app icons in six appearances: Default, Dark, Mono Light, Mono, Tinted Light and Tinted](https://cloudcdn.pro/beonux-icons/v1/images/guide-appearances-0.0.1.png)
 

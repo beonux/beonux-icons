@@ -140,7 +140,7 @@ def terminal(p: Paint, box: tuple[float, float, float, float]) -> str:
         colour = t["ink"] if prompt or "passed" in line else t["muted"]
         parts.append(
             f'<text x="{x + 16}" y="{top}" {MONO} font-size="12.5" fill="{colour}" xml:space="preserve">'
-            f'<tspan fill="{t["accent"] if p.theme == "light" else "#9CA2FF"}">{prompt}</tspan>{line}</text>'
+            f'<tspan fill="{t["accent"] if p.theme == "light" else "#ACB2FF"}">{prompt}</tspan>{line}</text>'
         )
     last = y + 34 + (len(GATE) - 1) * 22
     parts.append(f'<rect x="{x + 33}" y="{last - 12}" width="8" height="16" fill="{t["ink"]}"/>')

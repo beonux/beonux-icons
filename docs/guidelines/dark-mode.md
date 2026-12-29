@@ -29,7 +29,7 @@ In Dark Mode the surface turns to Dusk, a deep blue-black. Most icons look right
 
 | Token | Porcelain | Dusk |
 | --- | --- | --- |
-| accent | `#4A4EB0` | `#9CA2FF` |
+| accent | `#4A4EB0` | `#ACB2FF` |
 | status-ok | `#1E7442` | `#5AD08F` |
 | status-warn | `#935600` | `#F2B451` |
 | status-critical | `#B8261C` | `#FF7A6B` |

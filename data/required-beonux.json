@@ -22,12 +22,13 @@
     "thermal-warning",
     "vpn-error"
   ],
-  "apps: beonux": [
+  "apps: Beonux": [
     "beonux-welcome",
     "beonux-extensions",
     "beonux-firmware",
     "beonux-containers",
     "beonux-recovery",
+    "beonux-install",
     "beonux-clipboard",
     "beonux-screen-recorder",
     "beonux-image-viewer",

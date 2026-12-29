@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
 <!-- SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved -->
 
-# HIG audit: the beonux icon themes
+# HIG audit: the Beonux icon themes
 
 An audit of the generated themes against Apple's Human Interface
 Guidelines (Icons, App icons, SF Symbols, Right to left), read as a craft
@@ -38,7 +38,7 @@ directional names.
 - The Design System's `tokens.json` is not in this repository, so colour
   proposals below are recorded in [DESIGN-DELTA.md](DESIGN-DELTA.md) and
   still need to reach it.
-- Which output scale beonux targets on the Geekom A9 (1x, 2x or
+- Which output scale Beonux targets on the Geekom A9 (1x, 2x or
   fractional) is not stated. It decides how much the 16@2x finding
   (4.6) matters.
 - The GTK check (`make gtk`) needs PyGObject and did not run on the
@@ -208,7 +208,7 @@ These look like HIG departures but are right for this platform:
   master drawn at 32 device pixels, a 2.0 px stroke where 16 px at 2x
   should be 2.5 px (1.25 x 2), with no pixel fitting. SF Symbols ship a
   drawing per scale.
-- **Remediation Guidance:** Open, and sized by the output scale beonux
+- **Remediation Guidance:** Open, and sized by the output scale Beonux
   ships (section 2). Make `16@2x` a real directory of Symbols drawn from
   the 16 px drawing at 32 px with a 2.5 px stroke and fitted by the same
   pass (`fit.FITTED` gains 32 for that directory only).
@@ -256,11 +256,11 @@ These look like HIG departures but are right for this platform:
   stored next to it
 - **Compliance Vector:** Read: "SF" is Apple's typeface and symbol family
   and "HIG" Apple's guideline name; product names and Apple wallpapers in
-  a design system invite the reading that beonux is derived from Apple
+  a design system invite the reading that Beonux is derived from Apple
   material. None of it is in this repository (searched).
 - **Remediation Guidance:** Rename the weight "Regular" and the document
   "beonux Iconography"; use a generic device name in mock-ups; keep the
-  Apple wallpapers out of every beonux repository and release.
+  Apple wallpapers out of every Beonux repository and release.
 
 ### 4.10 The reproducible-archive gate passes without checking on macOS
 

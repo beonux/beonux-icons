@@ -1,6 +1,6 @@
 # Glyph brief
 
-Rules for drawing beonux glyphs. They restate the beonux Design System
+Rules for drawing Beonux glyphs. They restate the Beonux Design System
 (Iconography section) as checkable rules for this generator. Where this
 file and the Design System disagree, the Design System wins.
 
@@ -54,14 +54,14 @@ strokes, 1.5 at 24 px, 1.25 px at 16 px). Never draw a tier by hand.
   filled heads of punctuation marks (radius <= 2.75), which keep marks
   such as quotation marks from reading as digits.
 - No gradients inside glyphs, no second accent colour.
-- Metaphors are beonux's own. Do not trace or imitate another
+- Metaphors are Beonux's own. Do not trace or imitate another
   platform's icons (Adwaita, Breeze, Papirus, Mint-Y, SF Symbols,
   Material, Fluent). Reference icon sets are used for NAMES only.
 - Third-party brands (Firefox, Steam, Discord, any `web-*` site, any
   product logo) are never drawn: the Design System keeps their own
   artwork on a neutral plate (`beonux-iconplate`). Distribution marks
   (Mint, Ubuntu, Fedora, openSUSE) are never drawn either.
-- beonux has no logo mark. Never draw a placeholder mark (`start-here`
+- Beonux has no logo mark. Never draw a placeholder mark (`start-here`
   uses the Apps grid).
 
 ## Hue (Ceramic and documents)

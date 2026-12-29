@@ -3,7 +3,7 @@
 
 # App icons
 
-An app icon is the first thing people see of an app, in the launcher, the dock and the window switcher. beonux app icons are Ceramic: a glazed tile in the app's hue, carrying one white or dark glyph that says what the app does.
+An app icon is the first thing people see of an app, in the launcher, the dock and the window switcher. Beonux app icons are Ceramic: a glazed tile in the app's hue, carrying one white or dark glyph that says what the app does.
 
 ![A Ceramic app icon enlarged, with callouts for the rim, the sheen, the glyph, the glaze, the superellipse tile and the contact shadow](https://cloudcdn.pro/beonux-icons/v1/images/guide-app-icon-anatomy-0.0.1.png)
 
@@ -27,7 +27,7 @@ An app icon is the first thing people see of an app, in the launcher, the dock a
 
 **Use the ink the tile gives you.** Light tiles take the dark ink `#2A303C` and the rest take white, so the glyph holds at least 3:1 against the lightest and the darkest part of every tile. Don't change a glyph's ink to match a brand.
 
-**Never put a third-party mark on a tile.** An app with its own brand keeps its artwork on a neutral plate. beonux never redraws another product's logo, a distribution's mark or a website's icon.
+**Never put a third-party mark on a tile.** An app with its own brand keeps its artwork on a neutral plate. Beonux never redraws another product's logo, a distribution's mark or a website's icon.
 
 **Don't add text.** No letters, numbers, file extensions or wordmarks. They don't read at 16 px and they don't translate. A currency sign or a punctuation mark is a symbol, not text, and may be the glyph when it is the meaning (see [Symbols](symbols.md)).
 
@@ -46,7 +46,7 @@ Each size is drawn from the same glyph. At 32 px and below the glyph is scaled u
 
 ## Desktop considerations
 
-GNOME, KDE Plasma, Cinnamon and the other freedesktop desktops find an app's icon by the name in its `.desktop` file. beonux answers the names in [Coverage](../COVERAGE.md); an app beonux doesn't draw falls through to the theme it inherits.
+GNOME, KDE Plasma, Cinnamon and the other freedesktop desktops find an app's icon by the name in its `.desktop` file. Beonux answers the names in [Coverage](../COVERAGE.md); an app Beonux doesn't draw falls through to the theme it inherits.
 
 ## Resources
 

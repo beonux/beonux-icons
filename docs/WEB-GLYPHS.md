@@ -24,7 +24,7 @@ site the owner runs, not only the static-site themes.
   is not one. `<name>.svg` is the full drawing at 24 px, so it keeps
   its detail at 24 px and above; `16/<name>.svg` is the hand-tuned
   `small=` layout (where a glyph has one) at 16 px, for 20 px and below.
-- **Tier A only** (p. 37, "Third-party icons"): beonux's own metaphors.
+- **Tier A only** (p. 37, "Third-party icons"): Beonux's own metaphors.
   Reference icon themes gave names only. Social and platform marks
   (GitHub, X, LinkedIn, Bluesky, Mastodon, YouTube) are never in this
   set: sites use their owners' official assets, unmodified.
@@ -117,7 +117,7 @@ the web set.
 
 ## Adding a glyph
 
-1. Find the meaning in the catalogue. If beonux does not draw it, draw it
+1. Find the meaning in the catalogue. If Beonux does not draw it, draw it
    in `glyphs/symbols_web.py` and register it in `catalog/symbols.py`
    (held to [GLYPH-BRIEF.md](GLYPH-BRIEF.md)), so the desktop gets it
    too.

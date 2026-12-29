@@ -10,7 +10,7 @@ and a build provenance attestation.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
-gh attestation verify beonux-icons-0.0.2.tar.gz --repo sebastienrousseau/beonux-icons
+gh attestation verify beonux-icons-0.0.2.tar.gz --repo beonux/beonux-icons
 ```
 
 The archive is reproducible: `make reproducible` builds it twice from the

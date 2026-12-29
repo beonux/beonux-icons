@@ -3,7 +3,7 @@
 
 # Web icon family: line, solid, duotone and flat
 
-The beonux web icon family is every meaning a website needs, in four
+The Beonux web icon family is every meaning a website needs, in four
 styles, published to cloudcdn.pro as clean SVG. It is built the way the
 Build Workbook 0.0.2 builds the icon themes ("Build the icon themes",
 p. 21): a fixed anatomy per style, a generator, and build checks that
@@ -36,7 +36,7 @@ family only when all four exist.
 | Live area | 3 to 21 on both axes; a 2-unit stroke's cap may reach 22 |
 | Keylines | 20-unit circle, 18-unit square, 16 x 20 portrait, 20 x 16 landscape; every meaning the weight of the shield |
 | Corners | radius 2 to 2.5 for bodies, 1 to 1.6 for small parts, 0.8 for tiny ones; round caps and joins always |
-| Content | one idea, no text, letters, digits or logos; beonux's own metaphors |
+| Content | one idea, no text, letters, digits or logos; Beonux's own metaphors |
 | Pixel fitting | at 24 and 16 px, straight strokes snap to pixel centres (line, duotone) and straight edges to pixel edges (solid, flat) |
 
 ### Line

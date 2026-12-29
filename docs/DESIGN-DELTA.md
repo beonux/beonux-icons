@@ -1,12 +1,12 @@
 # Design delta: this generator and the Design System
 
-The sources are the [beonux Design Guidelines 0.0.4](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-design-guidelines-0.0.4.pdf) (Icons, Icon theme, Token reference, the
-Icon name reference) and the [beonux Build Workbook 0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf) (Build the icon themes). Checked
+The sources are the [Beonux Design Guidelines 0.0.4](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-design-guidelines-0.0.4.pdf) (Icons, Icon theme, Token reference, the
+Icon name reference) and the [Beonux Build Workbook 0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf) (Build the icon themes). Checked
 against them on 2026-12-19: the tile, sheen, rim, glyph, glaze and shadow numbers, the hand-tuned 16, 24
 and 32 px sizes, the Symbol strokes, the build checks, the theme names and fallbacks, and every name in
 the Icon name reference (`tests/test_guide_names.py`). What still differs is listed below.
 
-The beonux Design System's Iconography section now records the tiers, recipes and
+The Beonux Design System's Iconography section now records the tiers, recipes and
 tokens this generator uses (updated 2026-12-18: tiers, Settings badges, devices, documents,
 emblems, outlined Symbols with GTK status classes, third-party icons; tokens
 `ceramic-lime-*`, `ceramic-purple-*`, `paper-*`, and Dusk values for `ceramic-settings-*`
@@ -47,7 +47,7 @@ where its own masters break its rules.
   glyph in the mark's hue, walked to 4.5:1 on each theme's card. Each
   switches between Porcelain and Dusk with `prefers-color-scheme`, as the
   brand's `favicon.svg` does. The Design System has no web-icon recipe for
-  anything but the beonux logo; this one should be recorded there.
+  anything but the Beonux logo; this one should be recorded there.
 - **Two hue families for the marks only.** Owner decisions 2026-12-20:
   the security mark is red, `#E23B4E` to `#A81F33` (OKLCH hue about 20,
   clear of coral at 34 and magenta at 356), and the portfolio mark is
@@ -76,7 +76,7 @@ where its own masters break its rules.
   recipes, the tone opacity and the flat inks.
 - **A currency sign as a glyph.** The owner asked for a pound sign for the
   accounting site theme (2026-12-20), so `currency-gbp` draws the sterling
-  sign itself, in two strokes beonux drew. The Design Guidelines' "no text,
+  sign itself, in two strokes Beonux drew. The Design Guidelines' "no text,
   letters or numbers" (GLYPH-BRIEF.md, Content) does not name currency
   signs; this reads them as symbols, not text. Letters and digits stay out.
   Owner decision 2026-12-20: currency signs are allowed. The rule is now in
@@ -124,7 +124,7 @@ These are recorded here, not changed: the masters are the reference.
 
 - The Hardware glyph has 14 strokes, more than the 12-stroke rule (12 pins, a body and a
   core). The tests exempt the canonical masters.
-- The beonux repo's `scripts/generate-icons.py` uses ceramic values that differ from the
+- The Beonux repo's `scripts/generate-icons.py` uses ceramic values that differ from the
   Design System's Hue map (for example Settings is `#7d8696` there, `#E9ECF1` in the Design
   System) and a 4-cubic squircle where the Design System specifies 48 Catmull-Rom samples. This
   generator follows the Design System, so its output differs from what that script installs.

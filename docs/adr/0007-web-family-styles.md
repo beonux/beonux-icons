@@ -8,7 +8,7 @@
 
 ## Context
 
-The owner wants cloudcdn.pro to carry the complete beonux web icon
+The owner wants cloudcdn.pro to carry the complete Beonux web icon
 family, at parity with Lucide's meanings (about 2,200), in line, solid,
 duotone and flat, as clean SVG. The Design Guidelines 0.0.4 define only
 the line style (Icons, "Symbols", p. 37: no fills but small dots and

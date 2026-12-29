@@ -1,9 +1,9 @@
 <!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
 <!-- SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved -->
 
-# The beonux Icons Review
+# The Beonux Icons Review
 
-The review sets every beonux mark the web uses on Porcelain and Dusk, at
+The review sets every Beonux mark the web uses on Porcelain and Dusk, at
 the sizes it ships: the logo from the brand kit, the theme marks and their
 inks, the web glyphs, the web icon family in line, solid, duotone and
 flat, and the round flags with their golden-ratio rules.

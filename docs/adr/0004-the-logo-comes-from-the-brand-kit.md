@@ -8,7 +8,7 @@
 
 ## Context
 
-`start-here` and `distributor-logo` show the beonux logo. The brand kit
+`start-here` and `distributor-logo` show the Beonux logo. The brand kit
 says never to redraw it, and ships drawings tuned for 48 px and up, 24 px
 and 16 px, plus a symbolic icon.
 
@@ -16,7 +16,7 @@ and 16 px, plus a symbolic icon.
 
 `brand/logo/` holds unchanged copies of the kit's files (kit 0.0.1).
 `beonux_icons/brand.py` only frames them in a square canvas, picks the
-kit's drawing for the size, and uses beonux Black in `beonux` and beonux
+kit's drawing for the size, and uses Beonux Black in `beonux` and Beonux
 White in `beonux-dark`. The symbolic icons are the kit's file, byte for
 byte. A test checks that every built logo carries the kit's outline.
 

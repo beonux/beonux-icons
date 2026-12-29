@@ -66,7 +66,7 @@ ACCENT_PRESETS = {
 THEMES = {
     "dark": {
         "text-primary": "#F1F0F8",
-        "accent": "#9CA2FF",
+        "accent": "#ACB2FF",
         "status-ok": "#5AD08F",
         "status-warn": "#F2B451",
         "status-critical": "#FF7A6B",

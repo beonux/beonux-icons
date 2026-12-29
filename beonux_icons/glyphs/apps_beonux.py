@@ -1,4 +1,4 @@
-"""beonux's own system apps: first run, extensions, firmware, containers, recovery."""
+"""beonux's own system apps: first run, extensions, firmware, containers, recovery, installation."""
 
 from .base import arc, g, poly, rect
 
@@ -36,4 +36,10 @@ CONTAINERS = g(
 RECOVERY = g(
     fill=rect(3.5, 7.5, 17, 12, 2.5),
     line=("M9 7.5V6C9 5.2 9.7 4.5 10.5 4.5H13.5C14.3 4.5 15 5.2 15 6V7.5", "M12 10.5V16.5M9 13.5H15"),
+)
+# Install: the system comes down onto a disk.
+INSTALL = g(
+    fill=rect(3.5, 13, 17, 7, 2.2),
+    line=("M12 3.5V9.8M9 6.9L12 9.9L15 6.9", "M7 16.5H12M16.9 16.5H17"),
+    small=g(fill=rect(3.5, 13, 17, 7, 2.2), line="M12 3V9.5M8.8 6.6L12 9.8L15.2 6.6"),
 )

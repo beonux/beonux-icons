@@ -8,7 +8,7 @@
 
 ## Context
 
-The icons are part of the beonux brand. The owner decided that the beonux
+The icons are part of the Beonux brand. The owner decided that the Beonux
 name, logo and icons are the owner's copyright. The icon designs live in this
 repository's code (glyphs, palette, renderers), so an open-source licence
 on the code would license the designs too.
@@ -17,8 +17,8 @@ on the code would license the designs too.
 
 Everything in the repository is copyright Sebastien Rousseau, all rights
 reserved ([LICENSE](../../LICENSE)). The licence grants only installing,
-using and redistributing the built themes unmodified, with beonux. The
-beonux name, logo and icons are trademarks governed by
+using and redistributing the built themes unmodified, with Beonux. The
+Beonux name, logo and icons are trademarks governed by
 [TRADEMARK.md](../../TRADEMARK.md): nominative use and unmodified
 redistribution are allowed; modified forks must rebrand.
 
@@ -27,4 +27,4 @@ redistribution are allowed; modified forks must rebrand.
 - The repository can be public without the designs being free to reuse.
 - Outside contributions need the owner's agreement on terms before they
   are merged ([CONTRIBUTING.md](../../CONTRIBUTING.md)).
-- Distributions that change the themes must drop the beonux branding.
+- Distributions that change the themes must drop the Beonux branding.

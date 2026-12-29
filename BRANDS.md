@@ -1,7 +1,7 @@
 # Brands and distros
 
-One row per third-party brand or distro whose mark beonux shows. The rule is the
-Design System's Iconography, "Third-party icons": beonux never redraws, recolours or
+One row per third-party brand or distro whose mark Beonux shows. The rule is the
+Design System's Iconography, "Third-party icons": Beonux never redraws, recolours or
 reshapes a third-party mark. It plates the unmodified icon on the user's machine
 (`beonux-iconplate`), or draws a native version only with the project's written permission.
 

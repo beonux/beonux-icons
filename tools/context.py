@@ -189,7 +189,7 @@ def scene(root: Path, theme: str, wallpaper: Path) -> str:
     data = f"{mime};base64," + base64.b64encode(wallpaper.read_bytes()).decode("ascii")
     s = SURFACE[theme]
     body = (
-        _text((24, 34), f"beonux icons in context · {'Dusk' if theme == 'dark' else 'Porcelain'}", s["ink"], 18, 600)
+        _text((24, 34), f"Beonux icons in context · {'Dusk' if theme == 'dark' else 'Porcelain'}", s["ink"], 18, 600)
         + desktop(icons, theme, data, 24, 52)
         + _text((24, 490), "Settings sidebar · badges at 28 px", s["muted"], 12)
         + sidebar(icons, theme, 24, 500)

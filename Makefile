@@ -30,6 +30,8 @@ help: ## List the tasks
 
 check: lint line-coverage themes-check coverage-check inert web-check reproducible audit ## Run every gate CI runs (the single gate)
 	@python3 scripts/check-diagrams.py
+	@python3 scripts/check_name.py
+	@python3 scripts/check_readme.py
 	@echo "make check: all gates passed"
 
 all: check ## Same as check
@@ -108,8 +110,10 @@ audit: ## Advisory audit of every locked dependency
 gtk: build ## Lookups and symbolic recolouring through real GTK 3 (system python with gi)
 	/usr/bin/python3 tools/gtk_check.py $(OUT) beonux
 
-# A pull request checks the files it would publish: links to main resolve to the checkout.
-REMAP := --remap 'https://github.com/sebastienrousseau/beonux-icons/blob/main/(.*) file://$(CURDIR)/$$1'
+# A pull request checks the files it would publish: links to main resolve to the checkout, and those to the
+# system itself to the branch of the same version, which reaches main on the same day.
+REMAP := --remap 'https://github.com/beonux/beonux-icons/blob/main/(.*) file://$(CURDIR)/$$1' \
+  --remap 'https://github.com/beonux/beonux-core/blob/main/(.*) https://github.com/beonux/beonux-core/blob/feat/v0.0.1/$$1'
 
 linkcheck: ## Check every link in the Markdown (network; config in lychee.toml)
 	lychee $(REMAP) '*.md' 'docs/**/*.md' 'brand/*.md'

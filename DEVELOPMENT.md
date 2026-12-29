@@ -76,7 +76,7 @@ the network:
   write, say and return. rsvg-convert, magick, gh, gpg and GTK are small
   stand-ins there (`tests/programs.py`), so nothing else is needed, and
   nothing is fetched or published;
-- the logo icons carry the brand kit's outline exactly, in beonux Black
+- the logo icons carry the brand kit's outline exactly, in Beonux Black
   and White only.
 
 The generator reads only this repository's own sources and data (see

@@ -3,7 +3,7 @@
 
 # Accessibility
 
-An icon works for everyone only if it can be seen, told apart and understood without relying on one sense or one setting. beonux checks the parts of that it can measure and draws the rest so they don't depend on colour.
+An icon works for everyone only if it can be seen, told apart and understood without relying on one sense or one setting. Beonux checks the parts of that it can measure and draws the rest so they don't depend on colour.
 
 ![Six presence states, available, away, idle, busy, invisible and offline, in colour and then all in one ink: the shapes alone still tell them apart](https://cloudcdn.pro/beonux-icons/v1/images/guide-accessibility-0.0.1.png)
 

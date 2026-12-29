@@ -7,7 +7,7 @@
 <h1 align="center">beonux-icons</h1>
 
 <p align="center">
-  Every icon on the beonux desktop: glazed Ceramic app tiles, Settings badges, folders, documents and sharp Symbols, all original, generated from one source and checked against the beonux Design Guidelines.
+  Every icon on the Beonux desktop: glazed Ceramic app tiles, Settings badges, folders, documents and sharp Symbols, all original, generated from one source and checked against the Beonux Design Guidelines.
 </p>
 
 <p align="center">
@@ -37,7 +37,6 @@
 **The beonux-icons ecosystem**
 
 - [The beonux-icons ecosystem](#the-beonux-icons-ecosystem): the base theme, Dusk, accent presets, Mono and Tinted
-- [Review document](#review-document): every web mark on Porcelain and Dusk, as a PDF rebuilt from LaTeX
 
 **Library reference**
 
@@ -54,6 +53,7 @@
 - [Development](#development): make targets, fuzzing, CI
 - [Security](#security): guarantees and compliance
 - [Documentation](#documentation): all reference docs
+- [Review document](#review-document): every web mark on Porcelain and Dusk, as a PDF rebuilt from LaTeX
 - [Stability guarantees](#stability-guarantees): SemVer axis, output stability, minimum toolchain discipline
 - [License](#license)
 
@@ -109,9 +109,9 @@ gsettings set org.gnome.desktop.interface icon-theme 'beonux-dark'  # Dusk
 
 ## The beonux-icons ecosystem
 
-beonux-icons is the icon layer of beonux. It follows the [beonux Design Guidelines
+beonux-icons is the icon layer of Beonux. It follows the [Beonux Design Guidelines
 0.0.4](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-design-guidelines-0.0.4.pdf) (Icons, Icon theme, the Icon name reference) and the [Build Workbook
-0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf) (Build the icon themes), and takes the logo unchanged from the beonux brand kit. Every theme after the first
+0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf) (Build the icon themes), and takes the logo unchanged from the Beonux brand kit. Every theme after the first
 inherits from `beonux` and draws only what differs.
 
 **Porcelain and Dusk.** Every app icon is a Ceramic tile: a superellipse glazed in its app's hue, lit from above, carrying one white or dark glyph that says what the app does. The same tile holds its edge and its colour on the light Porcelain surface and on the deep blue-black of Dusk.
@@ -120,13 +120,33 @@ inherits from `beonux` and draws only what differs.
   <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-overview-0.0.1.png" alt="Eight Ceramic app icons shown twice, on the light Porcelain surface and on the dark Dusk surface" width="100%" />
 </p>
 
+Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, or read the [USB guide](https://github.com/beonux/beonux-core/blob/main/docs/LIVE-ISO.md) to try it on your computer.
+
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
-| `beonux` | Every icon, Porcelain status art and folder blues | light desktops |
-| `beonux-dark` | Dusk status art, emblems, paper, folders and the silver tile | dark desktops |
-| `beonux-<preset>` and `beonux-<preset>-dark` | Folders and accent art in Indigo, Slate, Rose, Coral, Gilt, Green or Graphite | folders that match the accent you chose (the base theme's folders are blue) |
-| `beonux-mono`, `beonux-mono-dark` | App tiles as neutral tiles with the glyph in the text colour | the Mono appearance |
-| `beonux-tinted`, `beonux-tinted-dark` | App tiles with the glyph in the accent | the Tinted appearance |
+| [beonux.github.io](https://github.com/beonux/beonux.github.io) | The website, beonux.com. | Discover |
+| [beonux-wiki](https://github.com/beonux/beonux-wiki) | The handbook, from the first start to troubleshooting. | Discover |
+| [beonux-typography](https://github.com/beonux/beonux-typography) | How Beonux uses type, as a website in English and French. | Discover |
+| [beonux-core](https://github.com/beonux/beonux-core) | The system image, its installer and its image tests. | Install |
+| [beonux-iso](https://github.com/beonux/beonux-iso) | The earlier builder of a live USB key. beonux-core replaces it. | Install |
+| [beonux-calamares](https://github.com/beonux/beonux-calamares) | The earlier graphical installer. beonux-core replaces it. | Install |
+| [beonux-shell](https://github.com/beonux/beonux-shell) | The top bar, dock, launcher, control centre and lock screen. | Desktop |
+| [beonux-makiniri](https://github.com/beonux/beonux-makiniri) | The window manager of Beonux, and a Mac app with the same layout. | Desktop |
+| [beonux-settings](https://github.com/beonux/beonux-settings) | System Settings, and the defaults of the desktop. | Desktop |
+| [beonux-ai](https://github.com/beonux/beonux-ai) | The offline assistant, off until you turn it on. | Desktop |
+| [beonux-fonts](https://github.com/beonux/beonux-fonts) | Beonux Sans, its terminal cut, and fonts for other languages. | Desktop |
+| [beonux-icons](https://github.com/beonux/beonux-icons) | The icons, for light and dark. | Desktop |
+| [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | The picture while the computer starts. | Desktop |
+| [beonux-common](https://github.com/beonux/beonux-common) | The code that the Beonux apps share. In preparation. | Apps |
+| [beonux-preview](https://github.com/beonux/beonux-preview) | Pictures and PDF files. In preparation. | Apps |
+| [beonux-video](https://github.com/beonux/beonux-video) | Videos. In preparation. | Apps |
+| [beonux-music](https://github.com/beonux/beonux-music) | Music. In preparation. | Apps |
+| [beonux-qr](https://github.com/beonux/beonux-qr) | QR codes, as a Rust library. | System |
+| [beonux-decisions](https://github.com/beonux/beonux-decisions) | The rules for updates and for going back, with their proofs. | System |
+| [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Updates: look for one, try it, keep it or go back. | Maintenance |
+| [beonux-recovery](https://github.com/beonux/beonux-recovery) | Tools that repair a computer that does not start. | Maintenance |
+| [beonux-press](https://github.com/beonux/beonux-press) | Pictures, artwork and facts for reviewers. | Project |
+| [.github](https://github.com/beonux/.github) | The page of the organisation and the rules of the community. | Project |
 
 **One drawing, six appearances.** Mono and Tinted are not separate artwork. The build puts the same glyph on a neutral glass tile, in the text colour or in your accent, so switching the appearance never changes what an icon means. [Appearances](docs/guidelines/appearances.md)
 
@@ -136,15 +156,15 @@ inherits from `beonux` and draws only what differs.
 
 ### Find your way around Beonux
 
-Start with the [Beonux website](https://beonux.com/) for a desktop tour, or read the [live USB guide](https://github.com/beonux/beonux-iso) to try it on your hardware.
+Start with the [Beonux website](https://beonux.com/) for a desktop tour, or read the [USB guide](https://github.com/beonux/beonux-iso) to try it on your hardware.
 
 | Area | Repository | What you’ll find |
 | --- | --- | --- |
 | Discover | [beonux.github.io](https://github.com/beonux/beonux.github.io) | Explore the website and see how the desktop works. |
 | Discover | [beonux-wiki](https://github.com/beonux/beonux-wiki) | Read the handbook, from the first boot to troubleshooting. |
-| Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Build live USB media and try the desktop. |
+| Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Look up the earlier builder of a live USB key. The image of beonux-core replaces it. |
 | Install | [beonux-core](https://github.com/beonux/beonux-core) | Inspect the CachyOS image, CPU profiles and verified system files. |
-| Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Find the configuration and themes for the graphical installer. |
+| Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Look up the earlier graphical installer. The image of beonux-core brings its own. |
 | Desktop | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | See the Beonux boot splash. |
 | Desktop | [beonux-shell](https://github.com/beonux/beonux-shell) | Explore the panel, launcher and controls for the niri desktop. |
 | Desktop | [beonux-makiniri](https://github.com/beonux/beonux-makiniri) | Follow the scrolling window manager: a Mac app today, and the start of our own for Beonux. |
@@ -157,26 +177,6 @@ Start with the [Beonux website](https://beonux.com/) for a desktop tour, or read
 | Maintenance | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Inspect the EFI recovery tools for boot slots and Btrfs snapshots. |
 | Project | [beonux-press](https://github.com/beonux/beonux-press) | Find screenshots, artwork and notes for reviewers. |
 | Project | [.github](https://github.com/beonux/.github) | Visit the organization profile and find the community guidelines. |
-
----
-
-## Review document
-
-The **beonux Icons Review** sets every mark the web uses on Porcelain and Dusk at the sizes it
-ships: the beonux logo from the brand kit, the 30 theme marks with their inks, the 55 web glyphs,
-the icon family in its four styles and the 257 round flags with their golden-ratio rules. It follows the format of the Build
-Workbook 0.0.2, and `make review` rebuilds it from LaTeX
-([docs/review/](docs/review/README.md)).
-
-<p align="center">
-  <a href="https://cloudcdn.pro/beonux-icons/v1/documents/beonux-icons-review-0.0.2.pdf">
-    <img src="https://cloudcdn.pro/beonux-icons/v1/images/review-cover-0.0.2.png" alt="The cover of the beonux Icons Review: the beonux symbol and the title Icons Review on the Dusk Fold wallpaper" width="100%" />
-  </a>
-</p>
-
-[Read the review (PDF, 26 pages)](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-icons-review-0.0.2.pdf),
-or the copy in this repository:
-[`docs/review/beonux-icons-review-0.0.2.pdf`](docs/review/beonux-icons-review-0.0.2.pdf).
 
 ---
 
@@ -246,9 +246,9 @@ Every figure is drawn by `make guide-images` from the built themes, and every ru
 
 Measured against the icon names of the reference theme (names only, no artwork):
 beonux-icons answers every non-brand name outside `apps`, and 671 of 2,257 app names; the
-rest are brands, which beonux never redraws.
+rest are brands, which Beonux never redraws.
 
-| Project | Non-brand reference names answered | beonux's own names answered | Third-party marks redrawn |
+| Project | Non-brand reference names answered | Beonux's own names answered | Third-party marks redrawn |
 | :--- | :---: | :---: | :---: |
 | **beonux-icons** | 894 of 894 | 130 of 130 | none |
 
@@ -280,7 +280,7 @@ See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
 - **Accent presets:** folders and accent art follow the user's accent, held to 4.5:1.
 - **GTK status colours:** status parts of Symbols carry the `success`, `warning` and `error`
   classes.
-- **The beonux logo:** `start-here` and `distributor-logo` from the brand kit, unchanged.
+- **The Beonux logo:** `start-here` and `distributor-logo` from the brand kit, unchanged.
 - **Inert SVG:** no script, event handler, external reference or bitmap in any icon.
 
 ---
@@ -305,15 +305,15 @@ The build itself (`python -m beonux_icons.build`) takes `--out DIR` and `--only 
 | :--- | :--- |
 | `make sheets` | SVG contact sheets of every drawing, Porcelain and Dusk, in `docs/sheets/` |
 | `make context` | the icons in a mock bar, dock, Settings sidebar and 16 px file list, in `docs/sheets/` |
-| `make demo` | `.github/demo.gif`, the README demo: someone using beonux, from the launcher to the overview, Dusk then Porcelain |
+| `make demo` | `.github/demo.gif`, the README demo: someone using Beonux, from the launcher to the overview, Dusk then Porcelain |
 | `make gtk` | nothing: loads the theme through GTK 3 and checks lookups and recolouring |
 
 ---
 
 ## When not to use beonux-icons
 
-- **Outside beonux, modified:** the icons are copyright, all rights reserved. You may use and
-  redistribute them unmodified with beonux; changing them, or shipping them in another
+- **Outside Beonux, modified:** the icons are copyright, all rights reserved. You may use and
+  redistribute them unmodified with Beonux; changing them, or shipping them in another
   product, needs written permission ([LICENSE](LICENSE), [TRADEMARK.md](TRADEMARK.md)).
 - **For brand icons:** browsers, chat and other branded apps keep their own icons; beonux-icons
   does not draw them.
@@ -362,11 +362,29 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [docs/GLYPH-BRIEF.md](docs/GLYPH-BRIEF.md): the drawing rules
 - [docs/THEME-MARKS.md](docs/THEME-MARKS.md): the static-site theme marks and their web subset
 - [docs/WEB-GLYPHS.md](docs/WEB-GLYPHS.md): the web glyphs, catalogue Symbols for websites
-- [docs/review/](docs/review/README.md): the beonux Icons Review, its LaTeX class and how to rebuild it
+- [docs/review/](docs/review/README.md): the Beonux Icons Review, its LaTeX class and how to rebuild it
 - [docs/COVERAGE.md](docs/COVERAGE.md) and [docs/COMPARISON.md](docs/COMPARISON.md): which names are answered
 - [docs/THIRD-PARTY-ICONS.md](docs/THIRD-PARTY-ICONS.md), [docs/PLATED-APPS.md](docs/PLATED-APPS.md) and [BRANDS.md](BRANDS.md): brands
 - [docs/DESIGN-DELTA.md](docs/DESIGN-DELTA.md): what is only here so far, and open decisions
 - [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md), [docs/POLICIES.md](docs/POLICIES.md), [docs/VERIFYING.md](docs/VERIFYING.md)
+
+### Review document
+
+The **Beonux Icons Review** sets every mark the web uses on Porcelain and Dusk at the sizes it
+ships: the Beonux logo from the brand kit, the 30 theme marks with their inks, the 55 web glyphs,
+the icon family in its four styles and the 257 round flags with their golden-ratio rules. It follows the format of the Build
+Workbook 0.0.2, and `make review` rebuilds it from LaTeX
+([docs/review/](docs/review/README.md)).
+
+<p align="center">
+  <a href="https://cloudcdn.pro/beonux-icons/v1/documents/beonux-icons-review-0.0.2.pdf">
+    <img src="https://cloudcdn.pro/beonux-icons/v1/images/review-cover-0.0.2.png" alt="The cover of the Beonux Icons Review: the Beonux symbol and the title Icons Review on the Dusk Fold wallpaper" width="100%" />
+  </a>
+</p>
+
+[Read the review (PDF, 26 pages)](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-icons-review-0.0.2.pdf),
+or the copy in this repository:
+[`docs/review/beonux-icons-review-0.0.2.pdf`](docs/review/beonux-icons-review-0.0.2.pdf).
 
 ---
 
@@ -382,7 +400,7 @@ toolchain is Python 3.12, for building only ([docs/POLICIES.md](docs/POLICIES.md
 ## License
 
 Copyright © 2026 Sebastien Rousseau. All rights reserved ([LICENSE](LICENSE)). The built themes may
-be installed, used and redistributed unmodified with beonux; nothing may be modified or redrawn
-without written permission. The beonux name, logo and icons are trademarks governed by
-[TRADEMARK.md](TRADEMARK.md). Every drawing is original to beonux; the reference icon set
-supplied names only. The logo files in `brand/logo/` come from the beonux brand kit.
+be installed, used and redistributed unmodified with Beonux; nothing may be modified or redrawn
+without written permission. The Beonux name, logo and icons are trademarks governed by
+[TRADEMARK.md](TRADEMARK.md). Every drawing is original to Beonux; the reference icon set
+supplied names only. The logo files in `brand/logo/` come from the Beonux brand kit.
