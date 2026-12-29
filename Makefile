@@ -31,6 +31,7 @@ help: ## List the tasks
 check: lint line-coverage themes-check coverage-check inert web-check reproducible audit ## Run every gate CI runs (the single gate)
 	@python3 scripts/check-diagrams.py
 	@python3 scripts/check_name.py
+	@python3 scripts/check_readme.py
 	@echo "make check: all gates passed"
 
 all: check ## Same as check
