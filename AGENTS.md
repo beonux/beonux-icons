@@ -5,8 +5,8 @@
 
 Until the January 1, 2027 launch merge to `origin/main`, keep all release work on `feat/v0.0.1`. Do not increment the release version or merge the launch PR before then.
 
-beonux-icons generates the beonux icon themes: every icon is an SVG drawn
-from one glyph source and held to the beonux Design System. Its value is
+beonux-icons generates the Beonux icon themes: every icon is an SVG drawn
+from one glyph source and held to the Beonux Design System. Its value is
 that the set is original, consistent and checked: one drawing per meaning,
 one rule per shape, and tests that pin the Design System's numbers. The
 portfolio rules in `~/Code/AGENTS.md` (the standards repository) apply;
@@ -19,7 +19,7 @@ these are the repository's own, and win where they are stricter.
    artwork in.
 2. **Never redraw a third-party mark.** Brands get their own icon on a
    plate ([docs/THIRD-PARTY-ICONS.md](docs/THIRD-PARTY-ICONS.md)).
-3. **Never redraw the beonux logo.** `brand/logo/` holds the brand kit's
+3. **Never redraw the Beonux logo.** `brand/logo/` holds the brand kit's
    files unchanged; replace them from the kit, never edit them.
 4. **SVG only.** Every icon the build writes is an SVG. PNG renders are for
    review and are never committed or shipped in a theme; the guideline
@@ -53,7 +53,7 @@ these are the repository's own, and win where they are stricter.
    ([ADR 0007](docs/adr/0007-web-family-styles.md)): a web family meaning's
    solid, duotone and flat styles are hand-drawn siblings of its line
    drawing, held to its silhouette and metaphor.
-8. **Design System first.** The beonux Design Guidelines
+8. **Design System first.** The Beonux Design Guidelines
    ([0.0.4](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-design-guidelines-0.0.4.pdf)) and the
    Build Workbook ([0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf))
    define every icon and visual; a newer edition supersedes them. A rule
