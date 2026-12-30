@@ -50,11 +50,6 @@ def workflow_count_and_pinning(root: Path) -> tuple[int, bool]:
     return len(wfs), True
 
 
-def has_security_proofs(root: Path) -> bool:
-    """Return True if a Lean 4 `Security.lean` module exists under `proofs/`."""
-    return bool(glob.glob(str(root / "proofs/**/Security.lean"), recursive=True))
-
-
 def collect_telemetry(root: Path) -> dict[str, object]:
     """Collect a deterministic, machine-readable telemetry snapshot for `root`."""
     theorems, lean_clean = count_lean_theorems(root)
@@ -66,7 +61,6 @@ def collect_telemetry(root: Path) -> dict[str, object]:
         "repository": REPO_NAME,
         "lean_theorems": theorems,
         "lean_sorry_free": lean_clean,
-        "security_proofs": has_security_proofs(root),
         "fuzz_targets": fuzzers,
         "workflows": wf_count,
         "workflows_sha_pinned": wf_pinned,

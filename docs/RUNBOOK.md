@@ -26,7 +26,6 @@ make telemetry
 recording:
 
 - `lean_theorems` and `lean_sorry_free`: count and soundness of Lean 4 proofs.
-- `security_proofs`: confirmation that `Security.lean` is present and verified.
 - `fuzz_targets`: number of ClusterFuzzLite targets under `fuzz/`.
 - `workflows` and `workflows_sha_pinned`: strict 40-character SHA pinning audit.
 - `reuse_present` and `licenses_dir`: REUSE 3.3 compliance status.

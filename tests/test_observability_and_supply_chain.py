@@ -22,7 +22,7 @@ class TestObservabilityAndSupplyChain(unittest.TestCase):
         snap = observability.collect_telemetry(ROOT)
         self.assertEqual(snap["schema"], observability.SCHEMA_VERSION)
         self.assertEqual(snap["organization"], "beonux")
-        self.assertGreaterEqual(int(snap["lean_theorems"]), 8)
+        self.assertGreaterEqual(int(snap["lean_theorems"]), 6)
         self.assertTrue(snap["lean_sorry_free"])
         self.assertGreaterEqual(int(snap["fuzz_targets"]), 2)
         self.assertTrue(snap["workflows_sha_pinned"])

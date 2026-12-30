@@ -9,6 +9,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ## [Unreleased]
 
+- Remove four Lean files that no drawing or program was held to. The proof of the golden proportions stays: it checks the measured figures of the drawings.
 ### Added
 
 - A tile for the installer of Beonux (`beonux-install`).

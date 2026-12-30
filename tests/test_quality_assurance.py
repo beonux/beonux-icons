@@ -29,7 +29,6 @@ class TestObservabilityAndGovernance(unittest.TestCase):
         data = observability.collect_telemetry(ROOT)
         self.assertEqual(data["schema"], "beonux.telemetry.v1")
         self.assertTrue(data["lean_sorry_free"])
-        self.assertTrue(data["security_proofs"])
         self.assertTrue(data["workflows_sha_pinned"])
         self.assertTrue(data["reuse_present"])
         self.assertTrue(data["licenses_dir"])
@@ -37,7 +36,7 @@ class TestObservabilityAndGovernance(unittest.TestCase):
         self.assertTrue(data["architecture_doc"])
         self.assertTrue(data["threat_model_doc"])
         self.assertTrue(data["runbook_doc"])
-        self.assertGreaterEqual(int(data["lean_theorems"]), 18)
+        self.assertGreaterEqual(int(data["lean_theorems"]), 6)
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             self.assertEqual(observability.main(["--compact"]), 0)
