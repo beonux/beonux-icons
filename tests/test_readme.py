@@ -55,5 +55,18 @@ class ReadmeTests(unittest.TestCase):
         self.assertIn("Missing link in docs/BENCHMARKS.md to NOWHERE.md", self.answer())
 
 
+class TestFigures(unittest.TestCase):
+    """The README counts what is in the themes."""
+
+    def test_the_readme_counts_the_files_that_are_there(self):
+        """Files, symlinks and their size. The limits of time and archive are in `make bench`."""
+        root = Path(__file__).resolve().parents[1]
+        found = [path for path in (root / "themes").rglob("*") if path.is_symlink() or path.is_file()]
+        links = sum(path.is_symlink() for path in found)
+        size = sum(path.stat().st_size for path in found if not path.is_symlink()) / 1e6
+        words = f"hold {len(found) - links:,} files and {links:,} symlinks, {size:.0f} MB;"
+        self.assertIn(words, (root / "README.md").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

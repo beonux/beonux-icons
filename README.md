@@ -263,13 +263,13 @@ See [`docs/COMPARISON.md`](docs/COMPARISON.md) for the evidence and complete mat
 
 ## Benchmarks
 
-A full build of all 20 themes takes 19.5 s (median of three runs) and writes 10,598 files and
-22,706 symlinks, 18 MB; the release archive is 2.0 MB.
+The 20 themes hold 12,304 files and 24,336 symlinks, 20 MB; the release archive is 2.6 MB. A full
+build took 19.5 s on 18 December 2026, when there were 10,598 files. It has not been timed since.
 
 | Scenario | Result | Environment |
 | :--- | ---: | :--- |
-| Full build, every theme | 19.5 s | AMD Ryzen AI 9 HX 370, Python 3.13.16 |
-| Release archive | 2.0 MB | `make dist` |
+| Full build, every theme | 19.5 s | AMD Ryzen AI 9 HX 370, Python 3.13.16, 18 December 2026 |
+| Release archive | 2.6 MB | `make dist` |
 
 See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
 

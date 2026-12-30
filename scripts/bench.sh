@@ -1,21 +1,18 @@
 #!/usr/bin/env bash
-# Performance benchmark suite covering 100% of beonux-icons features.
+# The two figures of the README: how long a full build of every theme takes, and how large the release archive is.
+# Each has a limit, so that neither grows unseen. The limit of the time is wide: a machine of GitHub is slower.
 set -euo pipefail
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$ROOT_DIR"
-echo "=== beonux-icons Benchmark Suite ==="
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+most_seconds=120 most_bytes=3000000
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
 
-run_bench() {
-    local label="$1"; shift
-    local t0 t1
-    t0=$(python3 -c 'import time; print(time.perf_counter())')
-    "$@"
-    t1=$(python3 -c 'import time; print(time.perf_counter())')
-    python3 -c 'import sys; ms=(float(sys.argv[2])-float(sys.argv[1]))*1000; print(f"  {sys.argv[3]:<34} {ms:8.1f} ms"); assert ms < 30000' "$t0" "$t1" "$label"
-}
+SECONDS=0
+make -s build OUT="$work/themes" > /dev/null
+took=$SECONDS
+make -s dist OUT="$work/themes" DIST="$work/icons.tar.gz"
+size="$(wc -c < "$work/icons.tar.gz")"
 
-run_bench "check_svgs.py" bash -c 'python3 -m unittest tests/test_check_svgs.py >/dev/null 2>&1'
-run_bench "fuzz corpus replay" bash -c 'python3 -m unittest tests/test_fuzz_corpus.py >/dev/null 2>&1'
-run_bench "i18n 6-locale + manifest bench" python3 -c "import sys; sys.path.insert(0, 'scripts'); import i18n_catalog as ic; m='a'*64 + '  beonux_0.0.1.zst\n'; [ic.translate(l, k, '0.0.1') for _ in range(500) for l in ic.LOCALES for k in ic.CATALOG['en-GB']]; [ic.validate_sha256_manifest(m) for _ in range(1000)]"
-run_bench "fuzz corpus replay" bash -c 'python3 -m unittest tests/test_quality_assurance.py >/dev/null 2>&1'
-echo "=== Benchmarks Complete ==="
+echo "  full build, every theme: ${took} s, may take ${most_seconds} s"
+echo "  release archive: $((size)) bytes, may take ${most_bytes} bytes"
+[ "$took" -le "$most_seconds" ] && [ "$size" -le "$most_bytes" ]
