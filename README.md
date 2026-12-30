@@ -13,6 +13,7 @@
 <p align="center">
   <a href="https://github.com/beonux/beonux-icons/actions"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-icons/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-icons"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-icons?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="https://www.bestpractices.dev/projects/19082"><img src="https://img.shields.io/cii/percentage/19082?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-All%20rights%20reserved-blue.svg?style=for-the-badge" alt="License: LicenseRef-beonux-All-Rights-Reserved" height="28" /></a>
   <a href="https://github.com/beonux/beonux-icons/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Python-3.12%2B-93450a.svg?style=for-the-badge&logo=python" alt="Python 3.12 or later" height="28" /></a>
 </p>
@@ -128,8 +129,9 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | [beonux-wiki](https://github.com/beonux/beonux-wiki) | The handbook, from the first start to troubleshooting. | Discover |
 | [beonux-typography](https://github.com/beonux/beonux-typography) | How Beonux uses type, as a website in English and French. | Discover |
 | [beonux-core](https://github.com/beonux/beonux-core) | The system image, its installer and its image tests. | Install |
-| [beonux-iso](https://github.com/beonux/beonux-iso) | The earlier builder of a live USB key. beonux-core replaces it. | Install |
-| [beonux-calamares](https://github.com/beonux/beonux-calamares) | The earlier graphical installer. beonux-core replaces it. | Install |
+| [beonux-mac](https://github.com/beonux/beonux-mac) | A Mac app that puts Beonux beside macOS. In preparation. | Install |
+| [beonux-iso](https://github.com/beonux/beonux-iso) | The earlier builder of a live USB key. Archived: beonux-core does this now. | Install |
+| [beonux-calamares](https://github.com/beonux/beonux-calamares) | The earlier graphical installer. Archived: beonux-core does this now. | Install |
 | [beonux-shell](https://github.com/beonux/beonux-shell) | The top bar, dock, launcher, control centre and lock screen. | Desktop |
 | [beonux-makiniri](https://github.com/beonux/beonux-makiniri) | The window manager of Beonux, and a Mac app with the same layout. | Desktop |
 | [beonux-settings](https://github.com/beonux/beonux-settings) | System Settings, one app for every setting. | Desktop |
