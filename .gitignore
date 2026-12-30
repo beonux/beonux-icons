@@ -1,0 +1,11 @@
+# themes/ is committed: the OS pulls icon updates from this repository, and
+# make themes-check keeps it identical to the generator's output.
+# make sheets and make context write docs/sheets/ for review only.
+/docs/sheets/
+/build/
+__pycache__/
+*.pyc
+.venv
+.ruff_cache/
+.complexipy_cache/
+proofs/.lake/
