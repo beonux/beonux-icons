@@ -13,6 +13,7 @@
 <p align="center">
   <a href="https://github.com/beonux/beonux-icons/actions"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-icons/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-icons"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-icons?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="https://www.bestpractices.dev/projects/19082"><img src="https://img.shields.io/cii/percentage/19082?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-All%20rights%20reserved-blue.svg?style=for-the-badge" alt="License: LicenseRef-beonux-All-Rights-Reserved" height="28" /></a>
   <a href="https://github.com/beonux/beonux-icons/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Python-3.12%2B-93450a.svg?style=for-the-badge&logo=python" alt="Python 3.12 or later" height="28" /></a>
 </p>
