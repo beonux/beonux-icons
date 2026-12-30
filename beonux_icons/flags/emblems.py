@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import math
 
-from .draw import Parts, band, box, disc, n, path, poly, ring, star
+from .draw import Parts, band, box, disc, number, path, poly, ring, star
 
 GOLD = "#F2C200"
 SEVEN = 7  # the Commonwealth Star and the Southern Cross on the Australian flag have seven points
@@ -23,8 +23,9 @@ def shield(c: str, cx: float, cy: float, s: float, w: float | None = None) -> Pa
     x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - s / 2, cy + s / 2
     mid = y0 + s * 0.55
     d = (
-        f"M{n(x0)} {n(y0)}H{n(x1)}V{n(mid)}"
-        f"Q{n(x1)} {n(y1 - s * 0.12)} {n(cx)} {n(y1)}Q{n(x0)} {n(y1 - s * 0.12)} {n(x0)} {n(mid)}Z"
+        f"M{number(x0)} {number(y0)}H{number(x1)}V{number(mid)}"
+        f"Q{number(x1)} {number(y1 - s * 0.12)} {number(cx)} {number(y1)}"
+        f"Q{number(x0)} {number(y1 - s * 0.12)} {number(x0)} {number(mid)}Z"
     )
     return path(c, d)
 
@@ -109,8 +110,8 @@ def wreath(c: str, cx: float, cy: float, r: float, t: float) -> Parts:
     a0, a1 = math.radians(-40), math.radians(220)
     x0, y0 = cx + r * math.cos(a0), cy + r * math.sin(a0)
     x1, y1 = cx + r * math.cos(a1), cy + r * math.sin(a1)
-    d = f"M{n(x0)} {n(y0)}A{n(r)} {n(r)} 0 1 1 {n(x1)} {n(y1)}"
-    return [f'<path fill="none" stroke="{c}" stroke-width="{n(t)}" stroke-linecap="round" d="{d}"/>']
+    d = f"M{number(x0)} {number(y0)}A{number(r)} {number(r)} 0 1 1 {number(x1)} {number(y1)}"
+    return [f'<path fill="none" stroke="{c}" stroke-width="{number(t)}" stroke-linecap="round" d="{d}"/>']
 
 
 def rays(c: str, cx: float, cy: float, r0: float, r1: float, count: int, t: float, start: float = 0) -> Parts:  # noqa: PLR0913, PLR0917 - a shape is its colour and its coordinates
@@ -120,7 +121,8 @@ def rays(c: str, cx: float, cy: float, r0: float, r1: float, count: int, t: floa
         a = math.radians(start + i * 360 / count)
         ca, sa = math.cos(a), math.sin(a)
         x0, y0, x1, y1 = cx + r0 * ca, cy + r0 * sa, cx + r1 * ca, cy + r1 * sa
-        out.append(f'<path stroke="{c}" stroke-width="{n(t)}" d="M{n(x0)} {n(y0)}L{n(x1)} {n(y1)}"/>')
+        line = f"M{number(x0)} {number(y0)}L{number(x1)} {number(y1)}"
+        out.append(f'<path stroke="{c}" stroke-width="{number(t)}" d="{line}"/>')
     return out
 
 
@@ -141,8 +143,9 @@ def tree(c: str, cx: float, cy: float, s: float) -> Parts:
 def palm(c: str, cx: float, cy: float, s: float) -> Parts:
     """A palm: a curved trunk and five fronds."""
     k = s / 10
-    trunk = f"M{n(cx - 0.4 * k)} {n(cy + 5 * k)}Q{n(cx + 1.5 * k)} {n(cy)} {n(cx)} {n(cy - 3 * k)}"
-    out = [f'<path fill="none" stroke="{c}" stroke-width="{n(0.8 * k)}" d="{trunk}"/>']
+    trunk = f"M{number(cx - 0.4 * k)} {number(cy + 5 * k)}"
+    trunk += f"Q{number(cx + 1.5 * k)} {number(cy)} {number(cx)} {number(cy - 3 * k)}"
+    out = [f'<path fill="none" stroke="{c}" stroke-width="{number(0.8 * k)}" d="{trunk}"/>']
     for ang in (200, 235, 270, 305, 340):
         a = math.radians(ang)
         out += band(c, cx, cy - 3 * k, cx + 4 * k * math.cos(a), cy - 3 * k + 3 * k * math.sin(a) + 1.5 * k, 0.9 * k)
@@ -156,12 +159,13 @@ def druk(c: str, cx: float, cy: float, s: float) -> Parts:
     def at(*pts: tuple[float, float]) -> list[tuple[float, float]]:
         return [(cx + x * k, cy + y * k) for x, y in pts]
 
-    def p(x: float, y: float) -> str:
-        return f"{n(cx + x * k)} {n(cy + y * k)}"
+    def point(x: float, y: float) -> str:
+        return f"{number(cx + x * k)} {number(cy + y * k)}"
 
-    body = f"M{p(-8.6, 3.6)}C{p(-5, -1.6)} {p(-1.6, 5.4)} {p(2.2, 0.6)}S{p(5.4, -3.4)} {p(6.6, -4.4)}"
+    body = f"M{point(-8.6, 3.6)}C{point(-5, -1.6)} {point(-1.6, 5.4)} {point(2.2, 0.6)}"
+    body += f"S{point(5.4, -3.4)} {point(6.6, -4.4)}"
     out = [
-        f'<path fill="none" stroke="{c}" stroke-width="{n(3.4 * k)}" stroke-linecap="round" '
+        f'<path fill="none" stroke="{c}" stroke-width="{number(3.4 * k)}" stroke-linecap="round" '
         f'stroke-linejoin="round" d="{body}"/>'
     ]
     for x, y in ((-6.2, -0.2), (-3.6, 0.6), (-0.4, 1.0), (2.6, -2.4), (4.6, -4.2)):
@@ -173,8 +177,8 @@ def druk(c: str, cx: float, cy: float, s: float) -> Parts:
         (3.6, -0.4, 5.6, 3.4),
     ):
         out.append(
-            f'<path fill="none" stroke="{c}" stroke-width="{n(1.4 * k)}" stroke-linecap="round" '
-            f'd="M{p(x0, y0)}L{p(x1, y1)}"/>'
+            f'<path fill="none" stroke="{c}" stroke-width="{number(1.4 * k)}" stroke-linecap="round" '
+            f'd="M{point(x0, y0)}L{point(x1, y1)}"/>'
         )
         out += poly(c, *at((x1 - 1.2, y1 + 0.2), (x1 + 1.4, y1 - 0.6), (x1 + 0.2, y1 + 1.2)))
     out += poly(c, *at((5.6, -6.6), (9.8, -6.8), (7.8, -5.2), (10, -3.8), (6.6, -3), (5.4, -4.4)))
@@ -190,9 +194,9 @@ def dragon(c: str, cx: float, cy: float, s: float) -> Parts:
         return [(cx + x * k, cy + y * k) for x, y in pts]
 
     def line(d: list[tuple[float, float]], w: float) -> str:
-        pts = "L".join(f"{n(x)} {n(y)}" for x, y in at(*d))
+        pts = "L".join(f"{number(x)} {number(y)}" for x, y in at(*d))
         return (
-            f'<path fill="none" stroke="{c}" stroke-width="{n(w * k)}" stroke-linecap="round" '
+            f'<path fill="none" stroke="{c}" stroke-width="{number(w * k)}" stroke-linecap="round" '
             f'stroke-linejoin="round" d="M{pts}"/>'
         )
 
@@ -221,8 +225,9 @@ def beast(c: str, cx: float, cy: float, s: float) -> Parts:
         out += box(c, cx + x * k, cy + 1 * k, 1.6 * k, 5.6 * k) + box(
             c, cx + (x - 0.8) * k, cy + 5.6 * k, 2.4 * k, 1 * k
         )
-    tail = f"M{n(cx + 5.4 * k)} {n(cy - 1 * k)}Q{n(cx + 9.6 * k)} {n(cy - 1.4 * k)} {n(cx + 8.4 * k)} {n(cy - 6.4 * k)}"
-    out.append(f'<path fill="none" stroke="{c}" stroke-width="{n(1.2 * k)}" stroke-linecap="round" d="{tail}"/>')
+    tail = f"M{number(cx + 5.4 * k)} {number(cy - 1 * k)}"
+    tail += f"Q{number(cx + 9.6 * k)} {number(cy - 1.4 * k)} {number(cx + 8.4 * k)} {number(cy - 6.4 * k)}"
+    out.append(f'<path fill="none" stroke="{c}" stroke-width="{number(1.2 * k)}" stroke-linecap="round" d="{tail}"/>')
     return out + disc(c, cx + 8.2 * k, cy - 6.8 * k, 1.4 * k)
 
 
@@ -263,13 +268,15 @@ def script(c: str, cx: float, cy: float, w: float, t: float) -> Parts:
     """
     x0 = cx - w / 2
     step = w / 6
-    d = f"M{n(x0)} {n(cy)}" + "".join(f"q{n(step / 2)} {n(-t * 1.1)} {n(step)} 0" for _ in range(6))
+    wave = f"q{number(step / 2)} {number(-t * 1.1)} {number(step)} 0"
+    d = f"M{number(x0)} {number(cy)}" + wave * 6
     ups = "".join(
-        f"M{n(x0 + step * f)} {n(cy - t * 0.4)}v{n(-t * h)}"
+        f"M{number(x0 + step * f)} {number(cy - t * 0.4)}v{number(-t * h)}"
         for f, h in ((1.0, 2.6), (2.6, 3.4), (3.6, 2.2), (5.0, 3.0))
     )
-    sweep = f"M{n(x0 + step * 0.4)} {n(cy + t * 0.4)}q{n(-step * 0.2)} {n(t * 1.6)} {n(step)} {n(t * 1.6)}H{n(x0 + w)}"
+    sweep = f"M{number(x0 + step * 0.4)} {number(cy + t * 0.4)}"
+    sweep += f"q{number(-step * 0.2)} {number(t * 1.6)} {number(step)} {number(t * 1.6)}H{number(x0 + w)}"
     return [
-        f'<path fill="none" stroke="{c}" stroke-width="{n(t)}" stroke-linecap="round" stroke-linejoin="round" '
+        f'<path fill="none" stroke="{c}" stroke-width="{number(t)}" stroke-linecap="round" stroke-linejoin="round" '
         f'd="{d}{ups}{sweep}"/>'
     ]

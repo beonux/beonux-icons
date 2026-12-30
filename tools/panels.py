@@ -56,7 +56,7 @@ def _open(progress: float, box: tuple[float, float, float, float], body: str) ->
 
 
 def _field(p: Paint, x: float, y: float, query: str) -> str:
-    t = p.t
+    t = p.tokens
     caret_x = x + 52 + len(query) * 10.2
     return (
         p.symbol("actions", "system-search", (x + 22, y + 21), 18)
@@ -71,12 +71,12 @@ def _grid(p: Paint, x: float, y: float) -> str:
         cx = x + 40 + (i % 4) * 140 + 70
         cy = y + 76 + (i // 4) * 104
         parts.append(p.app(name, (cx - 28, cy), 56))
-        parts.append(centred((cx, cy + 74), label, p.t["ink"], 12.5))
+        parts.append(centred((cx, cy + 74), label, p.tokens["ink"], 12.5))
     return "".join(parts)
 
 
 def _results(p: Paint, x: float, y: float, rows: list[tuple[str, str, str, str]]) -> str:
-    t, parts = p.t, []
+    t, parts = p.tokens, []
     for i, (ctx, name, label, kind) in enumerate(rows):
         top = y + 68 + i * 48
         if i == 0:
@@ -105,7 +105,7 @@ def launcher(p: Paint, progress: float, query: str) -> str:
         f'filter="url(#{fid})"/>'
         + glass(p, (x, y, LAUNCHER_W, h), 24, "glass-elevated", 28)
         + _field(p, x, y, query)
-        + f'<path d="M{x + 16} {y + 58}H{x + LAUNCHER_W - 16}" stroke="{p.t["border"]}"/>'
+        + f'<path d="M{x + 16} {y + 58}H{x + LAUNCHER_W - 16}" stroke="{p.tokens["border"]}"/>'
         + (_results(p, x, y, RESULTS.get(query, [])) if query else _grid(p, x, y))
     )
     return _open(progress, (x, y, LAUNCHER_W, h), body)
@@ -127,7 +127,7 @@ def _tile(p: Paint, i: int, origin: tuple[float, float], on: bool) -> str:
     ctx, symbol, label, state, _ = TILES[i]
     x = origin[0] + 12 + (i % 2) * 148
     y = origin[1] + 12 + (i // 2) * 70
-    t = p.t
+    t = p.tokens
     fill = t["accent"] if on else t["control-off"]
     ink = t["on-accent"] if on else t["ink"]
     sub = "rgba(255,255,255,0.82)" if on else t["muted"]
@@ -143,7 +143,7 @@ def _tile(p: Paint, i: int, origin: tuple[float, float], on: bool) -> str:
 
 
 def _slider(p: Paint, x: float, y: float, symbol: str, level: float) -> str:
-    t = p.t
+    t = p.tokens
     track = CC_W - 24 - 32
     return (
         p.symbol("status", symbol, (x, y - 8), 16)

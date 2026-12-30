@@ -18,7 +18,7 @@ from ..glyphs import apps_tools as T
 from ..glyphs import categories as C
 from ..glyphs import core as G
 from ..glyphs import shell_kit as K
-from ..glyphs.base import g
+from ..glyphs.base import drawn
 from .spec import Icon, badge, ceramic
 
 # Functional apps: name -> (glyph, hue by meaning, title).
@@ -103,7 +103,7 @@ _APPS = {
     "desktop-tweaks": (S.SLIDERS, "magenta", "Tweaks"),
     "beonux-welcome": (B.WELCOME, "amber", "Welcome"),
     # The bare tile. An app with its own mark wears that mark, unchanged, on this.
-    "beonux-plate": (g(), "neutral-light", "Plate"),
+    "beonux-plate": (drawn(), "neutral-light", "Plate"),
     "beonux-ai": (K.SPARKLE, "purple", "Beonux AI"),
     "beonux-qr-codes": (K.QR, "neutral-dark", "QR Codes"),
     "beonux-extensions": (B.SYSEXT, "violet", "System Extensions"),

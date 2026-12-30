@@ -10,7 +10,7 @@ from ..glyphs import core as G
 from ..glyphs import devices as D
 from ..glyphs import devices_more as E
 from ..glyphs import places as P
-from ..glyphs.base import g
+from ..glyphs.base import drawn
 from ..glyphs.status_shapes import STAR
 from .files_mime import MIME_ALIASES, MIMETYPES, flip
 from .spec import device, folder
@@ -114,9 +114,9 @@ PLACES = {
     "folder-screenshots": folder(P.SCREENSHOTS, "Screenshots"),
     "folder-games": folder(D.INPUT_GAMING, "Games"),
     "folder-locked": folder(G.SYM["lock"], "Encrypted"),
-    "folder-starred": folder(g(fill=STAR), "Starred"),
+    "folder-starred": folder(drawn(fill=STAR), "Starred"),
     "folder-drag-accept": folder(P.DRAG_ACCEPT, "Drop Here", open_=True),
-    "folder-open": folder(G.g(), "Open Folder", open_=True, sym=G.FOLDER_OPEN_OUTLINE),
+    "folder-open": folder(G.drawn(), "Open Folder", open_=True, sym=G.FOLDER_OPEN_OUTLINE),
     "user-trash": folder(P.TRASH, "Trash"),
     "user-trash-full": folder(P.TRASH_FULL, "Trash (Full)"),
     "user-bookmarks": folder(P.BOOKMARKS, "Bookmarks"),

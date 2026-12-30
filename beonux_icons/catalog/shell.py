@@ -6,7 +6,7 @@ Off states cross the drawing they turn off (``status_marks.slash``).
 from ..glyphs import shell_kit as K
 from ..glyphs.actions_kit import FOLDER, LENS, flip, shift, turn
 from ..glyphs.apps_system import USB_STICK, USER
-from ..glyphs.base import g
+from ..glyphs.base import drawn
 from ..glyphs.devices import INPUT_TOUCHPAD
 from ..glyphs.devices_more import FINGERPRINT
 from ..glyphs.status_emblems import MUSIC
@@ -54,8 +54,8 @@ ENTRIES = {
         "switch-off": symbol(K.SWITCH_OFF, "Off"),
         "cloud-download": symbol(K.CLOUD_DOWNLOAD, "Download from the cloud"),
         "cloud-off": symbol(slash(CLOUD), "Cloud off"),
-        "folder-off": symbol(slash(g(fill=FOLDER)), "No folder"),
-        "search-off": symbol(slash(g(line=LENS)), "Search off"),
+        "folder-off": symbol(slash(drawn(fill=FOLDER)), "No folder"),
+        "search-off": symbol(slash(drawn(line=LENS)), "Search off"),
         "music-off": symbol(slash(MUSIC), "Music off"),
         "fingerprint-off": symbol(slash(FINGERPRINT), "Fingerprint off"),
         "touchpad-off": symbol(slash(INPUT_TOUCHPAD), "Touchpad off"),

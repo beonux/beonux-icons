@@ -189,7 +189,7 @@ def _growing(svg: str, box: tuple[float, float, float, float], grow: float) -> s
 
 def _world(p: shell.Paint, st: State, wallpaper: str, root: Path) -> str:
     """The wallpaper and the strip; the overview zooms out over the whole strip and an empty workspace."""
-    t = p.t
+    t = p.tokens
     back = f'<image href="data:{wallpaper}" width="{shell.W}" height="{shell.H}" preserveAspectRatio="xMidYMid slice"/>'
     windows = _windows(p, st, root)
     if st.overview <= 0:
@@ -226,7 +226,7 @@ def compose(st: State, root: Path, wallpapers: dict[str, str]) -> str:
     )
 
 
-def _data(path: Path) -> str:
+def _data_address(path: Path) -> str:
     return f"{MIME[path.suffix.lower()]};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
 
 
@@ -239,7 +239,7 @@ def main() -> None:
     ap.add_argument("--wallpaper-dark", type=Path, required=True)
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    wallpapers = {"light": _data(args.wallpaper_light), "dark": _data(args.wallpaper_dark)}
+    wallpapers = {"light": _data_address(args.wallpaper_light), "dark": _data_address(args.wallpaper_dark)}
     lines = []
     for i, st in enumerate(story()):
         name = f"frame-{i:03d}.svg"

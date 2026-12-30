@@ -94,7 +94,7 @@ class Paint:
     n: int = 0
 
     @property
-    def t(self) -> dict:
+    def tokens(self) -> dict:
         """The theme's tokens."""
         return TOKENS[self.theme]
 
@@ -135,7 +135,7 @@ def centred(at: tuple[float, float], s: str, colour: str, size: float = 12, weig
 
 def shadow(p: Paint, fid: str, dy: float, blur: float) -> str:
     """A drop-shadow filter in the theme's shadow colour (shadow-window, -panel, -dock)."""
-    t = p.t
+    t = p.tokens
     return (
         f'<filter id="{fid}" x="-20%" y="-20%" width="140%" height="150%">'
         f'<feDropShadow dx="0" dy="{dy}" stdDeviation="{blur / 2}" flood-color="{t["shadow"]}" '
@@ -152,14 +152,15 @@ def glass(p: Paint, box: tuple[float, float, float, float], radius: float, fill:
         f'<filter id="{fid}" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="{blur / 2}"/>'
         "</filter>"
         f'<g clip-path="url(#{clip})"><use href="#world" filter="url(#{fid})"/></g>'
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{p.t[fill]}" stroke="{p.t["rim"]}"/>'
-        f'<path d="M{x + radius} {y + 0.5}H{x + w - radius}" stroke="{p.t["rim-light"]}" stroke-width="1"/>'
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{p.tokens[fill]}" '
+        f'stroke="{p.tokens["rim"]}"/>'
+        f'<path d="M{x + radius} {y + 0.5}H{x + w - radius}" stroke="{p.tokens["rim-light"]}" stroke-width="1"/>'
     )
 
 
 def bar(p: Paint, workspace: int, clock: str) -> str:
     """The bar: start-here, workspaces, status Symbols and the clock on glass-panel."""
-    t = p.t
+    t = p.tokens
     parts = [glass(p, (GAP, BAR_Y, W - 2 * GAP, BAR_H), BAR_H / 2, "glass-panel", 28)]
     parts.append(p.place(("16", "places", "start-here-symbolic"), (GAP + 14, BAR_Y + 8), 16))
     for i in range(3):
@@ -204,7 +205,8 @@ def dock(p: Paint, running: set[str], hover: str, lift: float) -> str:
         off = (size - DOCK_ICON) / 2
         parts.append(p.app(name, (x - off, DOCK_Y + DOCK_PAD - 5 * up - off), round(size)))
         if name in running:
-            parts.append(f'<circle cx="{x + DOCK_ICON / 2}" cy="{DOCK_Y + DOCK_H - 3}" r="2" fill="{p.t["ink"]}"/>')
+            dot = f'cx="{x + DOCK_ICON / 2}" cy="{DOCK_Y + DOCK_H - 3}" r="2"'
+            parts.append(f'<circle {dot} fill="{p.tokens["ink"]}"/>')
     return "".join(parts)
 
 
@@ -223,7 +225,7 @@ def keys(p: Paint, label: str) -> str:
     """The keys being pressed, as caps at the bottom left, so the viewer sees the shortcut."""
     if not label:
         return ""
-    t, parts, x = p.t, [], GAP + 8
+    t, parts, x = p.tokens, [], GAP + 8
     for cap in label.split():
         w = 14 + len(cap) * 7.4
         parts.append(

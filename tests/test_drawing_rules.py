@@ -8,11 +8,11 @@ from unittest import mock
 from beonux_icons import balance, fit, palette, render
 from beonux_icons.family import web
 from beonux_icons.glyphs import mimetypes
-from beonux_icons.glyphs.base import g
+from beonux_icons.glyphs.base import drawn
 from beonux_icons.glyphs.core import SYM
 from beonux_icons.glyphs.status_levels import wireless_state
 
-LINE = g(line="M4 12H20")
+LINE = drawn(line="M4 12H20")
 
 
 class Rules(unittest.TestCase):
@@ -29,8 +29,8 @@ class Rules(unittest.TestCase):
 
     def test_a_folder_carries_its_glyph_only_where_it_reads(self):
         for size in (16, 24, 32, 128):
-            drawn = "stroke-opacity" in render.folder(render.Emboss(LINE), "Folder", size=size)
-            self.assertEqual(drawn, size >= render.EMBOSS_MIN, size)
+            embossed = "stroke-opacity" in render.folder(render.Emboss(LINE), "Folder", size=size)
+            self.assertEqual(embossed, size >= render.EMBOSS_MIN, size)
 
     def test_a_small_document_has_a_keyline_and_a_heavier_stroke(self):
         for size, keyline, stroke in ((16, "4.8", "2.1"), (24, "2.8", "2.1"), (32, None, "1.9"), (128, None, "1.6")):
@@ -50,12 +50,12 @@ class Rules(unittest.TestCase):
     def test_a_part_off_the_half_grid_has_no_golden_size(self):
         self.assertEqual(balance.size(LINE, (0, "w")), 32)
         with self.assertRaisesRegex(ValueError, r"measures 15\.300 units, off the half grid"):
-            balance.size(g(line="M4 12H19.3"), (0, "w"))
+            balance.size(drawn(line="M4 12H19.3"), (0, "w"))
 
     def test_only_absolute_paths_can_be_shrunk(self):
         self.assertEqual(mimetypes.scaled(LINE, 0.5).line, ("M8 12H16",))
         with self.assertRaisesRegex(ValueError, "relative or unknown command in 'M4 4l2 2'"):
-            mimetypes.scaled(g(line="M4 4l2 2"), 0.5)
+            mimetypes.scaled(drawn(line="M4 4l2 2"), 0.5)
 
     def test_a_sprite_takes_family_drawings_only(self):
         with self.assertRaisesRegex(ValueError, "home: not a family SVG"):

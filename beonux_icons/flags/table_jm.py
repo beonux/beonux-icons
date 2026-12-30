@@ -7,7 +7,7 @@ import math
 from . import emblems as e
 from .common import blue_ensign
 from .draw import H, W, band, box, crescent, disc, field, hoist_triangle, hs, path, poly, ring, star, sun, vs
-from .golden import C, g, place
+from .golden import C, place, position
 
 WH, BK = "#FFFFFF", "#000000"
 U = 20  # an emblem's box: drawn centred on (0, 0), 20 units across (golden.place)
@@ -127,7 +127,9 @@ def _kz():
     out = field(sky)
     for i in range(5):
         y = 4.6 + i * 3.2
-        out += poly(gold, (g(-3), y - 1.4), (g(-3) + 1.1, y), (g(-3), y + 1.4), (g(-3) - 1.1, y))
+        out += poly(
+            gold, (position(-3), y - 1.4), (position(-3) + 1.1, y), (position(-3), y + 1.4), (position(-3) - 1.1, y)
+        )
     emblem = sun(gold, 0, -3.4, 4.2, 32, 6.6)
     emblem += poly(
         gold,
@@ -325,7 +327,9 @@ FLAGS = {
     "kn": _kn,
     "kp": _kp,
     "kr": _kr,
-    "kw": lambda: hs("#007A3D", WH, "#CE1126") + poly(BK, (0, 0), (g(-2), H / 3), (g(-2), 2 * H / 3), (0, H)),
+    "kw": lambda: (
+        hs("#007A3D", WH, "#CE1126") + poly(BK, (0, 0), (position(-2), H / 3), (position(-2), 2 * H / 3), (0, H))
+    ),
     "ky": _ky,
     "kz": _kz,
     "la": lambda: hs("#CE1126", "#002868", "#CE1126", w=(1, 2, 1)) + place(disc(WH, 0, 0, 10), 0, 0, 2),
@@ -343,7 +347,7 @@ FLAGS = {
     "mc": lambda: hs("#CE1126", WH),
     "md": _md,
     "me": _me,
-    "mg": lambda: hs("#FC3D32", "#007E3A") + box(WH, 0, 0, g(-2), H),
+    "mg": lambda: hs("#FC3D32", "#007E3A") + box(WH, 0, 0, position(-2), H),
     "mh": _mh,
     "mk": _mk,
     "ml": lambda: vs("#14B53A", "#FCD116", "#CE1126"),
@@ -357,7 +361,7 @@ FLAGS = {
     "mu": lambda: hs("#EA2839", "#1A206D", "#FFD500", "#00A551"),
     "mv": lambda: (
         field("#D21034")
-        + box("#007E3A", g(-3), g(-3), g(3) - g(-3), g(3) - g(-3))
+        + box("#007E3A", position(-3), position(-3), position(3) - position(-3), position(3) - position(-3))
         + place(crescent(WH, 0, 0, 10, 3.4, 8.6), 0, 0, 2)
     ),
     "mw": _mw,

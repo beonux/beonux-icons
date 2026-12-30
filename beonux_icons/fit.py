@@ -23,7 +23,7 @@ from collections.abc import Callable, Iterator
 
 from picosvg.svg_types import SVGPath
 
-from .glyphs.base import Glyph, _n
+from .glyphs.base import Glyph, _number
 
 GRID = 24
 FITTED = (16, 24)  # px: Symbols drawn at these sizes are fitted
@@ -147,7 +147,7 @@ def _apply(d: str, fx: Field, fy: Field) -> str:
     out = []
     for cmd, args in _normal(d):
         moved = [f(v) for f, v in zip((fx, fy) * (len(args) // 2), args, strict=True)]
-        out.append(cmd + " ".join(_n(v) for v in moved))
+        out.append(cmd + " ".join(_number(v) for v in moved))
     return "".join(out)
 
 

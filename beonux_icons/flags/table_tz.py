@@ -26,7 +26,7 @@ from .draw import (
     sun,
     vs,
 )
-from .golden import SECTION, C, g, place, r
+from .golden import SECTION, C, place, position, size
 
 WH, BK = "#FFFFFF", "#000000"
 U = 20  # an emblem's box: drawn centred on (0, 0), 20 units across (golden.place)
@@ -73,14 +73,14 @@ def _tk():
 
 def _tl():
     red, yel = "#DC241F", "#FFC726"
-    out = field(red) + hoist_triangle(yel, g(1)) + hoist_triangle(BK, SECTION)
+    out = field(red) + hoist_triangle(yel, position(1)) + hoist_triangle(BK, SECTION)
     return out + place(star(WH, 0, 0, 10), -3, 0, 3, turn=-30)
 
 
 def _tm():
     green, red, gold = "#00843D", "#D22630", "#F2A900"
-    out = field(green) + box(red, g(-3), 0, r(2), H)
-    mid = g(-3) + r(2) / 2
+    out = field(green) + box(red, position(-3), 0, size(2), H)
+    mid = position(-3) + size(2) / 2
     for i in range(5):
         y = 3.4 + i * 3.8
         out += poly(gold, (mid, y - 1.6), (mid + 1.4, y), (mid, y + 1.6), (mid - 1.4, y))
@@ -245,7 +245,7 @@ def _za():
 def _zm():
     out = field("#198A00")
     for i, c in enumerate(("#DE2010", BK, "#EF7D00")):
-        out += box(c, g(2) - 3.3 + i * 2.2, C, 2.2, H)
+        out += box(c, position(2) - 3.3 + i * 2.2, C, 2.2, H)
     return out + place(e.eagle("#EF7D00", 0, 0, U), 2, -2, 2)
 
 

@@ -63,14 +63,14 @@ def chunks(seq: list, size: int) -> list[list]:
     return [seq[i : i + size] for i in range(0, len(seq), size)]
 
 
-def img(name: str, px: int) -> str:
+def picture(name: str, px: int) -> str:
     """A drawing at `px` CSS pixels high."""
     return f"\\img{{{name}}}{{{px}}}"
 
 
 def ladder(*rungs: tuple[str, int]) -> str:
     """The ladder of one specimen: each drawing at its size, its size underneath."""
-    return "\\rungsep".join(f"\\rung{{{img(name, px)}}}{{{px}}}" for name, px in rungs)
+    return "\\rungsep".join(f"\\rung{{{picture(name, px)}}}{{{px}}}" for name, px in rungs)
 
 
 def spec(macro: str, box: str, hero: str, rungs: str, caption: tuple[str, str]) -> str:
@@ -102,7 +102,7 @@ def mark_cell(art: Art, folder: Path, mark: dict, surface: str) -> str:
     sym = art.add(f"marks/{key}-{surface}", inked(read(folder / f"{key}-symbolic.svg"), ink))
     fav = art.add(f"marks/{key}-{surface}-16", inked(read(folder / f"{key}-favicon.svg"), ink))
     rungs = ladder((fav, 16), (sym, 24), (sym, 32))
-    return spec("spec", "13.5mm", img(sym, 48), rungs, (mark["title"], sentence(mark["meaning"])))
+    return spec("spec", "13.5mm", picture(sym, 48), rungs, (mark["title"], sentence(mark["meaning"])))
 
 
 def mark_pages(art: Art, web: Path) -> str:
@@ -148,7 +148,7 @@ def glyph_cell(art: Art, folder: Path, glyph: dict, surface: str) -> str:
     small = art.add(
         f"glyphs/{glyph['name']}-{surface}-16", inked(read(folder / glyph.get("file_16", glyph["file"])), ink)
     )
-    return spec("spec", "8.6mm", img(name, 32), ladder((small, 16), (name, 24)), (glyph["title"], glyph["name"]))
+    return spec("spec", "8.6mm", picture(name, 32), ladder((small, 16), (name, 24)), (glyph["title"], glyph["name"]))
 
 
 def glyph_pages(art: Art, web: Path) -> str:
@@ -177,7 +177,7 @@ def family_cell(art: Art, folder: Path, icon: dict, place: tuple[str, str]) -> s
     key = f"family/{style}/{icon['name']}-{surface}"
     big = art.add(key, inked(read(folder / files["24"]), GLYPH_INK[surface]))
     small = art.add(f"{key}-16", inked(read(folder / files["16"]), GLYPH_INK[surface]))
-    return spec("specxs", "8.6mm", img(big, 32), ladder((small, 16), (big, 24)), (icon["title"], icon["name"]))
+    return spec("specxs", "8.6mm", picture(big, 32), ladder((small, 16), (big, 24)), (icon["title"], icon["name"]))
 
 
 def family_pages(art: Art, web: Path) -> str:
@@ -207,32 +207,33 @@ def flag_pages(art: Art, web: Path) -> str:
         cells = []
         for f in part:
             name = art.add(f"flags/{f['code']}", read(folder / f["file"]))
-            cells.append(spec("specxs", "8.6mm", img(name, 32), ladder((name, 16), (name, 24)), (f["name"], f["code"])))
+            steps = ladder((name, 16), (name, 24))
+            cells.append(spec("specxs", "8.6mm", picture(name, 32), steps, (f["name"], f["code"])))
         head = page(f"Flags {i} of {len(parts)}", "\\flagslede", ("International", "Flags", "Round"))
         out += [head, pair(6, dict.fromkeys(SURFACES, cells), "2mm")]
     return "".join(out)
 
 
-def num(value: float) -> str:
+def length(value: float) -> str:
     """A golden-ratio length as the docs write it: two decimals."""
     return f"{value:.2f}"
 
 
-def data(version: str, epoch: int, web: Path) -> str:
+def facts(version: str, epoch: int, web: Path) -> str:
     """The version, the date and the flag numbers the prose quotes."""
     flags = json.loads(read(web / "flags" / "index.json"))
     aliases = sum(1 for f in flags if "same_as" in f)
     stamp = time.gmtime(epoch)
-    ladder_ = ", ".join(num(golden.r(k)) for k in range(1, 5))
-    positions = ", ".join(num(golden.g(i)) for i in range(-3, 4))
+    ladder_ = ", ".join(length(golden.size(k)) for k in range(1, 5))
+    positions = ", ".join(length(golden.position(i)) for i in range(-3, 4))
     ident = hashlib.sha256(f"beonux Icons Review {version}".encode()).hexdigest()[:32].upper()
     return (
         f"\\pdfvariable trailerid {{[<{ident}><{ident}>]}}\n"
         f"\\reviewversion{{{version}}}\n\\reviewdate{{{MONTHS[stamp.tm_mon - 1]} {stamp.tm_year}}}\n"
         f"\\newcommand\\flagcodes{{{len(flags)}}}\n\\newcommand\\flagdrawings{{{len(flags) - aliases}}}\n"
         f"\\newcommand\\flagaliases{{{aliases}}}\n\\newcommand\\flagladder{{{ladder_}}}\n"
-        f"\\newcommand\\flagpositions{{{positions}}}\n\\newcommand\\flagradius{{{num(golden.R)}}}\n"
-        f"\\newcommand\\flagsliver{{{num(golden.MIN_BAND)}}}\n"
+        f"\\newcommand\\flagpositions{{{positions}}}\n\\newcommand\\flagradius{{{length(golden.R)}}}\n"
+        f"\\newcommand\\flagsliver{{{length(golden.MIN_BAND)}}}\n"
     )
 
 
@@ -254,7 +255,7 @@ def main() -> None:
         "review-flags.tex": flag_pages(art, args.web),
     }
     pages = STATIC_PAGES + sum(text.count("\\reviewpage{") for text in files.values())
-    files["review-data.tex"] = data(args.version, args.epoch, args.web) + f"\\reviewpages{{{pages}}}\n"
+    files["review-data.tex"] = facts(args.version, args.epoch, args.web) + f"\\reviewpages{{{pages}}}\n"
     for name, text in files.items():
         (args.out / name).write_text(text, encoding="utf-8")
     brand(art, LOGO)

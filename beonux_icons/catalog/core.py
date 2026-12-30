@@ -17,7 +17,7 @@ ENTRIES: dict[str, dict[str, Icon]] = {
         "beonux-dotfiles": ceramic(G.DOTFILES, "magenta", "Dotfiles"),
     },
     "places": {
-        "folder": folder(G.g(), "Folder", sym=G.SYM_FOLDER["folder"]),
+        "folder": folder(G.drawn(), "Folder", sym=G.SYM_FOLDER["folder"]),
         "folder-home": folder(G.FOLDER_HOME, "Home", native=True, sym=G.SYM_FOLDER["folder-home"]),
         "folder-code": folder(G.FOLDER_CODE, "Code", native=True, sym=G.SYM_FOLDER["folder-code"]),
         "folder-documents": folder(G.FOLDER_DOCUMENTS, "Documents", native=True, sym=G.SYM_FOLDER["folder-documents"]),

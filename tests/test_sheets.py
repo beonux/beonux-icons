@@ -19,7 +19,7 @@ from unittest import mock
 from beonux_icons import build, catalog
 from beonux_icons.catalog.spec import symbol
 from beonux_icons.family import BATCHES
-from beonux_icons.glyphs.base import g
+from beonux_icons.glyphs.base import drawn
 from beonux_icons.marks import SSG
 from tests.programs import CONVERTER, MAGICK, calls, run, stand_in
 from tools import context, demo, family_sheet, guide_draw, sheet, svgsheet
@@ -99,7 +99,7 @@ class Pictures(Folder):
         for theme in ("beonux", "beonux-dark", "beonux-gilt"):
             want = (THEMES / theme / "32" / "places" / "folder.svg").read_text(encoding="utf-8")
             self.assertEqual(guide_draw.icon_svg(icon, 32, theme), want)
-        odd = symbol(g(line="M4 4H20"), "Odd")
+        odd = symbol(drawn(line="M4 4H20"), "Odd")
         with mock.patch.dict(guide_draw.VARIANTS, {"beonux": build.Variant("beonux", "", "", kinds=())}):
             self.assertIn("currentColor", guide_draw.icon_svg(odd, 24))
 
@@ -119,7 +119,7 @@ class ContactSheets(Folder):
         self.assertTrue(calls(self.tools)[4].startswith("-w 16 -h 16 -b #0D0D18 "))
 
     def test_an_icon_the_theme_does_not_draw_falls_back_to_its_symbol(self):
-        icon = symbol(g(line="M4 4H20"), "Odd")
+        icon = symbol(drawn(line="M4 4H20"), "Odd")
         with mock.patch.object(build, "_full_renderer", return_value=None):
             self.assertIn("currentColor", sheet._full(icon, 24))
 

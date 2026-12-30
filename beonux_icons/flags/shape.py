@@ -9,7 +9,7 @@ a black edge still reads on a white or a black surface.
 
 from __future__ import annotations
 
-from .draw import Parts, n
+from .draw import Parts, number
 from .golden import R
 
 CX = CY = 12.0
@@ -25,7 +25,7 @@ def esc(text: str) -> str:
 
 def circle(inset: float = 0) -> str:
     """The flag circle's attributes, inset by `inset` units."""
-    return f'cx="{n(CX)}" cy="{n(CY)}" r="{n(R - inset)}"'
+    return f'cx="{number(CX)}" cy="{number(CY)}" r="{number(R - inset)}"'
 
 
 def render(code: str, title: str, parts: Parts, size: int = 24) -> str:
@@ -34,11 +34,11 @@ def render(code: str, title: str, parts: Parts, size: int = 24) -> str:
     body = "".join(parts)
     rim = (
         f'<circle {circle(RIM_WIDTH / 2)} fill="none" stroke="{RIM}" '
-        f'stroke-opacity="{RIM_OPACITY}" stroke-width="{n(RIM_WIDTH)}"/>'
+        f'stroke-opacity="{RIM_OPACITY}" stroke-width="{number(RIM_WIDTH)}"/>'
     )
     return (
         f'<svg {SVG_NS} viewBox="0 0 24 24" width="{size}" height="{size}"><title>{esc(title)}</title>'
         f'<defs><clipPath id="{cid}"><circle {circle()}/></clipPath></defs>'
-        f'<g clip-path="url(#{cid})"><g transform="translate({n(OFFSET)} {n(OFFSET)})">{body}</g></g>'
+        f'<g clip-path="url(#{cid})"><g transform="translate({number(OFFSET)} {number(OFFSET)})">{body}</g></g>'
         f"{rim}</svg>"
     )

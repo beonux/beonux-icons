@@ -90,7 +90,7 @@ class Palette(unittest.TestCase):
             self.assertGreater(palette.luminance(c["front_top"]), palette.luminance(c["front_bottom"]), preset)
             self.assertGreater(palette.luminance(c["front_bottom"]), palette.luminance(c["back"]), preset)
 
-    def test_document_ink_contrast(self):
+    def test_ink_on_a_document_can_be_read(self):
         for key, (_, bottom, _) in palette.CERAMIC.items():
             for theme, (_, ground) in palette.PAPER.items():
                 ink = palette.ink_on(bottom, ground, render.MIN_CONTRAST)
@@ -102,7 +102,7 @@ class Catalogue(unittest.TestCase):
         reg = catalog.load()
         self.assertGreater(len(reg.names()), 0)
 
-    def test_glyph_rules(self):
+    def test_every_icon_has_few_lines_and_a_title(self):
         for ctx, name, icon in _all_icons():
             with self.subTest(icon=f"{ctx}/{name}"):
                 if id(icon.glyph) not in CANONICAL:  # the Design System's own masters are the reference
@@ -152,7 +152,7 @@ class Output(unittest.TestCase):
         self.assertNotRegex(svg, r"#[0-9A-Fa-f]{3,6}")
         self.assertIn('stroke="currentColor"', svg)
 
-    def test_symbolic_stroke_widths(self):
+    def test_a_symbolic_line_is_as_thick_as_its_size_asks(self):
         self.assertIn('stroke-width="1.5"', render.symbolic(core.SECURITY, 24, "x"))
         self.assertIn('stroke-width="1.875"', render.symbolic(core.SECURITY, 16, "x"))
 
@@ -176,13 +176,13 @@ class Output(unittest.TestCase):
 class Contrast(unittest.TestCase):
     """Colour must survive both themes (light card and Dusk card)."""
 
-    def test_status_tokens_on_both_cards(self):
+    def test_status_colours_can_be_read_on_both_cards(self):
         for theme, t in palette.THEMES.items():
             for token in ("text-primary", "accent", "status-ok", "status-warn", "status-critical", "star"):
                 ratio = palette.contrast(t[token], t["surface-card"])
                 self.assertGreaterEqual(ratio, render.MIN_CONTRAST, f"{theme}/{token}: {ratio:.2f}")
 
-    def test_white_glyph_on_every_emblem(self):
+    def test_the_white_glyph_can_be_seen_on_every_emblem(self):
         for _, name, icon in _all_icons():
             if icon.kind != "emblem":
                 continue
@@ -191,7 +191,7 @@ class Contrast(unittest.TestCase):
                 ratio = palette.contrast("#FFFFFF", fill)
                 self.assertGreaterEqual(ratio, render.MIN_CONTRAST, f"{name}/{theme}: {ratio:.2f}")
 
-    def test_badge_ink_on_its_hue(self):
+    def test_the_ink_of_a_badge_can_be_seen_on_its_colour(self):
         for _, name, icon in _all_icons():
             if icon.kind != "badge":
                 continue

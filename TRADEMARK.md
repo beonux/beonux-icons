@@ -35,8 +35,8 @@ community free to share, promote and talk about Beonux.
 - **Modified forks and respins.** You may fork the open-source software Beonux
   ships, change packages or the kernel and build your own image. If you
   distribute a modified version, remove all Beonux branding (name, logo,
-  wordmark, icon themes, wallpapers and the `os-release` identifiers) and give
-  it a name of its own.
+  wordmark, icon themes and the `os-release` identifiers) and give it a name
+  of its own.
 - **Implied endorsement:** using the Marks so that a project, website,
   community server or product looks affiliated with, sponsored or endorsed by
   Beonux.

@@ -70,7 +70,7 @@ def hue_stops(hue: str) -> tuple[str, str]:
     return top, bottom
 
 
-def _m(keyword: str, glyph: Glyph, hue: str, meaning: str, reuses: str = "") -> Mark:
+def _mark(keyword: str, glyph: Glyph, hue: str, meaning: str, reuses: str = "") -> Mark:
     return Mark(keyword, glyph, hue, TITLES.get(keyword, keyword.capitalize()), meaning, reuses)
 
 
@@ -80,35 +80,35 @@ def _m(keyword: str, glyph: Glyph, hue: str, meaning: str, reuses: str = "") -> 
 SSG: dict[str, Mark] = {
     m.keyword: m
     for m in (
-        _m("academic", N.ACADEMIC, "lime", "a mortarboard over an open book"),
-        _m("accounting", N.ACCOUNTING, "green", "a column of figures with a double-ruled total"),
-        _m("advisor", N.ADVISOR, "neutral-dark", "a signpost pointing two ways"),
-        _m("ai", N.AI, "violet", "a processor die with a sparkle"),
-        _m("app", N.APP, "coral", "a phone with a grid of apps"),
-        _m("audio", MM.AUDIO, "purple", "a sound waveform", "mimetypes/audio-x-generic"),
-        _m("banking", N.BANKING, "blue", "a bank: pediment, four columns, two steps"),
-        _m("blog", N.BLOG, "magenta", "a quill over the line it writes"),
-        _m("cli", N.CLI, "teal", "a terminal window with a prompt and a cursor"),
-        _m("club", N.CLUB, "coral", "a club roundel with a star"),
-        _m("consulting", N.CONSULTING, "blue", "an expert with a speech bubble"),
-        _m("dashboard", N.DASHBOARD, "neutral-dark", "a console of panels: sidebar, trend and bars"),
-        _m("data", N.DATA, "teal", "a scatter of points on axes"),
-        _m("docs", N.DOCS, "blue", "an open manual with a search lens"),
-        _m("ecommerce", N.ECOMMERCE, "coral", "a shopfront with an awning"),
-        _m("font", N.FONT, "magenta", "an em square with its guides and a text cursor"),
-        _m("generator", N.GENERATOR, "amber", "a stack of pages struck by a bolt"),
-        _m("ide", N.IDE, "violet", "an editor window with a gutter and indented code"),
-        _m("investment", N.INVESTMENT, "green", "three rising candlesticks"),
-        _m("opensource", N.OPENSOURCE, "violet", "code brackets round a heart"),
-        _m("payments", N.PAYMENTS, "amber", "a card with contactless waves"),
-        _m("planner", N.PLANNER, "blue", "a calendar with a day ticked off"),
-        _m("platform", N.PLATFORM, "neutral-mid", "a hub with four services plugged in"),
-        _m("portfolio", N.PORTFOLIO, "gold", "a gallery wall with a starred frame"),
-        _m("product", N.PRODUCT, "coral", "a rocket at launch"),
-        _m("research", N.RESEARCH, "lime", "a microscope"),
-        _m("saas", N.SAAS, "teal", "a cloud with a renewal loop"),
-        _m("science", N.SCIENCE, "lime", "an atom"),
-        _m("security", core.SECURITY, "red", "a shield and a check", "apps/beonux-security"),
-        _m("specification", N.SPECIFICATION, "violet", "a sheet with its dimension lines"),
+        _mark("academic", N.ACADEMIC, "lime", "a mortarboard over an open book"),
+        _mark("accounting", N.ACCOUNTING, "green", "a column of figures with a double-ruled total"),
+        _mark("advisor", N.ADVISOR, "neutral-dark", "a signpost pointing two ways"),
+        _mark("ai", N.AI, "violet", "a processor die with a sparkle"),
+        _mark("app", N.APP, "coral", "a phone with a grid of apps"),
+        _mark("audio", MM.AUDIO, "purple", "a sound waveform", "mimetypes/audio-x-generic"),
+        _mark("banking", N.BANKING, "blue", "a bank: pediment, four columns, two steps"),
+        _mark("blog", N.BLOG, "magenta", "a quill over the line it writes"),
+        _mark("cli", N.CLI, "teal", "a terminal window with a prompt and a cursor"),
+        _mark("club", N.CLUB, "coral", "a club roundel with a star"),
+        _mark("consulting", N.CONSULTING, "blue", "an expert with a speech bubble"),
+        _mark("dashboard", N.DASHBOARD, "neutral-dark", "a console of panels: sidebar, trend and bars"),
+        _mark("data", N.DATA, "teal", "a scatter of points on axes"),
+        _mark("docs", N.DOCS, "blue", "an open manual with a search lens"),
+        _mark("ecommerce", N.ECOMMERCE, "coral", "a shopfront with an awning"),
+        _mark("font", N.FONT, "magenta", "an em square with its guides and a text cursor"),
+        _mark("generator", N.GENERATOR, "amber", "a stack of pages struck by a bolt"),
+        _mark("ide", N.IDE, "violet", "an editor window with a gutter and indented code"),
+        _mark("investment", N.INVESTMENT, "green", "three rising candlesticks"),
+        _mark("opensource", N.OPENSOURCE, "violet", "code brackets round a heart"),
+        _mark("payments", N.PAYMENTS, "amber", "a card with contactless waves"),
+        _mark("planner", N.PLANNER, "blue", "a calendar with a day ticked off"),
+        _mark("platform", N.PLATFORM, "neutral-mid", "a hub with four services plugged in"),
+        _mark("portfolio", N.PORTFOLIO, "gold", "a gallery wall with a starred frame"),
+        _mark("product", N.PRODUCT, "coral", "a rocket at launch"),
+        _mark("research", N.RESEARCH, "lime", "a microscope"),
+        _mark("saas", N.SAAS, "teal", "a cloud with a renewal loop"),
+        _mark("science", N.SCIENCE, "lime", "an atom"),
+        _mark("security", core.SECURITY, "red", "a shield and a check", "apps/beonux-security"),
+        _mark("specification", N.SPECIFICATION, "violet", "a sheet with its dimension lines"),
     )
 }

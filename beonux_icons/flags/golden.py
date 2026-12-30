@@ -31,30 +31,31 @@ UNIT = 10.0  # an emblem is drawn centred on (0, 0) within radius UNIT
 MIN_BAND = R / PHI**4  # no stripe, band or cross narrower than r(4)
 
 
-def r(k: int) -> float:
+def size(k: int) -> float:
     """The k-th size on the ladder: R / phi^k."""
     return R / PHI**k
 
 
 # Offsets from the centre, by step: 0, the golden section of the diameter, r(2), r(1).
-OFFSETS = (0.0, r(3), r(2), r(1))
+OFFSETS = (0.0, size(3), size(2), size(1))
 
 
-def g(i: int) -> float:
+def position(i: int) -> float:
     """The golden position `i` steps from the centre on an axis (-3 to 3; negative towards the hoist or top)."""
     return C + math.copysign(OFFSETS[abs(i)], i)
 
 
-SECTION = g(-1)  # the golden section of the diameter nearer the hoist: a Nordic cross's upright
+SECTION = position(-1)  # the golden section of the diameter nearer the hoist: a Nordic cross's upright
 
 
-def _n(v: float) -> str:
+def _number(v: float) -> str:
     text = f"{v:.2f}".rstrip("0").rstrip(".")
     return "0" if text in {"-0", ""} else text
 
 
 def place(parts: Parts, i: int, j: int, k: int, turn: float = 0) -> Parts:
     """An emblem drawn in its 20-unit box, centred at golden position (i, j) and scaled to radius r(k)."""
-    rot = f" rotate({_n(turn)})" if turn else ""
-    s = f"{r(k) / UNIT:.4g}"
-    return [f'<g class="emblem" transform="translate({_n(g(i))} {_n(g(j))}) scale({s}){rot}">{"".join(parts)}</g>']
+    rot = f" rotate({_number(turn)})" if turn else ""
+    s = f"{size(k) / UNIT:.4g}"
+    moved = f"translate({_number(position(i))} {_number(position(j))}) scale({s}){rot}"
+    return [f'<g class="emblem" transform="{moved}">{"".join(parts)}</g>']

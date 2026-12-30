@@ -71,7 +71,7 @@ class Marks(unittest.TestCase):
         taken = catalog.load().names() | brand.names()
         self.assertEqual([m.name for m in SSG.values() if m.name in taken], [])
 
-    def test_glyph_rules(self):
+    def test_every_mark_has_few_lines_and_a_known_colour(self):
         for keyword, mark in SSG.items():
             with self.subTest(mark=keyword):
                 if id(mark.glyph) not in CANONICAL:
