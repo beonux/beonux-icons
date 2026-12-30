@@ -9,7 +9,6 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ## [Unreleased]
 
-- Remove four Lean files that no drawing or program was held to. The proof of the golden proportions stays: it checks the measured figures of the drawings.
 ### Added
 
 - A tile for the installer of Beonux (`beonux-install`).
@@ -143,6 +142,11 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 - Users (`system-users`) keeps both people in its 16 and 24 px drawing,
   the app tile's and the Symbol's (it showed one), so the web family's
   `users` reads as a team at every size.
+
+### Removed
+
+- Four Lean files that no drawing or program was held to. The proof of the
+  golden proportions stays: it checks the measured figures of the drawings.
 
 ## [0.0.2] - 2026-12-19
 
