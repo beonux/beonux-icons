@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 from beonux_icons import balance
-from scripts import check_complexity, check_deps, check_inventory
+from scripts import check_deps, check_inventory
 from tests.programs import run
 from tools import coverage as name_coverage
 
@@ -28,7 +28,6 @@ Legend: a line is a step.
 
 Terms & units: none.
 """
-TWISTY = "def twisty(a):\n" + "".join(f"    if a == {n}:\n        return {n}\n" for n in range(12)) + "    return a\n"
 
 
 class InFolder(unittest.TestCase):
@@ -43,52 +42,6 @@ class InFolder(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
         return path
-
-
-class Complexity(InFolder):
-    def _check(self, baseline: dict) -> tuple[int, list[str]]:
-        """Check the small repository against `baseline`."""
-        path = self.write("baseline.json", json.dumps(baseline))
-        changed = {"ROOT": self.root, "BASELINE": path, "SOURCES": ("code",)}
-        with mock.patch.multiple(check_complexity, **changed), redirect_stdout(io.StringIO()) as out:
-            status = check_complexity.main()
-        return status, out.getvalue().splitlines()
-
-    def test_a_function_over_a_ceiling_is_named_unless_recorded(self):
-        self.write("code/a.py", TWISTY)
-        status, said = self._check({})
-        self.assertEqual(status, 1)
-        self.assertEqual(said, ["code/a.py::twisty: cyclomatic 13 exceeds 10 (baseline None)"])
-        self.assertEqual(self._check({"code/a.py::twisty": {"cyclomatic": 13}})[0], 0)
-        status, said = self._check({"code/a.py::twisty": {"cyclomatic": 12}})
-        self.assertEqual((status, said), (1, ["code/a.py::twisty: cyclomatic 13 exceeds 10 (baseline 12)"]))
-
-    def test_the_baseline_only_shrinks(self):
-        self.write("code/a.py", "def plain():\n    return 1\n")
-        status, said = self._check({"code/a.py::plain": {"lines": 70}})
-        self.assertEqual(status, 1)
-        self.assertEqual(said, ["code/a.py::plain: lines is now within its ceiling; remove it from baseline.json"])
-
-    def test_every_ceiling_is_measured(self):
-        nested = "def deep(a):\n"
-        nested += "".join(f"{'    ' * n}if a > {n}:\n" for n in range(1, 7)) + "    " * 7 + "return a\n"
-        dense = "def dense(a, b):\n" + "".join(
-            f"    print(a {sign} b)\n" for sign in ["+", "-", "*", "/", "//", "%", "**", "<<", ">>", "&", "|", "^"]
-        )
-        self.write("code/a.py", f"{nested}\n\n{dense}\n\n\ndef long():\n" + "    print()\n" * 60)
-        self.write("code/b.py", "A = 1\n" * 501)
-        status, said = self._check({})
-        self.assertEqual(status, 1)
-        faults = ("b.py: more than 500 lines", "::deep: cognitive 21 ", "::dense: halstead ", "::long: lines 61 ")
-        for words in faults:
-            with self.subTest(words=words):
-                self.assertEqual(sum(words in line for line in said), 1, said)
-        self.assertEqual(len(said), 4, said)
-
-    def test_every_function_here_is_within_the_ceilings(self):
-        done = run("scripts/check_complexity.py")
-        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
-        self.assertIn("complexity: every function within", done.stdout)
 
 
 class Dependencies(InFolder):

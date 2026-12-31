@@ -1,93 +1,120 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Hold every Python function to the complexity ceilings of AGENTS.md section 0.
+"""Hold every Python function, and every Python file, to a size that a person can still follow.
 
-Cyclomatic and Halstead difficulty come from radon, cognitive complexity from
-complexipy, and lines from the function's span. A function over a ceiling
-passes only if complexity-baseline.json records it at that value or worse, so
-the baseline can only shrink: a new offender, a regression, or an entry that
-no longer offends (remove it) fails the check.
+    scripts/check_complexity.py          every Python file that Git knows
+    scripts/check_complexity.py --all    also print the highest numbers
+
+- Cognitive complexity, 15 at most: each branch counts one, and one more for each level that it stands in. So do an
+  `else`, a row of `and` or `or`, and a call of the function to itself. This follows the paper of SonarSource. A
+  comprehension is not in the paper, and is not counted.
+- Halstead difficulty, 30 at most: half the kinds of operators, times how often each operand comes back on average.
+- 60 lines for a function, and 500 for a file.
+
+ruff holds the fourth limit, a cyclomatic complexity of 10. Standard library only.
 """
 
 from __future__ import annotations
 
-import json
+import ast
+import subprocess
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 
-import complexipy
-from radon.complexity import cc_visit
-from radon.metrics import h_visit
-
-ROOT = Path(__file__).resolve().parents[1]
-BASELINE = ROOT / "complexity-baseline.json"
-SOURCES = ("beonux_icons", "scripts", "tests", "tools")
-CEILINGS = {"cyclomatic": 10, "cognitive": 15, "halstead": 30.0, "lines": 60}
+LIMITS = {"cognitive": 15, "difficulty": 30, "lines": 60}
 FILE_LINES = 500
+FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
+DEEPER = (ast.For, ast.AsyncFor, ast.While, ast.ExceptHandler, ast.Match, ast.If, ast.IfExp)
 
 
-def _measure(path: Path) -> dict[str, dict[str, float]]:
-    """Every function in `path` by name, with its four metrics."""
-    code = path.read_text(encoding="utf-8")
-    metrics: dict[str, dict[str, float]] = {}
-    for block in cc_visit(code):
-        name = getattr(block, "fullname", block.name)
-        metrics[name] = {"cyclomatic": block.complexity, "lines": block.endline - block.lineno + 1}
-    for name, report in h_visit(code).functions:
-        for key, entry in metrics.items():
-            if key.split(".")[-1] == name:
-                entry["halstead"] = round(report.difficulty, 2)
-    for func in complexipy.file_complexity(str(path)).functions:
-        for key, entry in metrics.items():
-            if key.split(".")[-1] == func.name.split("::")[-1]:
-                entry["cognitive"] = func.complexity
-    return metrics
+def branch(node: ast.AST, depth: int, name: str) -> int:
+    """What a statement costs that opens a new level."""
+    score = 1 + depth
+    follows = getattr(node, "orelse", [])
+    for field, value in ast.iter_fields(node):
+        if field != "orelse":
+            level = depth if field in {"test", "iter", "target", "subject"} else depth + 1
+            score += sum(cognitive(child, level, name) for child in (value if isinstance(value, list) else [value]))
+    if isinstance(node, ast.IfExp):
+        return score + cognitive(node.orelse, depth + 1, name)
+    if isinstance(node, ast.If) and len(follows) == 1 and isinstance(follows[0], ast.If):
+        # An elif costs one and stays on its level: take off what its level would add.
+        return score + branch(follows[0], depth, name) - depth
+    return score + bool(follows) + sum(cognitive(child, depth + 1, name) for child in follows)
 
 
-def _offences(rel: str, metrics: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
-    """The metrics over a ceiling, keyed by "file::function"."""
-    found: dict[str, dict[str, float]] = {}
-    for name, values in metrics.items():
-        over = {k: v for k, v in values.items() if v > CEILINGS[k]}
-        if over:
-            found[f"{rel}::{name}"] = over
-    return found
+def cognitive(node: object, depth: int, name: str) -> int:
+    """What a piece of code costs its reader, `depth` levels down in the function `name`."""
+    if not isinstance(node, ast.AST):
+        return 0
+    if isinstance(node, DEEPER):
+        return branch(node, depth, name)
+    own = isinstance(node, ast.BoolOp)
+    own += isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == name
+    inside = depth + isinstance(node, (*FUNCTIONS, ast.Lambda))
+    return own + sum(cognitive(child, inside, name) for child in ast.iter_child_nodes(node))
 
 
-def _compare(found: dict[str, dict[str, float]], baseline: dict[str, dict[str, float]]) -> list[str]:
-    """Failures: offences beyond the baseline, and baseline entries now cleared."""
-    errors = []
-    for key, over in found.items():
-        for metric, value in over.items():
-            allowed = baseline.get(key, {}).get(metric)
-            if allowed is None or value > allowed:
-                errors.append(f"{key}: {metric} {value} exceeds {CEILINGS[metric]} (baseline {allowed})")
-    for key, recorded in baseline.items():
-        for metric in recorded:
-            if metric not in found.get(key, {}):
-                errors.append(f"{key}: {metric} is now within its ceiling; remove it from {BASELINE.name}")
-    return errors
+def pieces(node: ast.AST) -> tuple[list[ast.AST], list[ast.AST]]:
+    """The operators of one expression, and what they work on."""
+    match node:
+        case ast.BinOp(left=left, op=op, right=right) | ast.AugAssign(target=left, op=op, value=right):
+            return [op], [left, right]
+        case ast.UnaryOp(op=op, operand=operand):
+            return [op], [operand]
+        case ast.BoolOp(op=op, values=values):
+            return [op], values
+        case ast.Compare(left=left, ops=ops, comparators=others):
+            return ops, [left, *others]
+    return [], []
 
 
-def main() -> int:
-    """Check every Python file under SOURCES; print each failure."""
-    baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
-    found: dict[str, dict[str, float]] = {}
-    errors: list[str] = []
-    for directory in SOURCES:
-        for path in sorted((ROOT / directory).rglob("*.py")):
-            rel = path.relative_to(ROOT).as_posix()
-            if len(path.read_text(encoding="utf-8").splitlines()) > FILE_LINES:
-                errors.append(f"{rel}: more than {FILE_LINES} lines")
-            found.update(_offences(rel, _measure(path)))
-    errors += _compare(found, baseline)
-    for error in errors:
-        print(error)
-    if not errors:
-        print(f"complexity: every function within {CEILINGS}")
-    return 1 if errors else 0
+def difficulty(function: ast.AST) -> float:
+    """How hard the expressions are to keep in mind."""
+    kinds, operands = set(), []
+    for node in ast.walk(function):
+        operators, values = pieces(node)
+        kinds.update(type(operator) for operator in operators)
+        operands += [ast.unparse(value) for value in values]
+    return len(kinds) / 2 * len(operands) / len(set(operands)) if operands else 0.0
+
+
+def functions(tree: ast.AST) -> Iterator[tuple[str, dict[str, float]]]:
+    """Each function with its three numbers."""
+    for node in ast.walk(tree):
+        if isinstance(node, FUNCTIONS):
+            read = sum(cognitive(child, 0, node.name) for child in node.body)
+            yield (
+                f"{node.lineno}: {node.name}",
+                {
+                    "cognitive": read,
+                    "difficulty": round(difficulty(node), 1),
+                    "lines": node.end_lineno - node.lineno + 1,
+                },
+            )
+
+
+def main(*words: str) -> int:
+    """Measure every file, and name what is over a limit."""
+    said = subprocess.run(["git", "ls-files", "-z", "--", "*.py"], capture_output=True, text=True, check=True).stdout  # noqa: S607 - fixed words
+    faults, highest, count = [], dict.fromkeys(LIMITS, (0, "")), 0
+    for name in filter(None, said.split("\0")):
+        text = Path(name).read_text(encoding="utf-8")
+        if (length := text.count("\n")) > FILE_LINES:
+            faults.append(f"{name}: {length} lines, {FILE_LINES} at most")
+        for place, numbers in functions(ast.parse(text)):
+            count += 1
+            for key, number in numbers.items():
+                highest[key] = max(highest[key], (number, f"{name}:{place}"))
+                if number > LIMITS[key]:
+                    faults.append(f"{name}:{place}: {key} {number}, {LIMITS[key]} at most")
+    if "--all" in words:
+        print("\n".join(f"highest {key}: {number} in {place}" for key, (number, place) in highest.items()))
+    print("\n".join([*faults, f"complexity: {count} functions, {len(faults)} faults"]))
+    return 1 if faults else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(*sys.argv[1:]))

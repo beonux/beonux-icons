@@ -62,7 +62,7 @@ these are the repository's own, and win where they are stricter.
    decision, as the change the next edition should carry.
 9. **Complexity ceilings** per function: cyclomatic 10, cognitive 15,
    Halstead difficulty 30, 60 lines (500 per file), checked by
-   `scripts/check_complexity.py` against an empty baseline.
+   ruff (the first) and `scripts/check_complexity.py` (the others).
 10. **No new dependency** without the owner's approval by name, recorded in
    [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md); `dependency-baseline.json`
    only goes down.

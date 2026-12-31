@@ -24,16 +24,14 @@ It came with the first build (2026-12-18); no separate approval was recorded.
 | Package | Why |
 | :--- | :--- |
 | `ruff` | Lint and format. |
-| `radon` | Cyclomatic complexity and Halstead difficulty for `scripts/check_complexity.py`. |
-| `complexipy` | Cognitive complexity for the same check. |
 | `pip-audit` | Advisory audit of the locked tree (`make audit`). It needs `filelock` 4.2.1 or later, which `pyproject.toml` constrains. |
 | `markdownlint-cli2` | The form of the Markdown, run with `npx` in `make lint`. |
 | `reuse` | Every file names its licence (`make licences`). CI installs it with pipx. |
 | `chardet` | Lets `reuse` read the encoding of a file. |
 | `uv` | Installs the locked packages, in the container for developers. |
 
-The owner approved ruff, radon, complexipy, pip-audit, markdownlint-cli2 and
-lychee by name on 2026-12-18. No approval is recorded here for the others.
+The owner approved ruff, pip-audit, markdownlint-cli2 and lychee
+by name on 2026-12-18. No approval is recorded here for the others.
 
 ## Container images
 

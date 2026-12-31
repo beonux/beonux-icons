@@ -11,6 +11,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Added
 
+- Our own `scripts/check_complexity.py` measures the functions, so radon and complexipy went: 34 locked packages, not 39.
 - `make release` rehearses a release: every file twice, compared and unpacked, with its notes.
 - [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) gives a reason for each thing from others, and `make lint` holds it.
 - `make install` takes a `DESTDIR`, and `make verify-install` compares what was installed.

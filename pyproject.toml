@@ -22,10 +22,8 @@ Issues = "https://github.com/beonux/beonux-icons/issues"
 # standards repository: docs/DEPENDENCIES.md gives each one's reason.
 [dependency-groups]
 dev = [
-  "complexipy>=4.0",
   # pip-audit pulls in filelock; no filelock before 4.2.1 is free of advisories.
   "pip-audit>=2.7",
-  "radon>=6.0",
   "ruff>=0.8",
 ]
 

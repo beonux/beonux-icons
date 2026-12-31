@@ -7,5 +7,4 @@ __pycache__/
 *.pyc
 .venv
 .ruff_cache/
-.complexipy_cache/
 proofs/.lake/
