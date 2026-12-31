@@ -5,7 +5,7 @@
 
 Every third-party package is code shipped without being written here, so
 the set is kept to the minimum. `uv.lock` pins the whole tree;
-`dependency-baseline.json` records how many packages it holds (39), and
+`dependency-baseline.json` records how many packages it holds (34), and
 `make lint` fails if that number rises, or falls without the baseline
 being lowered to match. `make lint` also compares this page with the files
 that ask for something: a name without a line here fails, and so does a line
@@ -17,7 +17,8 @@ that nothing uses. The icon themes themselves hold no code of others.
 | :--- | :--- |
 | `picosvg` | Turns the stroked Symbols into filled outlines, because GTK recolours a symbolic icon by setting its fill. Writing a stroke-to-outline converter here would mean owning curve offsetting (it uses skia-pathops). |
 
-It came with the first build (2026-12-18); no separate approval was recorded.
+It came with the first build (2026-12-18), and the owner approved it by name
+on 2026-12-31.
 
 ## To check a change (never shipped)
 
@@ -31,7 +32,8 @@ It came with the first build (2026-12-18); no separate approval was recorded.
 | `uv` | Installs the locked packages, in the container for developers. |
 
 The owner approved ruff, pip-audit, markdownlint-cli2 and lychee
-by name on 2026-12-18. No approval is recorded here for the others.
+by name on 2026-12-18, and reuse and chardet on 2026-12-31. `uv` came with the
+first build, and no approval by name is recorded for it.
 
 ## Container images
 

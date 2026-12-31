@@ -31,5 +31,8 @@ is committed, and `make themes-check` proves that it is what the source
 draws. `make verify-install` installs into an empty folder and compares
 every file and link.
 
+`make uninstall`, with the same `PREFIX`, takes these files out again, each
+by its name. What somebody else put there stays.
+
 A release will carry one archive with `SHA256SUMS` and build provenance;
 [VERIFYING.md](VERIFYING.md) says how to check them.

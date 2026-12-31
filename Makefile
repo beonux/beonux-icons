@@ -23,7 +23,7 @@ EPOCH   := $(shell git log -1 --format=%ct 2>/dev/null || echo 0)
 TAR     ?= $(shell command -v gtar 2>/dev/null || echo tar)
 
 .PHONY: help check all lint fmt test build themes-check coverage coverage-check line-coverage inert web web-check reproducible dist sbom release audit gtk linkcheck \
-        balance sheets guide-images context demo flags review cache install verify-install licences clean
+        balance sheets guide-images context demo flags review cache install uninstall verify-install licences clean
 
 help: ## List the tasks
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -190,7 +190,10 @@ install: ## Copy the committed themes into $(PREFIX), below $(DESTDIR) if it is 
 	mkdir -p "$(DESTDIR)$(PREFIX)"
 	cp -a $(OUT)/. "$(DESTDIR)$(PREFIX)/"
 
-verify-install: ## Install into an empty folder and compare every file and link
+uninstall: ## Take our own files out of $(PREFIX) again, each by its name
+	@python3 scripts/uninstall.py "$(DESTDIR)$(PREFIX)"
+
+verify-install: ## Install into an empty folder, compare every file and link, and take them out again
 	$(PY) scripts/check_install.py
 
 licences: ## Every file names its licence (reuse)

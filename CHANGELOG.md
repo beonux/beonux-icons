@@ -11,6 +11,9 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Added
 
+- `make uninstall` takes the themes out again, each file by its name, and leaves what is not ours.
+- [Using the icons](docs/USER-MANUAL.md): how to install and choose them, and how to go back.
+- The list of words that no program used went, with its fuzz target.
 - Our own `scripts/check_complexity.py` measures the functions, so radon and complexipy went: 34 locked packages, not 39.
 - `make release` rehearses a release: every file twice, compared and unpacked, with its notes.
 - [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) gives a reason for each thing from others, and `make lint` holds it.

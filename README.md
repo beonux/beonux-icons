@@ -106,6 +106,7 @@ gsettings set org.gnome.desktop.interface icon-theme 'beonux-dark'  # Dusk
 `make install` copies all 20 committed themes from `themes/` into `~/.local/share/icons`. Pick
 `beonux` for a light desktop and `beonux-dark` for a dark one; an accent preset such as
 `beonux-rose` or `beonux-rose-dark` recolours folders and accent art to match the accent you chose.
+`make uninstall` takes them out again. [Using the icons](docs/USER-MANUAL.md) has the rest.
 
 ---
 
@@ -342,6 +343,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
+- [docs/USER-MANUAL.md](docs/USER-MANUAL.md): install the icons, choose them and go back
 - [DEVELOPMENT.md](DEVELOPMENT.md): toolchain, every gate, tests, release model
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): data model and pipeline
 - [docs/adr/](docs/adr/index.md): decisions

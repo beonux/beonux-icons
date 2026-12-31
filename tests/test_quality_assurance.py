@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: MIT OR Apache-2.0
-"""Pinned actions, finished proofs, the list of files and the words of the programs."""
+"""Pinned actions, finished proofs and the list of files."""
 
 from __future__ import annotations
 
@@ -17,7 +17,6 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import i18n_catalog  # noqa: E402
 import sbom  # noqa: E402
 
 
@@ -76,32 +75,6 @@ class TestDeterministicSbom(unittest.TestCase):
         self.assertIn("FAIL", err_buf.getvalue())
         with mock.patch.object(sbom.shutil, "which", return_value=None):
             self.assertIsNone(sbom._git_tracked_files(ROOT))
-
-
-class TestI18nCatalog(unittest.TestCase):
-    """Verify 6-locale catalog completeness and placeholder parity."""
-
-    def test_the_catalog_answers_for_every_language(self) -> None:
-        """Exercise all 6 locales, resolution, formatting, and manifest checks."""
-        self.assertEqual(len(i18n_catalog.LOCALES), 6)
-        self.assertEqual(i18n_catalog.resolve_locale("fr_FR.UTF-8"), "fr-FR")
-        self.assertEqual(i18n_catalog.resolve_locale("unknown"), "en-GB")
-        self.assertEqual(i18n_catalog.resolve_locale(None), "en-GB")
-        for loc in i18n_catalog.LOCALES:
-            for key in i18n_catalog.CATALOG["en-GB"]:
-                val = i18n_catalog.translate(loc, key, "v1")
-                self.assertTrue(val.strip())
-                self.assertIsInstance(i18n_catalog.extract_placeholders(val), list)
-        with self.assertRaises(KeyError):
-            i18n_catalog.translate("en-GB", "__missing__")
-        valid = f"# comment\n\n{'a' * 64}  *icons.tar.gz\n"
-        self.assertEqual(
-            i18n_catalog.validate_sha256_manifest(valid),
-            [("a" * 64, "icons.tar.gz")],
-        )
-        for bad in ("bad", f"{'z' * 64}  a.svg", f"{'a' * 64}  ../x"):
-            with self.assertRaises(ValueError):
-                i18n_catalog.validate_sha256_manifest(bad)
 
 
 if __name__ == "__main__":

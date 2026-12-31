@@ -1,4 +1,4 @@
-"""Install the themes into an empty folder, and compare every file and link with those here.
+"""Install the themes beside a file of somebody else, compare every file and link, and take them out again.
 
 python scripts/check_install.py
 """
@@ -23,13 +23,21 @@ def tree(folder: Path) -> dict[str, bytes]:
 
 
 def main() -> int:
-    """Run `make install` as whoever builds an image does, and say what differs."""
+    """Run `make install` and `make uninstall` as whoever builds an image does, and say what differs."""
     with tempfile.TemporaryDirectory() as stage:
+        theirs = Path(stage, "usr/share/icons/beonux/theirs.svg")
+        theirs.parent.mkdir(parents=True)
+        theirs.write_text("<svg/>", encoding="utf-8")
+        before = tree(Path(stage))
         call = ["make", "-s", "install", f"DESTDIR={stage}", "PREFIX=/usr/share/icons"]
         subprocess.run(call, cwd=ROOT, check=True)  # noqa: S603 - our own make, with fixed words
-        wanted, found = tree(ROOT / "themes"), tree(Path(stage))
+        wanted, found = tree(ROOT / "themes") | {"beonux/theirs.svg": b"<svg/>"}, tree(Path(stage))
+        call[2] = "uninstall"
+        subprocess.run(call, cwd=ROOT, check=True)  # noqa: S603 - our own make, with fixed words
+        after = tree(Path(stage))
     found = {name.removeprefix("usr/share/icons/"): content for name, content in found.items()}
     wrong = sorted(name for name in wanted | found if wanted.get(name) != found.get(name))
+    wrong += sorted(f"after uninstall: {name}" for name in before | after if before.get(name) != after.get(name))
     print("\n".join([*wrong[:20], f"install: {len(wanted)} files and links, {len(wrong)} of them different"]))
     return 1 if wrong else 0
 
