@@ -132,8 +132,10 @@ gtk: build ## Lookups and symbolic recolouring through real GTK 3 (system python
 
 # A pull request checks the files it would publish: links to main resolve to the checkout, and those to the
 # rest of Beonux to the branch of the same version, which reaches main on the same day.
+# The website goes online with it too: until then its contact page is looked up in its source.
 REMAP := --remap 'https://github.com/beonux/beonux-icons/blob/main/(.*) file://$(CURDIR)/$$1' \
-  --remap 'https://github.com/beonux/(beonux-(?:core|fonts))/blob/main/(.*) https://github.com/beonux/$$1/blob/feat/v0.0.1/$$2'
+  --remap 'https://github.com/beonux/(beonux-(?:core|fonts))/blob/main/(.*) https://github.com/beonux/$$1/blob/feat/v0.0.1/$$2' \
+  --remap 'https://beonux.com/contact/ https://github.com/beonux/beonux.github.io/blob/feat/v0.0.1/content/contact.md'
 
 linkcheck: ## Check every link in the Markdown (network; config in lychee.toml)
 	lychee $(REMAP) '*.md' 'docs/**/*.md' 'brand/*.md'

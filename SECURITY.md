@@ -38,7 +38,7 @@ beonux-icons writes SVG files and an `index.theme` per theme. In scope:
 - Release archives are built twice and compared, and carry SHA-256 sums,
   an SBOM and build provenance.
 - CodeQL analyses the Python and the workflows on every pull request,
-  every push to `main` and weekly; findings are code-scanning alerts.
+  every push to `main` and, from the first release on, weekly; findings are code-scanning alerts.
 - Every built SVG is parsed by `scripts/check_svgs.py`, which rejects
   script, event handlers, embedded documents, bitmaps, style sheets,
   animations, processing instructions, document type declarations,
@@ -50,7 +50,7 @@ beonux-icons writes SVG files and an `index.theme` per theme. In scope:
 
 ## OpenSSF Scorecard
 
-Scorecard runs weekly and on every push to `main`. SAST (CodeQL) and
+Scorecard runs on every push to `main` and, from the first release on, weekly. SAST (CodeQL) and
 Fuzzing (ClusterFuzzLite) are met in code; SAST's score rises as the
 commits from before CodeQL leave its window. The checks no code change
 can satisfy, and what does:
