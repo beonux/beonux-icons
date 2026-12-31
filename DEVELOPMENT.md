@@ -112,7 +112,7 @@ for the next version happens on `feat/v<next-version>`, which is the one
 pull request into `main`. The owner merges it, then pushes a signed
 annotated tag `v<version>` whose message is `beonux-icons v<version>`; the
 release workflow checks the tag, builds the archive twice, and writes a
-draft `beonux-icons <version>` with the archive, `SHA256SUMS`, an SBOM and
+draft `beonux-icons <version> (<band>)` with the archive, `SHA256SUMS`, an SBOM and
 build provenance. The owner reads the draft and publishes it. Release highlights are written in `.github/releases/v<version>.md`.
 
 `make release` rehearses all of this without a tag. It makes the archive

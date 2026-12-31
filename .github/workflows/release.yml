@@ -28,6 +28,8 @@ permissions:
 
 env:
   TAG: ${{ inputs.tag || github.ref_name }}
+  # Each series is named after a band; every title carries it. The rule is in AGENTS.md of beonux-core.
+  SERIES: Prodigy
 
 jobs:
   preflight:
@@ -131,7 +133,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           gh release create "$TAG" release/* --repo "$REPO" --verify-tag --draft \
-            --title "beonux-icons ${TAG#v}" --notes-file notes/notes.md
+            --title "beonux-icons ${TAG#v} ($SERIES)" --notes-file notes/notes.md
       - name: Audit the draft (title, sections, checksums)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -139,10 +141,10 @@ jobs:
         run: |
           gh release view "$TAG" --repo "$REPO" --json name,body,assets > live.json
           python3 - "$TAG" <<'PY'
-          import json, re, sys
+          import json, os, re, sys
           tag = sys.argv[1]
           live = json.load(open("live.json"))
-          want = f"beonux-icons {tag[1:]}"
+          want = f"beonux-icons {tag[1:]} ({os.environ['SERIES']})"
           sections = ["## Highlights ⭐️", "## What's Changed", "## Checksums", "**Full Changelog**"]
           body = live["body"]
           problems = [f"title {live['name']!r} is not {want!r}"] if live["name"] != want else []
@@ -160,4 +162,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-        run: gh release edit "$TAG" --repo "$REPO" --title "beonux-icons ${TAG#v}" --notes-file notes/notes.md
+        run: gh release edit "$TAG" --repo "$REPO" --title "beonux-icons ${TAG#v} ($SERIES)" --notes-file notes/notes.md
