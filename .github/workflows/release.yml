@@ -2,9 +2,11 @@
 # SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved
 #
 # Prepares a draft of the release when the owner pushes a signed annotated tag
-# v<version> whose message is "beonux-icons v<version>". Run it by hand
-# with dry-run to see the assets and notes without a draft. The owner reads the
-# draft and publishes it; `make release` rehearses all of it before the tag. The assets:
+# v<version> whose message is "beonux-icons v<version>". The owner reads the
+# draft and publishes it. Started by hand without a tag, or by a change of these
+# files, it is a trial: `make release` on the last commit, whose files are kept
+# for a week with the run. By hand with a tag and dry-run it shows the assets
+# and notes of that tag without a draft. The assets:
 # the themes archive (built twice and compared), a CycloneDX SBOM, the
 # build provenance bundle and SHA256SUMS over all of them.
 
@@ -13,11 +15,15 @@ name: Release
 on:
   push:
     tags: ["v*"]
+    branches: ["night/**"]
+    paths: [".github/workflows/release.yml", "scripts/release.py", "Makefile"]
+  pull_request:
+    paths: [".github/workflows/release.yml", "scripts/release.py", "Makefile"]
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag, for example v0.0.1
-        required: true
+        description: Release tag, for example v0.0.1. Empty for a trial of the last commit
+        default: ""
       dry-run:
         description: Build and compose the notes, but make no draft
         type: boolean
@@ -32,7 +38,29 @@ env:
   SERIES: Prodigy
 
 jobs:
+  trial:
+    name: Trial of the last commit
+    if: github.ref_type != 'tag' && inputs.tag == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+      - name: Every file twice, compared and unpacked, with the notes
+        run: make release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trial
+          path: build/trial/files/
+          if-no-files-found: error
+          retention-days: 7
+
   preflight:
+    if: github.ref_type == 'tag' || inputs.tag != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -119,7 +147,7 @@ jobs:
 
   publish:
     needs: notes
-    if: github.event_name == 'push' || inputs.dry-run == false
+    if: github.ref_type == 'tag' && github.event_name == 'push' || inputs.tag != '' && inputs.dry-run == false
     runs-on: ubuntu-latest
     permissions:
       contents: write

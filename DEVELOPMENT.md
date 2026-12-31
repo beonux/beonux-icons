@@ -118,5 +118,5 @@ build provenance. The owner reads the draft and publishes it. Release highlights
 `make release` rehearses all of this without a tag. It makes the archive
 and the SBOM twice and compares them, unpacks the archive and compares it
 with `themes/`, checks the versions of the last commit, and prints the
-notes. It needs no key and sends nothing. The provenance is made on GitHub
-only. A tag is refused while `CHANGELOG.md` has entries under Unreleased.
+notes. It needs no key and sends nothing. Release does the same on GitHub when
+it is started by hand without a tag. The provenance is made for a tag only. A tag is refused while `CHANGELOG.md` has entries under Unreleased.
