@@ -32,6 +32,8 @@ check: lint line-coverage themes-check coverage-check inert web-check reproducib
 	@python3 scripts/check-diagrams.py
 	@python3 scripts/check_name.py
 	@python3 scripts/check_names.py
+	@python3 -I scripts/check_links.py
+	@python3 -I scripts/check_versions.py --readme ""
 	@python3 scripts/check_readme.py
 	@echo "make check: all gates passed"
 
