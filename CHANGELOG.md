@@ -11,6 +11,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Added
 
+- The mark beside the chosen line of a list (`object-select`) is a plain tick. It was a ticked box.
 - A tile for the installer of Beonux (`beonux-install`).
 - The tests run every line of the Python, held by `make line-coverage` and CI; seven
   unused drawing helpers went, and `release.py` checks a tag's form before Git sees it.

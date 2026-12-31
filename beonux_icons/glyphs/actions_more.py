@@ -106,6 +106,7 @@ MORE = {
     "document-rename": RENAME,
     "edit-duplicate": DUPLICATE,
     "selection-mode": SELECTION,
+    "object-select": drawn(line=poly(5.5, 12.5, 10, 17, 18.5, 7.5)),
     "checkbox-checked": drawn(fill=rect(4.5, 4.5, 15, 15, 3.5), line=poly(8.5, 12.2, 11, 14.7, 15.5, 9.6)),
     "screenshot-screen": SCREENSHOT_SCREEN,
     "screenshot-window": SCREENSHOT_WINDOW,

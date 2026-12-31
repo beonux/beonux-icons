@@ -78,6 +78,8 @@ TITLES = {
     "keyboard-num-lock-off": "Num Lock Off",
     "keyboard-brightness": "Keyboard Brightness",
     "checkbox-checked": "Checked",
+    # GTK puts it beside the chosen line of a list: a tick, without a box.
+    "object-select": "Chosen",
     "document-export": "Export",
     "view-pip": "Picture in Picture",
     "pip-out": "Leave Picture in Picture",
@@ -172,7 +174,6 @@ ALIASES: dict[str, dict[str, str]] = {
         "crop": "image-crop",
         "edit-rename": "document-rename",
         "rename": "document-rename",
-        "object-select": "selection-mode",
         "screenshot": "screenshot-screen",
         "download": "document-save",
         "document-download": "document-save-as",
