@@ -73,4 +73,4 @@ It takes out each file that it put there, by its name. Use the same `PREFIX` as 
 
 ## What you may do with them
 
-You may install the themes and pass them on unchanged, as part of Beonux or of software that runs on Beonux. Changed copies need our word first. The [licence](../LICENSE) has the exact terms.
+You may install the themes and pass them on unchanged. They must be part of Beonux, or of software that runs on Beonux. Changed copies need our word first. The [licence](../LICENSE) has the exact terms.
