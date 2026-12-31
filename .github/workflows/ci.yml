@@ -80,7 +80,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: make line-coverage bench
-      - run: make themes-check coverage-check inert reproducible verify-install
+      - run: make themes-check coverage-check inert release verify-install
       - name: Install GTK 3 and PyGObject
         run: sudo apt-get update -q && sudo apt-get install -y -q python3-gi gir1.2-gtk-3.0 xvfb
       - name: Lookups and symbolic recolouring through GTK 3

@@ -22,7 +22,7 @@ EPOCH   := $(shell git log -1 --format=%ct 2>/dev/null || echo 0)
 # GNU tar (gtar on macOS): BSD tar has no --sort, and the archive must be deterministic.
 TAR     ?= $(shell command -v gtar 2>/dev/null || echo tar)
 
-.PHONY: help check all lint fmt test build themes-check coverage coverage-check line-coverage inert web web-check reproducible dist sbom audit gtk linkcheck \
+.PHONY: help check all lint fmt test build themes-check coverage coverage-check line-coverage inert web web-check reproducible dist sbom release audit gtk linkcheck \
         balance sheets guide-images context demo flags review cache install verify-install licences clean
 
 help: ## List the tasks
@@ -44,6 +44,7 @@ lint: ## Ruff, format, complexity, dependency baseline, Markdown, no em dash
 	$(UV) run --frozen ruff format --check .
 	$(PY) scripts/check_complexity.py
 	$(PY) scripts/check_deps.py
+	$(PY) scripts/check_inventory.py
 	$(NPX) $(MDLINT)
 	@! grep -rn --include='*.md' "—" . --exclude-dir=.venv --exclude-dir=themes --exclude-dir=build || { echo "em dash found"; exit 1; }
 
@@ -103,7 +104,23 @@ dist: ## Pack $(OUT)/ into the release archive (deterministic)
 
 sbom: ## CycloneDX SBOM of the locked dependency tree
 	@mkdir -p $(BUILD)
-	$(UV) export --frozen --format cyclonedx1.5 --output-file $(BUILD)/beonux-icons.cdx.json
+	$(UV) export --frozen --format cyclonedx1.5 --output-file $(BUILD)/beonux-icons.cdx.json > /dev/null
+	$(PY) scripts/release.py steady $(BUILD)/beonux-icons.cdx.json
+
+TRIAL := $(BUILD)/trial
+
+release: reproducible ## Rehearse a release to its last step: every file twice, unpacked, with its notes; sends nothing
+	rm -rf $(TRIAL)
+	mkdir -p $(TRIAL)/files $(TRIAL)/unpacked
+	cp $(BUILD)/repro-a/beonux-icons.tar.gz $(TRIAL)/files/$(notdir $(DIST))
+	$(MAKE) -s sbom
+	cp $(BUILD)/beonux-icons.cdx.json $(TRIAL)/files/beonux-icons-$(VERSION).cdx.json
+	$(MAKE) -s sbom
+	cmp $(BUILD)/beonux-icons.cdx.json $(TRIAL)/files/beonux-icons-$(VERSION).cdx.json
+	$(TAR) -C $(TRIAL)/unpacked -xzf $(TRIAL)/files/$(notdir $(DIST))
+	diff -rq --no-dereference $(OUT) $(TRIAL)/unpacked
+	cd $(TRIAL)/files && sha256sum -- * > ../SHA256SUMS && mv ../SHA256SUMS .
+	$(PY) scripts/release.py try --assets $(TRIAL)/files
 
 audit: ## Advisory audit of every locked dependency
 	@mkdir -p $(BUILD)
@@ -189,10 +206,6 @@ bench:
 .PHONY: lean
 lean:
 	@PATH="$$HOME/.elan/bin:$$PATH" bash -c 'cd proofs && lake build'
-
-.PHONY: telemetry
-telemetry:
-	@python3 scripts/observability.py
 
 .PHONY: sbom-spdx
 sbom-spdx:

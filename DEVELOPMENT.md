@@ -111,6 +111,12 @@ Versions start at 0.0.1 and rise by 0.0.1 ([AGENTS.md](AGENTS.md)). Work
 for the next version happens on `feat/v<next-version>`, which is the one
 pull request into `main`. The owner merges it, then pushes a signed
 annotated tag `v<version>` whose message is `beonux-icons v<version>`; the
-release workflow checks the tag, builds the archive twice, and publishes
-`beonux-icons <version>` with the archive, `SHA256SUMS`, an SBOM and build
-provenance. Release highlights are written in `.github/releases/v<version>.md`.
+release workflow checks the tag, builds the archive twice, and writes a
+draft `beonux-icons <version>` with the archive, `SHA256SUMS`, an SBOM and
+build provenance. The owner reads the draft and publishes it. Release highlights are written in `.github/releases/v<version>.md`.
+
+`make release` rehearses all of this without a tag. It makes the archive
+and the SBOM twice and compares them, unpacks the archive and compares it
+with `themes/`, checks the versions of the last commit, and prints the
+notes. It needs no key and sends nothing. The provenance is made on GitHub
+only. A tag is refused while `CHANGELOG.md` has entries under Unreleased.

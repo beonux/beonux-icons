@@ -1,9 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved
 #
-# Publishes a release when the owner pushes a signed annotated tag
+# Prepares a draft of the release when the owner pushes a signed annotated tag
 # v<version> whose message is "beonux-icons v<version>". Run it by hand
-# with dry-run to see the assets and notes without publishing. The assets:
+# with dry-run to see the assets and notes without a draft. The owner reads the
+# draft and publishes it; `make release` rehearses all of it before the tag. The assets:
 # the themes archive (built twice and compared), a CycloneDX SBOM, the
 # build provenance bundle and SHA256SUMS over all of them.
 
@@ -18,7 +19,7 @@ on:
         description: Release tag, for example v0.0.1
         required: true
       dry-run:
-        description: Build and compose the notes, but do not publish
+        description: Build and compose the notes, but make no draft
         type: boolean
         default: true
 
@@ -124,14 +125,14 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: .
-      - name: Publish the release
+      - name: Write the draft, which the owner publishes
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          gh release create "$TAG" release/* --repo "$REPO" --verify-tag \
+          gh release create "$TAG" release/* --repo "$REPO" --verify-tag --draft \
             --title "beonux-icons ${TAG#v}" --notes-file notes/notes.md
-      - name: Audit the published release (title, sections, checksums)
+      - name: Audit the draft (title, sections, checksums)
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}

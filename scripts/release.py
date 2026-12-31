@@ -13,6 +13,10 @@ it so before pushing the tag.
 Highlights from .github/releases/TAG.md, then What's Changed, New
 Contributors, the SHA-256 of every file in DIR (the assets the release
 attaches, SHA256SUMS and its signature included) and the Full Changelog link.
+
+`try --assets DIR` is the trial of both before there is a tag, on the last
+commit: it needs no network and sends nothing. `steady FILE` takes the time and
+the random number out of a CycloneDX list, so that two builds give one file.
 """
 
 from __future__ import annotations
@@ -24,6 +28,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,8 +70,8 @@ def check_tag(tag: str) -> None:
     run("git", "merge-base", "--is-ancestor", f"{tag}^{{commit}}", "origin/main")
 
 
-def check_versions(tag: str) -> None:
-    """Every version carrier at the tag names the tag's version."""
+def check_versions(tag: str, at: str) -> None:
+    """Every version carrier at the commit `at` names the tag's version."""
     version = version_of(tag)
     carriers = {
         "pyproject.toml": rf'(?m)^version = "{re.escape(version)}"$',
@@ -75,9 +80,16 @@ def check_versions(tag: str) -> None:
         f".github/releases/{tag}.md": r"(?m)^\* \*\*",
     }
     for path, pattern in carriers.items():
-        text = run("git", "show", f"{tag}:{path}")
+        text = run("git", "show", f"{at}:{path}")
         if not re.search(pattern, text):
-            raise PreflightError(f"{path} at {tag} does not match {pattern}")
+            raise PreflightError(f"{path} at {at} does not match {pattern}")
+
+
+def left_out(at: str) -> int:
+    """How many entries of the changelog have no version yet, so the release would not name them."""
+    changelog = run("git", "show", f"{at}:CHANGELOG.md")
+    waiting = re.search(r"(?ms)^## \[Unreleased\]\n(.*?)(?=^## |\Z)", changelog)
+    return len(re.findall(r"(?m)^[-*] ", waiting.group(1))) if waiting else 0
 
 
 def check_remote() -> None:
@@ -152,31 +164,80 @@ def compose(
     return notes
 
 
-def main(argv: list[str] | None = None) -> int:
-    """Run preflight or print the notes; report a blocking failure on stderr."""
+def highlights_of(tag: str, at: str) -> str:
+    """The highlights written by hand for this release, without the licence above them."""
+    text = run("git", "show", f"{at}:.github/releases/{tag}.md")
+    return "\n".join(line for line in text.splitlines() if line.startswith("* "))
+
+
+def preflight(args: argparse.Namespace) -> None:
+    """Stop unless the tag may become a release."""
+    check_tag(args.tag)
+    check_versions(args.tag, args.tag)
+    waiting = left_out(args.tag)
+    if waiting:
+        raise PreflightError(f"CHANGELOG.md at {args.tag} has {waiting} entries under Unreleased")
+    if args.remote:
+        check_remote()
+    print(f"preflight: {args.tag} is ready to release")
+
+
+def notes(args: argparse.Namespace) -> None:
+    """Print the text of the release."""
+    entries = changes(args.tag, previous_tag(args.tag))
+    body = highlights_of(args.tag, args.tag)
+    print(compose(args.tag, body, entries, new_contributors(entries), digests(args.assets)), end="")
+
+
+def rehearse(args: argparse.Namespace) -> None:
+    """Print the text of the release that the last commit would make, and what is still missing."""
+    project = tomllib.loads(run("git", "show", "HEAD:pyproject.toml"))["project"]
+    tag = f"v{project['version']}"
+    check_versions(tag, "HEAD")
+    text = compose(tag, highlights_of(tag, "HEAD"), [], [], digests(args.assets))
+    print(text.replace("## What's Changed\n", "## What's Changed\n\nGitHub fills this in for a signed tag.\n"), end="")
+    waiting = left_out("HEAD")
+    if waiting:
+        print(f"release: before the tag, {waiting} entries of CHANGELOG.md move from Unreleased to {tag[1:]}")
+    print(f"release: a trial of {PROJECT} {tag[1:]}; nothing was signed or sent")
+
+
+def steady(args: argparse.Namespace) -> None:
+    """Give a CycloneDX list the time of the last commit and no random number."""
+    parts = json.loads(args.file.read_text(encoding="utf-8"))
+    parts.pop("serialNumber", None)
+    parts["metadata"]["timestamp"] = run("git", "log", "-1", "--format=%cI").strip()
+    args.file.write_text(json.dumps(parts, indent=2) + "\n", encoding="utf-8")
+
+
+def parse(argv: list[str] | None) -> argparse.Namespace:
+    """Read the words of the command."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
     pre = sub.add_parser("preflight")
+    pre.set_defaults(does=preflight)
     pre.add_argument("tag")
     pre.add_argument("--remote", action="store_true", help="also require zero open alerts and issues")
-    notes = sub.add_parser("notes")
-    notes.add_argument("tag")
-    notes.add_argument("--assets", type=Path, required=True, help="the directory of release assets")
-    args = parser.parse_args(argv)
+    text = sub.add_parser("notes")
+    text.set_defaults(does=notes)
+    text.add_argument("tag")
+    trial = sub.add_parser("try")
+    trial.set_defaults(does=rehearse)
+    for command in (text, trial):
+        command.add_argument("--assets", type=Path, required=True, help="the directory of release assets")
+    fixed = sub.add_parser("steady")
+    fixed.set_defaults(does=steady)
+    fixed.add_argument("file", type=Path)
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Do what was asked; report a blocking failure on stderr."""
+    args = parse(argv)
     try:
-        version_of(args.tag)  # before the tag reaches git
-        if args.command == "preflight":
-            check_tag(args.tag)
-            check_versions(args.tag)
-            if args.remote:
-                check_remote()
-            print(f"preflight: {args.tag} is ready to release")
-        else:
-            entries = changes(args.tag, previous_tag(args.tag))
-            highlights = run("git", "show", f"{args.tag}:.github/releases/{args.tag}.md")
-            body = "\n".join(line for line in highlights.splitlines() if line.startswith("* "))
-            sums = digests(args.assets)
-            print(compose(args.tag, body, entries, new_contributors(entries), sums), end="")
+        if "tag" in args:
+            version_of(args.tag)  # before the tag reaches git
+        args.does(args)
     except PreflightError as error:
         print(f"release: {error}", file=sys.stderr)
         return 1

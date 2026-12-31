@@ -11,6 +11,8 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Added
 
+- `make release` rehearses a release: every file twice, compared and unpacked, with its notes.
+- [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) gives a reason for each thing from others, and `make lint` holds it.
 - `make install` takes a `DESTDIR`, and `make verify-install` compares what was installed.
 - A container for editors, and a page that says why other distributions get no package.
 - A report about security gets an answer within 14 days.
@@ -152,6 +154,8 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 - Four Lean files that no drawing or program was held to. The proof of the
   golden proportions stays: it checks the measured figures of the drawings.
+- A report about this repository that nobody read, its runbook and its fuzz target. The
+  tests still hold that every action is pinned and that no proof is left open.
 
 ## [0.0.2] - 2026-12-19
 

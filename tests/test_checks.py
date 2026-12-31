@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 from beonux_icons import balance
-from scripts import check_complexity, check_deps
+from scripts import check_complexity, check_deps, check_inventory
 from tests.programs import run
 from tools import coverage as name_coverage
 
@@ -187,14 +187,37 @@ class Reports(InFolder):
         done = run("-m", "beonux_icons.balance")
         self.assertEqual((done.returncode, done.stdout), (0, balance.lean_source()), done.stderr)
 
-    def test_the_telemetry_and_the_bill_of_materials_are_json(self):
-        for name, key, value in (
-            ("observability.py", "schema", "beonux.telemetry.v1"),
-            ("sbom.py", "spdxVersion", "SPDX-2.3"),
-        ):
-            done = run(f"scripts/{name}")
-            self.assertEqual(done.returncode, 0, done.stderr)
-            self.assertEqual(json.loads(done.stdout)[key], value)
+    def test_the_bill_of_materials_is_json(self):
+        done = run("scripts/sbom.py")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(json.loads(done.stdout)["spdxVersion"], "SPDX-2.3")
+
+    def test_the_inventory_names_everything_from_others(self):
+        done = run("scripts/check_inventory.py")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertIn("each with its reason", done.stdout)
+
+    def test_the_inventory_finds_a_missing_an_idle_and_an_empty_line(self):
+        used = check_inventory.used_by(
+            {
+                "pyproject.toml": '[project]\ndependencies = ["a==1"]\n[dependency-groups]\ndev = ["b>=2"]\n',
+                "Makefile": "MDLINT := c-cli@1.2\nEPOCH := now\n",
+                ".github/workflows/x.yml": "      - uses: d/e/f@0\n      - run: pipx install g==1\n"
+                "      - run: pipx inject g h==2\n",
+                ".devcontainer/Dockerfile": "FROM i/j:26.04@sha256:0\n",
+                "README.md": "uses: not/this@0\n",
+            }
+        )
+        self.assertEqual(used, {"a", "b", "c-cli", "d/e", "g", "h", "i/j"})
+        page = "| `a` | It draws the lines. |\n| `b` | Lint. |\n| `old` | It was here once. |\n"
+        self.assertEqual(
+            check_inventory.faults_in(page, {"a", "b", "new"}),
+            [
+                "new has no line in docs/DEPENDENCIES.md",
+                "old is in docs/DEPENDENCIES.md, and nothing uses it",
+                "b has no reason",
+            ],
+        )
 
 
 class Installation(unittest.TestCase):

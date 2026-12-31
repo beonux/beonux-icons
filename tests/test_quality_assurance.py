@@ -1,12 +1,13 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: MIT OR Apache-2.0
-"""Supply-chain, observability, SBOM, i18n, and governance verification tests."""
+"""Pinned actions, finished proofs, the list of files and the words of the programs."""
 
 from __future__ import annotations
 
 import contextlib
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -17,52 +18,29 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import i18n_catalog  # noqa: E402
-import observability  # noqa: E402
 import sbom  # noqa: E402
 
 
-class TestObservabilityAndGovernance(unittest.TestCase):
-    """Verify telemetry, governance documents, and workflow pinning."""
+class TestWhatIsPinnedAndProved(unittest.TestCase):
+    """Two promises that no other check holds."""
 
-    def test_the_report_program_prints_what_it_collected(self) -> None:
-        """Verify collect_telemetry, parse_telemetry_json, and CLI output."""
-        data = observability.collect_telemetry(ROOT)
-        self.assertEqual(data["schema"], "beonux.telemetry.v1")
-        self.assertTrue(data["lean_sorry_free"])
-        self.assertTrue(data["workflows_sha_pinned"])
-        self.assertTrue(data["reuse_present"])
-        self.assertTrue(data["licenses_dir"])
-        self.assertTrue(data["sbom_generator"])
-        self.assertTrue(data["architecture_doc"])
-        self.assertTrue(data["threat_model_doc"])
-        self.assertTrue(data["runbook_doc"])
-        self.assertGreaterEqual(int(data["lean_theorems"]), 6)
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            self.assertEqual(observability.main(["--compact"]), 0)
-        parsed = observability.parse_telemetry_json(buf.getvalue())
-        self.assertEqual(parsed["repository"], "beonux-icons")
-        with self.assertRaises(ValueError):
-            observability.parse_telemetry_json('{"schema": "bad"}')
+    def test_every_action_is_pinned_to_a_full_commit(self) -> None:
+        """A tag of somebody else can move; a commit cannot."""
+        for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
+            used = re.findall(r"uses:\s+([^\s#]+)", path.read_text(encoding="utf-8"))
+            self.assertTrue(used, path.name)
+            for action in used:
+                with self.subTest(workflow=path.name):
+                    self.assertRegex(action, r"^[\w.-]+(/[\w.-]+)+@[0-9a-f]{40}$")
 
-    def test_open_proofs_and_loose_workflows_are_reported(self) -> None:
-        """Exercise sorry detection and unpinned/empty workflow checks."""
-        with tempfile.TemporaryDirectory() as td:
-            tmp = Path(td)
-            self.assertEqual(observability.workflow_count_and_pinning(tmp), (0, False))
-            wf_dir = tmp / ".github/workflows"
-            wf_dir.mkdir(parents=True)
-            (wf_dir / "a.yml").write_text("name: a\n", encoding="utf-8")
-            self.assertEqual(observability.workflow_count_and_pinning(tmp), (1, False))
-            (wf_dir / "a.yml").write_text(
-                "permissions:\n  contents: read\nuses: actions/checkout@v4\n",
-                encoding="utf-8",
-            )
-            self.assertEqual(observability.workflow_count_and_pinning(tmp), (1, False))
-            pdir = tmp / "proofs"
-            pdir.mkdir()
-            (pdir / "Bad.lean").write_text("theorem x : True := sorry\n", encoding="utf-8")
-            self.assertEqual(observability.count_lean_theorems(tmp), (1, False))
+    def test_no_proof_is_left_open(self) -> None:
+        """Lean only warns about `sorry`, and believes an axiom."""
+        sources = [
+            p.read_text(encoding="utf-8") for p in sorted((ROOT / "proofs").glob("BeonuxIconsProofs*/**/*.lean"))
+        ]
+        self.assertGreaterEqual(sum(len(re.findall(r"(?m)^\s*theorem\s", text)) for text in sources), 6)
+        for text in sources:
+            self.assertNotRegex(text, r"\b(sorry|admit|axiom)\b")
 
 
 class TestDeterministicSbom(unittest.TestCase):

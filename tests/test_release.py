@@ -37,7 +37,7 @@ printf '%s\\n' "$*" >> "${0%/*}/log"
 cat "${0%/*}/$name" 2> /dev/null || { echo "gh: no answer for $*" >&2; exit 1; }
 """
 FILES = {
-    "pyproject.toml": 'version = "0.0.2"\n',
+    "pyproject.toml": '[project]\nversion = "0.0.2"\n',
     "CITATION.cff": "version: 0.0.2\n",
     "CHANGELOG.md": "## [0.0.2] - 2026-12-20\n",
     f".github/releases/{TAG}.md": "Read by hand.\n\n* **More icons**: 62 of them.\n",
@@ -144,6 +144,12 @@ class Preflight(Asked):
                 self.blocked(f"{name} at {TAG} does not match")
                 self.commit("test: mend it", {name: text})
 
+    def test_a_change_without_a_version_blocks(self):
+        self.commit("docs: tell of more", {"CHANGELOG.md": "## [Unreleased]\n\n- One.\n\n" + FILES["CHANGELOG.md"]})
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+        self.tag()
+        self.blocked(f"CHANGELOG.md at {TAG} has 1 entries under Unreleased")
+
     def test_an_open_alert_or_issue_blocks(self):
         self.tag()
         alerts = f"api {REPO}/dependabot/alerts?state=open&per_page=100"
@@ -220,6 +226,41 @@ class Notes(Asked):
         done = run("scripts/release.py", "preflight", "latest")
         self.assertEqual((done.returncode, done.stdout), (1, ""))
         self.assertIn("release: ", done.stderr)
+
+
+class Trial(Asked):
+    def test_a_trial_needs_no_tag_and_no_network(self):
+        assets = self.root / "assets"
+        assets.mkdir()
+        (assets / "a.txt").write_bytes(b"a")
+        status, said, err = self.program("try", "--assets", str(assets))
+        self.assertEqual((status, err), (0, ""))
+        self.assertIn("## What's Changed\n\nGitHub fills this in for a signed tag.\n", said)
+        self.assertIn(f"{hashlib.sha256(b'a').hexdigest()}  a.txt", said)
+        self.assertTrue(said.endswith("release: a trial of beonux-icons 0.0.2; nothing was signed or sent\n"))
+        self.assertNotIn("before the tag", said)
+        self.assertFalse((self.tools / "log").exists(), "gh was asked")
+        self.commit(
+            "docs: tell of more", {"CHANGELOG.md": "## [Unreleased]\n\n- One.\n- Two.\n\n" + FILES["CHANGELOG.md"]}
+        )
+        said = self.program("try", "--assets", str(assets))[1]
+        self.assertIn("before the tag, 2 entries of CHANGELOG.md move from Unreleased to 0.0.2", said)
+
+    def test_a_trial_stops_at_a_wrong_version(self):
+        self.commit("test: break it", {"CITATION.cff": "version: 0.0.1\n"})
+        status, _, err = self.program("try", "--assets", str(self.root))
+        self.assertEqual(status, 1)
+        self.assertIn("CITATION.cff at HEAD does not match", err)
+
+    def test_two_lists_of_parts_become_one(self):
+        lists = []
+        for number in ("1", "2"):
+            path = self.root / f"{number}.json"
+            path.write_text(json.dumps({"serialNumber": number, "metadata": {"timestamp": number}}), encoding="utf-8")
+            self.assertEqual(self.program("steady", str(path)), (0, "", ""))
+            lists.append(path.read_text(encoding="utf-8"))
+        self.assertEqual(lists[0], lists[1])
+        self.assertEqual(json.loads(lists[0]), {"metadata": {"timestamp": self.git("log", "-1", "--format=%cI")}})
 
 
 if __name__ == "__main__":

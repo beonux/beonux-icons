@@ -37,12 +37,12 @@ version by its commit.
 
 | Category | Threat Scenario | Mitigation Control | Verification Evidence |
 | :--- | :--- | :--- | :--- |
-| **Spoofing** | Forged upstream commits, tags, or CI actions | 40-char SHA-pinned workflows, GPG-signed commits (`-s -S`), explicit `permissions` | `scripts/observability.py`, `make test` |
-| **Tampering** | Corrupted artifacts, path traversal, or silent drift | SHA-256 verification, SPDX 2.3 SBOM, REUSE 3.3 metadata, strict relative path validation | `scripts/sbom.py`, `fuzz/` |
-| **Repudiation** | Unattributed changes or unverifiable build state | Signed git history, deterministic `beonux.telemetry.v1` JSON snapshots | `make telemetry`, `git log --show-signature` |
-| **Information Disclosure** | Secret leaks, unintended network exposure, active SVG/XSS | Zero listening ports, least-privilege workflow tokens, inert asset validation | CodeQL |
-| **Denial of Service** | Malformed inputs crashing parsers or exhausting resources | Bounded parsing, ClusterFuzzLite continuous fuzzing, benchmark regression suites | `fuzz/`, `.github/workflows/cflite-*.yml`, `make bench` |
-| **Elevation of Privilege** | Unsafe shell expansion, unsafe memory, or broken rollback | `shellcheck` 0 warnings, `#![forbid(unsafe_code)]` (Rust), atomic A/B rollback | `make test` |
+| **Spoofing** | A commit, a tag or an action that somebody else made | Commits and tags signed with SSH keys, actions pinned to a full commit | `KEYS.asc`, `scripts/release.py preflight`, `tests/test_quality_assurance.py` |
+| **Tampering** | A changed archive, or themes that the generator did not draw | Checksums and provenance of each release; the committed themes are compared with a fresh build | `make themes-check`, `make release` |
+| **Repudiation** | A release that nobody can trace to its source | A signed tag on `main`, and the provenance that GitHub signs | `docs/VERIFYING.md` |
+| **Information Disclosure** | An icon that fetches something from outside, or runs a script | Every SVG is refused unless it is inert | `make inert`, `make web-check` |
+| **Denial of Service** | A malformed SVG that stops the check | The parser is fuzzed, and what was found stays in the corpus | `fuzz/fuzz_check_svgs.py`, `tests/test_fuzz_corpus.py` |
+| **Elevation of Privilege** | A workflow that may do more than it needs | Each job asks for its own rights; no job publishes a release | `.github/workflows/` |
 
 ## Vulnerability Disclosure
 
