@@ -352,7 +352,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [docs/COVERAGE.md](docs/COVERAGE.md) and [docs/COMPARISON.md](docs/COMPARISON.md): which names are answered
 - [docs/THIRD-PARTY-ICONS.md](docs/THIRD-PARTY-ICONS.md), [docs/PLATED-APPS.md](docs/PLATED-APPS.md) and [BRANDS.md](BRANDS.md): brands
 - [docs/DESIGN-DELTA.md](docs/DESIGN-DELTA.md): what is only here so far, and open decisions
-- [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md), [docs/POLICIES.md](docs/POLICIES.md), [docs/VERIFYING.md](docs/VERIFYING.md)
+- [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md), [docs/POLICIES.md](docs/POLICIES.md),
+  [docs/PACKAGING.md](docs/PACKAGING.md), [docs/VERIFYING.md](docs/VERIFYING.md)
 
 ### Review document
 

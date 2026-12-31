@@ -1,0 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: LicenseRef-beonux-All-Rights-Reserved
+// What `make lint`, `make test` and `make themes-check` need. See DEVELOPMENT.md.
+{
+  "name": "beonux-icons",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "ubuntu"
+}

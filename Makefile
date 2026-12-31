@@ -23,7 +23,7 @@ EPOCH   := $(shell git log -1 --format=%ct 2>/dev/null || echo 0)
 TAR     ?= $(shell command -v gtar 2>/dev/null || echo tar)
 
 .PHONY: help check all lint fmt test build themes-check coverage coverage-check line-coverage inert web web-check reproducible dist sbom audit gtk linkcheck \
-        balance sheets guide-images context demo flags review cache install clean
+        balance sheets guide-images context demo flags review cache install verify-install licences clean
 
 help: ## List the tasks
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -169,9 +169,15 @@ demo: build ## Render .github/demo.gif, the README demo: someone using beonux, D
 cache: ## Build GTK icon caches inside $(OUT)/
 	for t in $(OUT)/*/; do gtk-update-icon-cache -f -q "$$t"; done
 
-install: ## Copy the committed themes into $(PREFIX)
-	mkdir -p $(PREFIX)
-	cp -a $(OUT)/. $(PREFIX)/
+install: ## Copy the committed themes into $(PREFIX), below $(DESTDIR) if it is given
+	mkdir -p "$(DESTDIR)$(PREFIX)"
+	cp -a $(OUT)/. "$(DESTDIR)$(PREFIX)/"
+
+verify-install: ## Install into an empty folder and compare every file and link
+	$(PY) scripts/check_install.py
+
+licences: ## Every file names its licence (reuse)
+	reuse lint --quiet
 
 clean: ## Remove build output and review sheets (themes/ is committed)
 	rm -rf $(BUILD) docs/sheets

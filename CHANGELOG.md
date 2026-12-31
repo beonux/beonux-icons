@@ -11,6 +11,9 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Added
 
+- `make install` takes a `DESTDIR`, and `make verify-install` compares what was installed.
+- A container for editors, and a page that says why other distributions get no package.
+- A report about security gets an answer within 14 days.
 - The mark beside the chosen line of a list (`object-select`) is a plain tick. It was a ticked box.
 - A tile for the installer of Beonux (`beonux-install`).
 - The tests run every line of the Python, held by `make line-coverage` and CI; seven

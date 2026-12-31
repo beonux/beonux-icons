@@ -197,6 +197,14 @@ class Reports(InFolder):
             self.assertEqual(json.loads(done.stdout)[key], value)
 
 
+class Installation(unittest.TestCase):
+    def test_every_theme_is_installed_as_it_is_here(self):
+        """Whoever builds an image gives a DESTDIR."""
+        done = run("scripts/check_install.py")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertIn(" files and links, 0 of them different", done.stdout)
+
+
 class LineCoverage(InFolder):
     def test_a_line_that_never_runs_is_a_fault(self):
         """A program that a test starts is measured too."""

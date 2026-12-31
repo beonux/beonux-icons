@@ -98,6 +98,7 @@ make context    # the icons in a mock bar, dock, Settings sidebar and 16 px file
 make flags      # only the world flags, in build/web/flags/ (make web exports them too)
 make review     # the beonux Icons Review PDF in docs/review/, rebuilt from LaTeX (commit it)
 make install    # copy themes/ into ~/.local/share/icons
+make verify-install  # the same into an empty folder, and compare
 make cache      # gtk-update-icon-cache for each theme
 ```
 
