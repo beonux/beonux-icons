@@ -70,13 +70,13 @@ def check_tag(tag: str) -> None:
     run("git", "merge-base", "--is-ancestor", f"{tag}^{{commit}}", "origin/main")
 
 
-def check_versions(tag: str, at: str) -> None:
-    """Every version carrier at the commit `at` names the tag's version."""
+def check_versions(tag: str, at: str, day: str = r"\d{4}-\d{2}-\d{2}") -> None:
+    """Every version carrier at the commit `at` names the tag's version, and the changelog its day."""
     version = version_of(tag)
     carriers = {
         "pyproject.toml": rf'(?m)^version = "{re.escape(version)}"$',
         "CITATION.cff": rf"(?m)^version: {re.escape(version)}$",
-        "CHANGELOG.md": rf"(?m)^## \[{re.escape(version)}\] - \d{{4}}-\d{{2}}-\d{{2}}$",
+        "CHANGELOG.md": rf"(?m)^## \[{re.escape(version)}\] - (?:{day})$",
         f".github/releases/{tag}.md": r"(?m)^\* \*\*",
     }
     for path, pattern in carriers.items():
@@ -193,12 +193,14 @@ def rehearse(args: argparse.Namespace) -> None:
     """Print the text of the release that the last commit would make, and what is still missing."""
     project = tomllib.loads(run("git", "show", "HEAD:pyproject.toml"))["project"]
     tag = f"v{project['version']}"
-    check_versions(tag, "HEAD")
+    check_versions(tag, "HEAD", r"\d{4}-\d{2}-\d{2}|Unreleased")
     text = compose(tag, highlights_of(tag, "HEAD"), [], [], digests(args.assets))
     print(text.replace("## What's Changed\n", "## What's Changed\n\nGitHub fills this in for a signed tag.\n"), end="")
     waiting = left_out("HEAD")
     if waiting:
         print(f"release: before the tag, {waiting} entries of CHANGELOG.md move from Unreleased to {tag[1:]}")
+    if f"## [{tag[1:]}] - Unreleased\n" in run("git", "show", "HEAD:CHANGELOG.md"):
+        print("release: before the tag, CHANGELOG.md gets the day of the release")
     print(f"release: a trial of {PROJECT} {tag[1:]}; nothing was signed or sent")
 
 

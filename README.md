@@ -73,7 +73,7 @@ There is no release yet. Each [release](https://github.com/beonux/beonux-icons/r
 
 ```sh
 mkdir -p ~/.local/share/icons
-tar -xzf beonux-icons-0.0.2.tar.gz -C ~/.local/share/icons
+tar -xzf beonux-icons-0.0.1.tar.gz -C ~/.local/share/icons
 ```
 
 ---

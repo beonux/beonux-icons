@@ -29,4 +29,7 @@ Examples of unacceptable behavior:
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainer through [GitHub private reporting](https://github.com/beonux/beonux-icons/security/advisories/new). All complaints will be reviewed and investigated promptly and fairly.
+Report abusive, harassing, or otherwise unacceptable behavior in private, by
+email to [contact@beonux.com](mailto:contact@beonux.com). Our other addresses are
+on [beonux.com/contact](https://beonux.com/contact/). Please do not use the form
+on that page: it opens a report that everybody can read.

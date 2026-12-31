@@ -246,6 +246,16 @@ class Trial(Asked):
         said = self.program("try", "--assets", str(assets))[1]
         self.assertIn("before the tag, 2 entries of CHANGELOG.md move from Unreleased to 0.0.2", said)
 
+    def test_only_a_trial_takes_a_changelog_without_a_day(self):
+        self.commit("docs: no day yet", {"CHANGELOG.md": "## [0.0.2] - Unreleased\n"})
+        assets = self.root / "assets"
+        assets.mkdir()
+        status, said, _ = self.program("try", "--assets", str(assets))
+        self.assertEqual(status, 0)
+        self.assertIn("before the tag, CHANGELOG.md gets the day of the release", said)
+        with self.assertRaisesRegex(release.PreflightError, "CHANGELOG.md at HEAD does not match"):
+            release.check_versions(TAG, "HEAD")
+
     def test_a_trial_stops_at_a_wrong_version(self):
         self.commit("test: break it", {"CITATION.cff": "version: 0.0.1\n"})
         status, _, err = self.program("try", "--assets", str(self.root))

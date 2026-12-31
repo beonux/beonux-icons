@@ -7,7 +7,7 @@ All notable changes to beonux-icons are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions start
 at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
-## [Unreleased]
+## [0.0.1] - Unreleased
 
 ### Added
 
@@ -125,59 +125,6 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   checked against a pinned SHA-256 ([docs/review/](docs/review/README.md)).
 - `brand/logo/` also holds the brand kit's avatars, wordmarks and
   favicon, unchanged, for the review's logo page.
-
-### Fixed
-
-- The icons of the print window can be seen after a change between light and dark:
-  `document-save` and the small `printer` are one file in both themes, an accent
-  line with a light edge ([DESIGN-DELTA.md](docs/DESIGN-DELTA.md)).
-
-### Changed
-
-- `system-run` is a gear. It was a terminal, and Disks shows it on the button for the options of a volume.
-- The drawing on an app tile fills one golden step of the tile (66.7 of
-  108 units) from 32 pixels up, and `proofs/` proves it.
-- The wired network has one drawing, three joined computers. The old plug
-  looked like a paint brush.
-- Currency signs and punctuation marks may be drawn as glyphs when the
-  sign is the meaning, and a punctuation mark's head may be filled up to a
-  radius of 2.75 (owner decision 2026-12-20; [docs/GLYPH-BRIEF.md](docs/GLYPH-BRIEF.md),
-  [Symbols](docs/guidelines/symbols.md)).
-- AGENTS.md rule 6: the web subset (the theme marks and the web glyphs)
-  goes to cloudcdn.pro with the README logo and the guideline figures.
-- AGENTS.md rules 4 and 6: the review PDF is the one committed binary,
-  and it goes to cloudcdn.pro with its cover image.
-- `scripts/check_svgs.py --web` (`make web-check`) allows the web
-  subset's one style sheet, the exact `prefers-color-scheme` colour rule,
-  and nothing else; the icon themes still allow none.
-- Users (`system-users`) keeps both people in its 16 and 24 px drawing,
-  the app tile's and the Symbol's (it showed one), so the web family's
-  `users` reads as a team at every size.
-
-### Removed
-
-- Four Lean files that no drawing or program was held to. The proof of the
-  golden proportions stays: it checks the measured figures of the drawings.
-- A report about this repository that nobody read, its runbook and its fuzz target. The
-  tests still hold that every action is pinned and that no proof is left open.
-
-## [0.0.2] - 2026-12-19
-
-### Changed
-
-- **Breaking:** the themes take the Design Guidelines' names: `beonux`, `beonux-dark`,
-  `beonux-mono`, `beonux-tinted`, `beonux-<preset>` and each one's
-  `-dark` twin, in lower case. `Beonux-Mono` and `Beonux-Tinted` (Dusk)
-  are now `beonux-mono-dark` and `beonux-tinted-dark`. Choose the theme
-  again after updating.
-- Every theme falls back through Papirus, Adwaita and hicolor.
-- The Beonux Design Guidelines 0.0.4 and Build Workbook 0.0.2, served
-  from cloudcdn.pro, are the source for every icon rule (`AGENTS.md`,
-  `README.md`, `docs/DESIGN-DELTA.md`); the Ceramic ink that differs from
-  the guide is recorded there as the owner's decision.
-
-### Added
-
 - Every name in the Design Guidelines' Icon name reference: the Beonux
   apps' IDs (`org.beonux.Files` and nine more), `caps-lock` and
   `send-to` as aliases, and three new Symbols: `document-export`,
@@ -192,19 +139,6 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
   Porcelain (`make demo` renders it from the built themes with
   `tools/demo.py`), and twelve guideline figures, each with a headline
   and the reason behind it.
-
-### Fixed
-
-- The inert-SVG check (`scripts/check_svgs.py`) parses each file instead
-  of searching it, so it now rejects a namespace-prefixed `<s:script>`,
-  an entity that expands to markup, an animation that sets `href`, a
-  style sheet, an `<?xml-stylesheet?>` instruction and HTML elements,
-  which the old patterns let through. No built icon contained any.
-
-## [0.0.1] - 2026-12-19
-
-### Added
-
 - The Beonux icon themes, generated from one glyph source: `Beonux`,
   `Beonux-Dark`, seven accent-preset themes with dark twins, and the
   `Mono`, `Mono-Light`, `Tinted` and `Tinted-Light` appearances.
@@ -254,6 +188,54 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 - `SECURITY.md` records the Scorecard checks no code change can satisfy,
   and why fuzzing does not apply.
 
-[Unreleased]: https://github.com/beonux/beonux-icons/compare/v0.0.2...HEAD
-[0.0.2]: https://github.com/beonux/beonux-icons/compare/v0.0.1...v0.0.2
+### Changed
+
+- `system-run` is a gear. It was a terminal, and Disks shows it on the button for the options of a volume.
+- The drawing on an app tile fills one golden step of the tile (66.7 of
+  108 units) from 32 pixels up, and `proofs/` proves it.
+- The wired network has one drawing, three joined computers. The old plug
+  looked like a paint brush.
+- Currency signs and punctuation marks may be drawn as glyphs when the
+  sign is the meaning, and a punctuation mark's head may be filled up to a
+  radius of 2.75 (owner decision 2026-12-20; [docs/GLYPH-BRIEF.md](docs/GLYPH-BRIEF.md),
+  [Symbols](docs/guidelines/symbols.md)).
+- AGENTS.md rule 6: the web subset (the theme marks and the web glyphs)
+  goes to cloudcdn.pro with the README logo and the guideline figures.
+- AGENTS.md rules 4 and 6: the review PDF is the one committed binary,
+  and it goes to cloudcdn.pro with its cover image.
+- `scripts/check_svgs.py --web` (`make web-check`) allows the web
+  subset's one style sheet, the exact `prefers-color-scheme` colour rule,
+  and nothing else; the icon themes still allow none.
+- Users (`system-users`) keeps both people in its 16 and 24 px drawing,
+  the app tile's and the Symbol's (it showed one), so the web family's
+  `users` reads as a team at every size.
+- **Breaking:** the themes take the Design Guidelines' names: `beonux`, `beonux-dark`,
+  `beonux-mono`, `beonux-tinted`, `beonux-<preset>` and each one's
+  `-dark` twin, in lower case. `Beonux-Mono` and `Beonux-Tinted` (Dusk)
+  are now `beonux-mono-dark` and `beonux-tinted-dark`. Choose the theme
+  again after updating.
+- Every theme falls back through Papirus, Adwaita and hicolor.
+- The Beonux Design Guidelines 0.0.4 and Build Workbook 0.0.2, served
+  from cloudcdn.pro, are the source for every icon rule (`AGENTS.md`,
+  `README.md`, `docs/DESIGN-DELTA.md`); the Ceramic ink that differs from
+  the guide is recorded there as the owner's decision.
+
+### Fixed
+
+- The icons of the print window can be seen after a change between light and dark:
+  `document-save` and the small `printer` are one file in both themes, an accent
+  line with a light edge ([DESIGN-DELTA.md](docs/DESIGN-DELTA.md)).
+- The inert-SVG check (`scripts/check_svgs.py`) parses each file instead
+  of searching it, so it now rejects a namespace-prefixed `<s:script>`,
+  an entity that expands to markup, an animation that sets `href`, a
+  style sheet, an `<?xml-stylesheet?>` instruction and HTML elements,
+  which the old patterns let through. No built icon contained any.
+
+### Removed
+
+- Four Lean files that no drawing or program was held to. The proof of the
+  golden proportions stays: it checks the measured figures of the drawings.
+- A report about this repository that nobody read, its runbook and its fuzz target. The
+  tests still hold that every action is pinned and that no proof is left open.
+
 [0.0.1]: https://github.com/beonux/beonux-icons/releases/tag/v0.0.1
