@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/beonux-icons/v1/images/demo-0.0.2-2.gif" alt="Someone using beonux in Dusk: the launcher finds Files, Files opens on the niri strip with folders and documents, Terminal and Settings open from the dock, then the control centre switches the desktop to Porcelain and the overview zooms out over every window" width="100%" />
+  <img src="https://cloudcdn.pro/beonux-icons/v1/images/demo-0.0.2-2.gif" alt="Someone using beonux in Dusk: the launcher finds Files, Files opens on the strip of windows with folders and documents, Terminal and Settings open from the dock, then the control centre switches the desktop to Porcelain and the overview zooms out over every window" width="100%" />
 </p>
 
 ---
@@ -164,30 +164,6 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
   <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-appearances-0.0.1.png" alt="Three app icons in six appearances: Default, Dark, Mono Light, Mono, Tinted Light and Tinted" width="100%" />
 </p>
 
-### Find your way around Beonux
-
-Start with the [Beonux website](https://beonux.com/) for a desktop tour, or read the [USB guide](https://github.com/beonux/beonux-iso) to try it on your hardware.
-
-| Area | Repository | What you’ll find |
-| --- | --- | --- |
-| Discover | [beonux.github.io](https://github.com/beonux/beonux.github.io) | Explore the website and see how the desktop works. |
-| Discover | [beonux-wiki](https://github.com/beonux/beonux-wiki) | Read the handbook, from the first boot to troubleshooting. |
-| Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Look up the earlier builder of a live USB key. The image of beonux-core replaces it. |
-| Install | [beonux-core](https://github.com/beonux/beonux-core) | Inspect the CachyOS image, CPU profiles and verified system files. |
-| Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Look up the earlier graphical installer. The image of beonux-core brings its own. |
-| Desktop | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | See the Beonux boot splash. |
-| Desktop | [beonux-shell](https://github.com/beonux/beonux-shell) | Explore the panel, launcher and controls for the niri desktop. |
-| Desktop | [beonux-makiniri](https://github.com/beonux/beonux-makiniri) | Follow the scrolling window manager: a Mac app today, and the start of our own for Beonux. |
-| Desktop | [beonux-icons](https://github.com/beonux/beonux-icons) | Browse the icons for the Dusk and Porcelain themes. |
-| Desktop | [beonux-fonts](https://github.com/beonux/beonux-fonts) | Get Beonux Sans, its terminal cut and the language fonts. |
-| Desktop | [beonux-settings](https://github.com/beonux/beonux-settings) | Find the default shortcuts, terminal settings and session configuration. |
-| Desktop | [beonux-ai](https://github.com/beonux/beonux-ai) | Meet the offline assistant, which is off until you turn it on. |
-| System | [beonux-decisions](https://github.com/beonux/beonux-decisions) | Read the yes-or-no rules for updates and rollback, and their proofs. |
-| Maintenance | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Check for an update, try it once and choose which system to keep. |
-| Maintenance | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Inspect the EFI recovery tools for boot slots and Btrfs snapshots. |
-| Project | [beonux-press](https://github.com/beonux/beonux-press) | Find screenshots, artwork and notes for reviewers. |
-| Project | [.github](https://github.com/beonux/.github) | Visit the organization profile and find the community guidelines. |
-
 ---
 
 ## Capabilities at a glance
@@ -268,7 +244,7 @@ See [`docs/COMPARISON.md`](docs/COMPARISON.md) for the evidence and complete mat
 
 ## Benchmarks
 
-The 20 themes hold 12,314 files and 24,326 symlinks, 20 MB; the release archive is 2.6 MB. A full
+The 20 themes hold 12,304 files and 24,336 symlinks, 20 MB; the release archive is 2.6 MB. A full
 build took 19.5 s on 18 December 2026, when there were 10,598 files. It has not been timed since.
 
 | Scenario | Result | Environment |
@@ -282,7 +258,7 @@ See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
 
 ## Features
 
-- **One source:** 727 drawings, 1,376 aliases, 4,386 names in `beonux`; one drawing per meaning,
+- **One source:** 726 drawings, 1,377 aliases, 4,386 names in `beonux`; one drawing per meaning,
   never two copies.
 - **Every size:** `scalable` masters, hand-tuned `32`, `24` and `16`, `16@2x`, `24@2x`, `32@2x`
   and `symbolic`.

@@ -125,6 +125,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Changed
 
+- `system-run` is a gear. It was a terminal, and Disks shows it on the button for the options of a volume.
 - The drawing on an app tile fills one golden step of the tile (66.7 of
   108 units) from 32 pixels up, and `proofs/` proves it.
 - The wired network has one drawing, three joined computers. The old plug

@@ -195,7 +195,6 @@ SYSTEM = {
         fill=poly(*[v for p in _OCT for v in p], closed=True),
         line="M9 9L15 15M15 9L9 15",
     ),
-    "system-run": core.TERMINAL,
 }
 
 # --- keyboard lock indicators: lit bar when the lock is on ------------------------------------

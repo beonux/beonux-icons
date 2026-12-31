@@ -88,7 +88,6 @@ TITLES = {
     "window-consume": "Consume Window into Column",
     "window-expel": "Expel Window from Column",
     "color-select": "Pick Colour",
-    "system-run": "Run Command",
     "application-exit": "Quit",
 }
 
@@ -154,6 +153,8 @@ ALIASES: dict[str, dict[str, str]] = {
         "view-sidebar-start": "view-left-pane",
         "view-sidebar-end": "view-right-pane",
         "system-search": "status/search",
+        # Disks asks for this name where other apps ask for a gear
+        "system-run": "status/settings",
         # GNOME / libadwaita names
         "sidebar-show": "view-left-pane",
         "sidebar-show-right": "view-right-pane",
