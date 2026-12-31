@@ -21,4 +21,4 @@ Like the rest of this repository they are copyright, all rights reserved (`../LI
 
 ## Type for editorial artwork
 
-Use Beonux Sans for the title of a specimen, a launch poster or a slide. Keep the supplied wordmark artwork in logos. The font and its separate OFL licence live with the [Beonux typography standard](https://github.com/beonux/beonux-fonts/blob/feat/v0.0.1/docs/TYPOGRAPHY.md).
+Use Beonux Sans for the title of a specimen, a launch poster or a slide. Keep the supplied wordmark artwork in logos. The font and its separate OFL licence live with the [Beonux typography standard](https://github.com/beonux/beonux-fonts/blob/main/docs/TYPOGRAPHY.md).

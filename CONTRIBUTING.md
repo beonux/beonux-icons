@@ -40,4 +40,4 @@ wrapped at 72 characters.
 
 ## Typography
 
-Use the supplied vector wordmark for the Beonux identity. Set editorial headings accompanying icon specimens in Beonux Sans. [Beonux typography standard](https://github.com/beonux/beonux-fonts/blob/feat/v0.0.1/docs/TYPOGRAPHY.md).
+Use the supplied vector wordmark for the Beonux identity. Set editorial headings accompanying icon specimens in Beonux Sans. [Beonux typography standard](https://github.com/beonux/beonux-fonts/blob/main/docs/TYPOGRAPHY.md).
