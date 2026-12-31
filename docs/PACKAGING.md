@@ -5,8 +5,8 @@
 
 There is no package of beonux-icons for other distributions, and none is
 wanted. The themes are not free to change: [LICENSE](../LICENSE) lets you
-install them and pass them on unmodified, as part of beonux or of
-software that runs on beonux. Debian, Fedora and Arch Linux ask for more
+install them and pass them on unmodified, as part of Beonux or of
+software that runs on Beonux. Debian, Fedora and Arch Linux ask for more
 than that, so please do not submit the themes to them.
 
 ## In Beonux
