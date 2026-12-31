@@ -26,9 +26,6 @@
 
 ## Contents
 
-<!-- The fragments below hold placeholders until a README fills them in. -->
-<!-- markdownlint-disable MD051 -->
-
 **Getting started**
 
 - [Install](#install): the release archive, or `make install` from source
@@ -58,27 +55,25 @@
 - [Stability guarantees](#stability-guarantees): SemVer axis, output stability, minimum toolchain discipline
 - [License](#license)
 
-<!-- markdownlint-enable MD051 -->
-
 ---
 
 ## Install
 
 ### As a freedesktop icon theme
 
-```sh
-mkdir -p ~/.local/share/icons
-tar -xzf beonux-icons-0.0.2.tar.gz -C ~/.local/share/icons
-```
-
-The themes are also in [`themes/`](themes/) on `main`: a clone, or a pull, gets the latest icons.
-The archive will be attached to each [release](https://github.com/beonux/beonux-icons/releases), with
-`SHA256SUMS` and build provenance ([docs/VERIFYING.md](docs/VERIFYING.md)). There is no release yet, so
-take the themes from a checkout:
+From a checkout, which has the latest icons in [`themes/`](themes/):
 
 ```sh
 make install                      # copies every theme into ~/.local/share/icons
 make install PREFIX=/usr/share/icons
+```
+
+There is no release yet. Each [release](https://github.com/beonux/beonux-icons/releases) will have an archive, with
+`SHA256SUMS` and build provenance ([docs/VERIFYING.md](docs/VERIFYING.md)):
+
+```sh
+mkdir -p ~/.local/share/icons
+tar -xzf beonux-icons-0.0.2.tar.gz -C ~/.local/share/icons
 ```
 
 ---
@@ -177,7 +172,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | Places, devices, files | Folders, plate-less devices, porcelain file sheets with a hue fold and foot band | Done |
 | Emblems | Filled discs with a white rim and glyph | Done |
 | Symbols | `-symbolic` in every context, outlined so GTK recolours them, with status classes | Done |
-| Small sizes | Hand-tuned 16 and 24 px layouts; `@2x` directories | Done |
+| Small sizes | Hand-tuned 16, 24 and 32 px layouts; `@2x` directories | Done |
 | Right to left | Mirrored `-rtl` twins for directional icons | Done |
 | Brands | Never redrawn: own icon on a plate ([docs/THIRD-PARTY-ICONS.md](docs/THIRD-PARTY-ICONS.md)) | Policy; plates not built yet |
 
@@ -187,7 +182,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
   <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-app-icon-anatomy-0.0.1.png" alt="A Ceramic app icon enlarged, with callouts for the rim, the sheen, the glyph, the glaze, the superellipse tile and the contact shadow" width="100%" />
 </p>
 
-**Colour you can find things by.** Hue carries identity, the glyph carries meaning. Twelve hue families each stand for a kind of thing, so people learn to find an app by its colour before they read its name, and every glyph holds 3:1 against both ends of its tile. [Color](docs/guidelines/color.md)
+**Colour you can find things by.** Hue carries identity, the glyph carries meaning. Twelve hue families each stand for a kind of thing, so people learn to find an app by its colour before they read its name, and every glyph holds 3:1 against both ends of its tile. [Colour](docs/guidelines/color.md)
 
 <p align="center">
   <img src="https://cloudcdn.pro/beonux-icons/v1/images/guide-color-0.0.1.png" alt="Twelve Ceramic tiles, one for each hue family, labelled with the family name and its top and bottom colours" width="100%" />
