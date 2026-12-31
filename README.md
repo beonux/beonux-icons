@@ -72,11 +72,12 @@ tar -xzf beonux-icons-0.0.2.tar.gz -C ~/.local/share/icons
 ```
 
 The themes are also in [`themes/`](themes/) on `main`: a clone, or a pull, gets the latest icons.
-The archive is attached to each [release](https://github.com/beonux/beonux-icons/releases), with
-`SHA256SUMS` and build provenance ([docs/VERIFYING.md](docs/VERIFYING.md)). From a checkout:
+The archive will be attached to each [release](https://github.com/beonux/beonux-icons/releases), with
+`SHA256SUMS` and build provenance ([docs/VERIFYING.md](docs/VERIFYING.md)). There is no release yet, so
+take the themes from a checkout:
 
 ```sh
-make install                      # builds, then copies every theme into ~/.local/share/icons
+make install                      # copies every theme into ~/.local/share/icons
 make install PREFIX=/usr/share/icons
 ```
 
