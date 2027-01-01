@@ -11,7 +11,7 @@ from .base import arc, circ, drawn, merge, poly, rect
 from .core import SECURITY, SYM, UPDATES
 from .status_geom import dashed, knock, xform
 from .status_marks import badge, slash
-from .status_shapes import ALERT_DOT, ALERT_LINE, MOON, RING, STAR, STAR_LEFT, TRIANGLE
+from .status_shapes import ALERT_DOT, ALERT_LINE, MOON, RING, STAR, STAR_IN, STAR_LEFT, TRIANGLE
 
 # --- dialogs ----------------------------------------------------------------
 INFO = drawn(fill=RING, line="M12 11V16.2", dot=circ(12, 7.9, 1.05))
@@ -31,7 +31,8 @@ SECURITY_MEDIUM = drawn(fill=_SHIELD, dot="M12 3.5L5.5 6.2V11.6C5.5 15.7 8.3 19 
 SECURITY_LOW = SYM["security-alert"]
 
 # --- stars ----------------------------------------------------------------
-STARRED = drawn(fill=STAR, dot=STAR)
+# The line of every other Symbol, and a small star inside that says yes.
+STARRED = drawn(fill=STAR, dot=STAR_IN)
 NON_STARRED = drawn(fill=STAR)
 SEMI_STARRED = drawn(fill=STAR, dot=STAR_LEFT)
 

@@ -102,7 +102,7 @@ class SmallBuild(unittest.TestCase):
             self.assertEqual(sorted(p.name for p in Path(out).iterdir()), ["beonux-slate", "beonux-slate-dark"])
             for theme in ("beonux-slate", "beonux-slate-dark"):
                 self.assertEqual(_tree(Path(out, theme)), _committed(theme))
-                self.assertRegex(done.stdout, rf"{theme} +124 files +168 links")
+                self.assertRegex(done.stdout, rf"{theme} +124 files +176 links")
 
 
 def _committed(theme: str) -> dict[str, str]:

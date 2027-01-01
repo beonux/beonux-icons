@@ -406,6 +406,13 @@ ENTRIES: dict[str, dict[str, Icon]] = {
 ALIASES: dict[str, dict[str, str]] = {
     "status": _STATUS_ALIASES,
     "animations": _ANIM_ALIASES,
-    "emblems": {"emblem-ok": "emblem-default"},
+    "emblems": {
+        "emblem-ok": "emblem-default",
+        # Files asks for these, and has drawings of its own with heavier lines
+        "emblem-not-accessible": "emblem-unreadable",
+        "not-accessible": "emblem-unreadable",
+        "readonly": "emblem-readonly",
+        "symbolic-link": "emblem-symbolic-link",
+    },
     "emotes": {},
 }

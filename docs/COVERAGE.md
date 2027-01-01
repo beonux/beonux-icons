@@ -18,8 +18,8 @@ drawn: their own artwork goes on the plate (`docs/PLATED-APPS.md`, `docs/THIRD-P
 | status | 140 | 140 | 0 |
 | **all** | **3150** | **1564** | **1586** |
 
-The theme answers **5,120** icon names in all.
-The catalogue holds **859** drawings and **1,474** aliases, beside the flags.
+The theme answers **5,175** icon names in all.
+The catalogue holds **859** drawings and **1,496** aliases, beside the flags.
 
 ## Beonux's own names
 
@@ -35,3 +35,4 @@ The catalogue holds **859** drawings and **1,474** aliases, beside the flags.
 | brand (brand/logo, never redrawn) | 4 | none |
 | Design System lists (Iconography, p. 218-220, Symbols sheet) | 6 | none |
 | web glyphs | 33 | none |
+| Files 51.2 (it has heavier drawings of its own for these) | 21 | none |

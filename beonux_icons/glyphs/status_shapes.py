@@ -59,6 +59,7 @@ def star_points(cx: float = 12, cy: float = 12.6, ro: float = 8.6, ri: float = 4
 
 
 STAR = rounded(star_points(), 0.9)
+STAR_IN = rounded(star_points(ro=4.2, ri=2.1), 0.4)
 _SP = star_points()
 STAR_LEFT = rounded([_SP[0], _SP[9], _SP[8], _SP[7], _SP[6], _SP[5]], 0.9)
 

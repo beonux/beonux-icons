@@ -233,7 +233,7 @@ rest are brands, which Beonux never redraws.
 
 | Project | Non-brand reference names answered | Beonux's own names answered | Third-party marks redrawn |
 | :--- | :---: | :---: | :---: |
-| **beonux-icons** | 894 of 894 | 130 of 130 | none |
+| **beonux-icons** | 894 of 894 | 151 of 151 | none |
 
 See [`docs/COMPARISON.md`](docs/COMPARISON.md) for the evidence and complete matrix.
 
@@ -241,7 +241,7 @@ See [`docs/COMPARISON.md`](docs/COMPARISON.md) for the evidence and complete mat
 
 ## Benchmarks
 
-The 20 themes hold 12,304 files and 24,336 symlinks, 20 MB; the release archive is 2.6 MB. A full
+The 20 themes hold 12,304 files and 24,762 symlinks, 20 MB; the release archive is 2.6 MB. A full
 build took 19.5 s on 18 December 2026, when there were 10,598 files. It has not been timed since.
 
 | Scenario | Result | Environment |
@@ -255,7 +255,7 @@ See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
 
 ## Features
 
-- **One source:** 859 drawings, 1,474 aliases, 5,120 names in `beonux`; one drawing per meaning,
+- **One source:** 859 drawings, 1,496 aliases, 5,175 names in `beonux`; one drawing per meaning,
   never two copies.
 - **Every size:** `scalable` masters, hand-tuned `32`, `24` and `16`, `16@2x`, `24@2x`, `32@2x`
   and `symbolic`.

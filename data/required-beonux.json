@@ -189,5 +189,28 @@
     "chevron-left",
     "chevron-right",
     "download"
+  ],
+  "Files 51.2 (it has heavier drawings of its own for these)": [
+    "arrow-next",
+    "cancel-operation",
+    "cut",
+    "cut-large",
+    "emblem-not-accessible",
+    "emblem-readonly",
+    "emblem-symbolic-link",
+    "external-link",
+    "file-operation-cancelled",
+    "file-operation-finished",
+    "funnel-outline",
+    "image-print",
+    "info-outline",
+    "nautilus-file-chooser-options",
+    "nautilus-folder-search",
+    "nautilus-search-filters",
+    "network-computer",
+    "paper",
+    "quotation",
+    "remove-custom-icon",
+    "rich-text"
   ]
 }
