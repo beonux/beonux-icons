@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import subprocess
 import tempfile
 import unittest
@@ -125,6 +126,16 @@ class Reports(InFolder):
         done = run("-m", "tools.coverage")
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(done.stdout, (ROOT / "docs" / "COVERAGE.md").read_text(encoding="utf-8"))
+
+    def test_every_page_gives_the_counted_numbers(self):
+        report = (ROOT / "docs" / "COVERAGE.md").read_text(encoding="utf-8")
+        counted = {kind: n for n, kind in re.findall(r"\*\*([\d,]+)\*\* (?:icon )?(drawings|aliases|names)", report)}
+        self.assertEqual(set(counted), {"drawings", "aliases", "names"})
+        for page in ("README.md", "docs/ARCHITECTURE.md", "docs/COMPARISON.md", "docs/guidelines/sizes-and-naming.md"):
+            said = re.findall(r"(\d[\d,]*) (drawings|aliases|names)\b", (ROOT / page).read_text(encoding="utf-8"))
+            with self.subTest(page=page):
+                self.assertTrue(said)
+                self.assertEqual([(counted[kind], kind) for _, kind in said], said)
 
     def test_a_missing_name_is_listed(self):
         want = name_coverage._read_data("reference-inventory.json")

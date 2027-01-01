@@ -13,6 +13,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from beonux_icons import catalog
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -28,6 +30,13 @@ def _read_data(name: str) -> dict:
 def out_of_scope(name: str, scope: dict) -> bool:
     """Reference names beonux leaves out on purpose (data/out-of-scope.json)."""
     return name in scope["names"] or name.startswith(tuple(scope["prefixes"]))
+
+
+def held() -> str:
+    """How many drawings the catalogue holds, and how many names point to one of them."""
+    registry = catalog.load()
+    drawings, aliases = (sum(map(len, kind.values())) for kind in (registry.entries, registry.aliases))
+    return f"The catalogue holds **{drawings:,}** drawings and **{aliases:,}** aliases, beside the flags."
 
 
 def required(names: set[str]) -> list[str]:
@@ -69,7 +78,7 @@ def report(theme: Path) -> str:
         total["ref"] += len(ref)
         total["gap"] += len(missing[ctx])
     lines.append(f"| **all** | **{total['ref']}** | **{total['ref'] - total['gap']}** | **{total['gap']}** |")
-    lines += ["", f"The theme answers **{len(names)}** icon names in all.", ""]
+    lines += ["", f"The theme answers **{len(names):,}** icon names in all.", held(), ""]
     lines += required(names)
     for ctx, gap in missing.items():
         if gap and ctx != "apps":

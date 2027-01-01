@@ -36,7 +36,7 @@ Every chain then ends in `Adwaita` and `hicolor`, so a name Beonux doesn't draw 
 
 **One drawing per meaning.** A second name for the same meaning is an alias that points to the first drawing, never a second drawing.
 
-**Use the established name.** Names come from the freedesktop Icon Naming Specification and the names desktops and apps already ask for. Beonux answers 726 names directly and 1,377 more as aliases.
+**Use the established name.** Names come from the freedesktop Icon Naming Specification and the names desktops and apps already ask for. Beonux has 859 drawings, and 1,474 aliases point to them ([the count](../COVERAGE.md)).
 
 **Answer the guide's names.** Every name in the Design Guidelines' Icon name reference has a drawing or an alias, with its `-symbolic` twin: the Beonux apps answer their app IDs (`org.beonux.Files`, `org.beonux.Terminal`, ...). `tests/test_guide_names.py` checks the list in `data/guide-icon-names.json`. A name freedesktop doesn't have is prefixed `beonux-`.
 
