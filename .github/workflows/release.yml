@@ -62,6 +62,9 @@ jobs:
   preflight:
     if: github.ref_type == 'tag' || inputs.tag != ''
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read # to ask how the checks of this commit ended
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -74,6 +77,15 @@ jobs:
           python-version: "3.13"
       - name: Preflight (signed annotated tag, message, on main, versions)
         run: uv run --frozen python scripts/release.py preflight "$TAG"
+      - name: All checks of its commit passed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          commit=$(git rev-parse "$TAG^{commit}")
+          for workflow in ci.yml codeql.yml lean.yml; do
+            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$commit&status=success" --jq .total_count)
+            test "$runs" -gt 0
+          done
 
   build:
     needs: preflight
