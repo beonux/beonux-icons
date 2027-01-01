@@ -65,7 +65,7 @@ From a checkout, which has the latest icons in [`themes/`](themes/):
 
 ```sh
 make install                      # copies every theme into ~/.local/share/icons
-make install PREFIX=/usr/share/icons
+sudo make install PREFIX=/usr/share/icons   # for everybody on the computer
 ```
 
 There is no release yet. Each [release](https://github.com/beonux/beonux-icons/releases) will have an archive, with
@@ -94,8 +94,18 @@ The policy for raising the Python floor is in [docs/POLICIES.md](docs/POLICIES.m
 
 ```sh
 make install
-gsettings set org.gnome.desktop.interface icon-theme 'beonux'       # Porcelain
-gsettings set org.gnome.desktop.interface icon-theme 'beonux-dark'  # Dusk
+```
+
+Then choose one. The light theme is called Porcelain:
+
+```sh
+gsettings set org.gnome.desktop.interface icon-theme 'beonux'
+```
+
+The dark one is called Dusk:
+
+```sh
+gsettings set org.gnome.desktop.interface icon-theme 'beonux-dark'
 ```
 
 `make install` copies all 20 committed themes from `themes/` into `~/.local/share/icons`. Pick
