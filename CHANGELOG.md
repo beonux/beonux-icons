@@ -12,7 +12,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 ### Highlights
 
 - **One family**: 859 drawings for apps, settings, files and states, in one style. They answer 5,175 names.
-- **One line in Files**: the symbols that Files used to draw itself, with heavier lines, are now ours. A star that is set has the line of the others, and a small star inside.
+- **One line in Files**: the symbols that Files used to draw itself, with heavier lines, are now ours. A star that is set has the line of the others, and a dot inside.
 - **Light and dark**: what looks wrong on a dark screen is drawn again for it. Symbols take the colour of the text.
 - **Sharp when small**: the sizes 16, 24 and 32 are tuned by hand, and the straight lines of small symbols sit on whole pixels.
 
