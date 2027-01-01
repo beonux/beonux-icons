@@ -36,7 +36,7 @@ def _st(glyph, token: str, name: str, **kw) -> Icon:
 
 # --- battery ------------------------------------------------------------------
 # Named levels carry full colour; numbered levels alias onto them where equal.
-_BATTERY_NAMED = {"full": (100, TEXT), "good": (60, TEXT), "low": (20, WARN), "caution": (10, WARN), "empty": (0, CRIT)}
+_BATTERY_NAMED = {"full": (100, TEXT), "good": (60, TEXT), "low": (20, WARN), "caution": (10, CRIT), "empty": (0, CRIT)}
 
 
 def _battery() -> tuple[dict[str, Icon], dict[str, str]]:
@@ -195,8 +195,8 @@ _COLOURED = {
     "dialog-question": (M.QUESTION, TEXT),
     "dialog-password": (M.PASSWORD, TEXT),
     "security-high": (M.SECURITY_HIGH, OK),
-    "security-medium": (M.SECURITY_MEDIUM, TEXT),
-    "security-low": (M.SECURITY_LOW, WARN),
+    "security-medium": (M.SECURITY_MEDIUM, WARN),
+    "security-low": (M.SECURITY_LOW, CRIT),
     "starred": (M.STARRED, STAR),
     "non-starred": (M.NON_STARRED, TEXT),
     "user-available": (M.AVAILABLE, OK),
@@ -239,8 +239,8 @@ _COLOURED = {
     "weather-storm": (W.STORM, TEXT),
     "weather-severe-alert": (W.SEVERE, WARN),
     # privacy indicators: always coloured, one silhouette each
-    "camera-in-use": (P.CAMERA_IN_USE, CRIT),
-    "microphone-in-use": (P.MICROPHONE_IN_USE, CRIT),
+    "camera-in-use": (P.CAMERA_IN_USE, OK),
+    "microphone-in-use": (P.MICROPHONE_IN_USE, WARN),
     "screen-recording": (P.SCREEN_RECORDING, CRIT),
     "screen-sharing": (P.SCREEN_SHARING, WARN),
     "location-in-use": (P.LOCATION_IN_USE, WARN),

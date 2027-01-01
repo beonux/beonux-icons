@@ -11,6 +11,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ### Added
 
+- The colours of states follow the guide: a battery at 10% and a failed check are red, and what needs attention is amber. A camera in use is green, a microphone amber and a recording red.
 - `make uninstall` takes the themes out again, each file by its name, and leaves what is not ours.
 - [Using the icons](docs/USER-MANUAL.md): how to install and choose them, and how to go back.
 - The list of words that no program used went, with its fuzz target.
