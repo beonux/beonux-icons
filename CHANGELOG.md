@@ -29,7 +29,7 @@ at 0.0.1 and rise by 0.0.1 ([DEVELOPMENT.md](DEVELOPMENT.md)).
 - **For websites.** `make web` writes symbols in four styles, the flags, and a mark for each of 30 themes, as plain SVG.
 - **Nothing hidden in a file.** A check refuses a script, a link to outside or a bitmap in any icon, and fuzz tests try to get
   past it.
-- **Install and go back.** `make install` takes a `DESTDIR`, and `make uninstall` removes each file by its name. The
+- **Install and remove.** `make install` takes a `DESTDIR`, and `make uninstall` removes each file by its name. The
   [manual](docs/USER-MANUAL.md) shows both.
 - **How to draw one.** The [guidelines](docs/guidelines/README.md) explain colour, sizes, names and accessibility, and the
   [review](docs/review/README.md) shows the marks, the symbols for websites and the flags on paper.
